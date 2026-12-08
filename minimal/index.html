@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Federico Fassio</title>
+<meta name="description" content="Federico Fassio, Turin. CubeSats at Space Eagle, IceRoute, YET, model rockets.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face {
+  font-family: "Instrument Serif";
+  src: url(fonts/instrument-serif.woff2) format("woff2");
+  font-style: normal; font-weight: 400; font-display: swap;
+}
+@font-face {
+  font-family: "Instrument Serif";
+  src: url(fonts/instrument-serif-italic.woff2) format("woff2");
+  font-style: italic; font-weight: 400; font-display: swap;
+}
+:root {
+  color-scheme: light;
+  --ink: #03060e;
+  --mute: #6f7684;
+  --line: #c9cdd6;
+  --blue: #1f5fd6;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  background: #fff;
+  color: var(--ink);
+  font: 400 21px/1.5 "Instrument Serif", "Iowan Old Style", Georgia, serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  padding: 0 24px;
+}
+main { max-width: 580px; margin: 0 auto; padding: 44px 0 72px; }
+
+.mark { display: block; font-size: 26px; line-height: 1; color: var(--ink); text-decoration: none; margin-bottom: 104px; }
+
+h1 { font-size: 38px; font-weight: 400; line-height: 1.12; letter-spacing: -0.012em; margin-bottom: 30px; text-wrap: balance; }
+h2 { font-size: 21px; font-weight: 400; font-style: italic; margin-bottom: 20px; }
+p { margin-bottom: 18px; text-wrap: pretty; }
+section { margin-top: 92px; }
+
+a { color: var(--blue); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; text-decoration-color: color-mix(in srgb, var(--blue) 40%, transparent); transition: text-decoration-color .2s ease; }
+a:hover { text-decoration-color: var(--blue); }
+a:focus-visible { outline: 1px solid var(--blue); outline-offset: 3px; }
+
+figure { margin: 60px 0 0; }
+figure img { display: block; width: 100%; height: auto; }
+figcaption { margin-top: 0; font-size: 17px; font-style: italic; color: var(--mute); }
+figure.cap figcaption { margin-top: 12px; }
+figure.small { max-width: 340px; margin-left: 0; margin-right: 0; }
+figure.small figcaption { margin-left: 0; }
+
+ol { list-style: none; border-top: 1px solid var(--line); }
+ol li { display: grid; grid-template-columns: 62px 1fr; padding: 15px 0 16px; border-bottom: 1px solid var(--line); }
+ol .y { color: var(--mute); font-variant-numeric: tabular-nums; }
+ol .won { font-style: italic; }
+.nb { white-space: nowrap; }
+
+.alt { position: fixed; top: 0; left: 0; z-index: 10; pointer-events: none; white-space: nowrap; font-size: 17px; font-style: italic; color: var(--blue); font-variant-numeric: tabular-nums; opacity: 0; transition: opacity .25s ease; will-change: transform; }
+.alt.on { opacity: 1; }
+
+footer { margin-top: 104px; display: flex; justify-content: space-between; gap: 16px; font-size: 17px; color: var(--mute); }
+footer a { color: inherit; text-decoration-color: var(--line); }
+footer a:hover { text-decoration-color: var(--mute); }
+
+@media (min-width: 900px) {
+  figure { margin-left: -97px; margin-right: -97px; }
+  figcaption { margin-left: 97px; }
+}
+@media (max-width: 520px) {
+  body { font-size: 19px; padding: 0 20px; }
+  main { padding: 28px 0 48px; }
+  .mark { margin-bottom: 64px; }
+  h1 { font-size: 31px; }
+  h2 { font-size: 19px; }
+  section { margin-top: 68px; }
+  figure { margin: 44px -20px 0; }
+  figcaption { margin: 0 20px; }
+  figure.small { margin: 44px 0 0; }
+  figure.small figcaption { margin: 12px 0 0; }
+  .cursor-note { display: none; }
+  ol li { grid-template-columns: 52px 1fr; }
+  footer { margin-top: 72px; font-size: 16px; }
+}
+</style>
+</head>
+<body>
+<main>
+  <a class="mark" href="../" aria-label="Federico Fassio, full site">F</a>
+
+  <h1>I build things that have to work <em>on their own</em>.</h1>
+
+  <p>I'm Federico Fassio. I was born in 2009 and I live in Turin, where I go to Liceo Scientifico Galileo Ferraris.</p>
+
+  <p>At <a href="https://www.spaceeagle.it">Space Eagle</a>, the student rocketry team, I manage the two CubeSat projects and I'm chief engineer of one of them. Outside of it I co-founded a club and a study platform, and I build model rockets.</p>
+
+  <p>I usually start from a real physical problem and try to end up with something that runs.</p>
+
+  <figure>
+    <img src="../img/seeker-ii-openrocket.png" width="775" height="177" alt="Side view drawing of the Seeker-II model rocket">
+    <figcaption>Seeker-II, side view. It carries a flight computer I designed.</figcaption>
+  </figure>
+
+  <section>
+    <h2>Now</h2>
+    <p>Most of my time goes into a CubeSAR that will fly under a stratospheric balloon. It is a 2U carrying a 5.8&nbsp;GHz radar we designed ourselves. It images the ground about 10&nbsp;km away, processes the data on board with a neural network, sends down only the results over LoRa, and comes back under a parachute.</p>
+    <p>In the flight simulation the balloon bursts at 30.3&nbsp;km after 74 minutes. <span class="cursor-note">The number next to your cursor is the way back down: 30.3&nbsp;km at the top of this page, the ground at the bottom.</span></p>
+
+    <figure class="cap">
+      <img src="img/cubesar-render.jpg" width="1600" height="800" loading="lazy" alt="Render of the CubeSAR 2U satellite, with the radar antenna on its side">
+      <figcaption>CubeSAR 2U. The grid of patches on the side is the radar antenna.</figcaption>
+    </figure>
+
+    <figure class="cap">
+      <img src="img/cubesar-drawing.png" width="1480" height="459" loading="lazy" alt="Technical drawing of the CubeSAR 2U, side and end views with dimensions">
+      <figcaption>Side and end views, in millimetres.</figcaption>
+    </figure>
+
+    <figure class="cap small">
+      <img src="img/radar-board.png" width="900" height="617" loading="lazy" alt="Render of the bench radar circuit board">
+      <figcaption>The radar board, bench version.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>Built</h2>
+    <ol>
+      <li><span class="y">2026</span><span><a href="../iceroute/">IceRoute</a>. Sea ice segmentation on board the satellite, and the Arctic route computed in orbit. <span class="won">First place, EO Makerspace Hackathon, <span class="nb">ESA Phi-lab</span>.</span></span></li>
+      <li><span class="y">2026</span><span><a href="../cubesar/">CubeSAR</a>. A CubeSat demo that turns towards the light, recharges, and processes its pictures on board with a neural model. In development.</span></li>
+      <li><span class="y">2026</span><span><a href="../yet-community/">YET</a>. A club for 16 to 23-year-olds who are building something. No selection, no fee, 150 members from Turin to Rome.</span></li>
+      <li><span class="y">2026</span><span><a href="../tobe/">To.Be</a>. Pods on city buses that spot abandoned waste and full bins. Four of us built it in a weekend. <span class="won">Second place, hackTurin.</span></span></li>
+      <li><span class="y">2026</span><span><a href="../edunity/">EdUnity</a>. A free platform for studying with AI, made for students with learning disabilities and student athletes. <span class="won">Second place, Fin4Teen.</span></span></li>
+      <li><span class="y">2025</span><span><a href="../seeker/">Seeker</a>. Model rockets designed end to end, from the simulation to the recovery. <span class="nb">Seeker-One</span> and <span class="nb">Seeker-II</span> so far.</span></li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Contact</h2>
+    <p>Write to me about Earth observation, onboard computing, rocketry, or building something in Turin: <a href="mailto:fedefas.210@gmail.com">fedefas.210@gmail.com</a>.</p>
+    <p>I'm also on <a href="https://github.com/DoubleF35">GitHub</a>, <a href="https://www.linkedin.com/in/federico-fassio-202a623b8/">LinkedIn</a>, <a href="https://www.instagram.com/federicofassioo/">Instagram</a> and <a href="https://www.tiktok.com/@imdoublef">TikTok</a>.</p>
+  </section>
+
+  <footer>
+    <span>Federico Fassio, Turin</span>
+    <a href="../">The full site</a>
+  </footer>
+</main>
+
+<span class="alt" id="alt" aria-hidden="true"></span>
+<script>
+/* The label by the cursor reads the page as CubeSAR's descent:
+   30.3 km (balloon burst) at the top, the ground at the bottom.
+   The radar images between 10 and 3 km. Mouse only. */
+(function () {
+  var el = document.getElementById('alt');
+  if (!el || !matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  var still = matchMedia('(prefers-reduced-motion: reduce)');
+  var tx = 0, ty = 0, x = 0, y = 0, cy = 0, raf = 0, on = false;
+
+  function read() {
+    var h = document.documentElement.scrollHeight;
+    var t = Math.min(1, Math.max(0, (window.scrollY + cy) / h));
+    var km = 30.3 * (1 - t);
+    if (t > 0.985) return 'landed';
+    return km.toFixed(1) + ' km' + (km <= 10 && km >= 3 ? ' · radar on' : '');
+  }
+  function place() {
+    var w = el.offsetWidth, hh = el.offsetHeight;
+    var px = tx + 16, py = ty + 18;
+    if (px + w > innerWidth - 8) px = tx - 16 - w;
+    if (py + hh > innerHeight - 8) py = ty - 18 - hh;
+    return [px, py];
+  }
+  function frame() {
+    raf = 0;
+    var p = place();
+    if (still.matches) { x = p[0]; y = p[1]; }
+    else { x += (p[0] - x) * 0.28; y += (p[1] - y) * 0.28; }
+    el.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,0)';
+    if (Math.abs(p[0] - x) > 0.3 || Math.abs(p[1] - y) > 0.3) raf = requestAnimationFrame(frame);
+  }
+  function hide() { on = false; el.classList.remove('on'); }
+
+  addEventListener('pointermove', function (e) {
+    if (e.pointerType && e.pointerType !== 'mouse') return;
+    tx = e.clientX; ty = e.clientY; cy = e.clientY;
+    el.textContent = read();
+    if (!on) { on = true; var p = place(); x = p[0]; y = p[1]; el.classList.add('on'); }
+    if (!raf) raf = requestAnimationFrame(frame);
+  }, { passive: true });
+  addEventListener('scroll', function () { if (on) el.textContent = read(); }, { passive: true });
+  document.documentElement.addEventListener('mouseleave', hide);
+  addEventListener('blur', hide);
+})();
+</script>
+</body>
+</html>
