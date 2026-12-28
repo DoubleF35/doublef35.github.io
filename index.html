@@ -1,590 +1,188 @@
 <!doctype html>
-<html lang="en" data-lang="en" data-title-en="Federico Fassio · I build things that have to work on their own" data-title-it="Federico Fassio · Costruisco cose che devono funzionare da sole">
+<html lang="en" data-lang="en" data-title-en="Federico Fassio. I build things that have to work on their own" data-title-it="Federico Fassio. Costruisco cose che devono funzionare da sole">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Federico Fassio · I build things that have to work on their own</title>
-<meta name="description" content="Federico Fassio, Turin. CubeSat project manager at Space Eagle APS (IceRoute, CubeSAR), chief engineer of CubeSAR, co-founder of YET. Onboard machine learning, synthetic aperture radar, rocketry.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Federico Fassio. I build things that have to work on their own</title>
+<meta name="description" content="Federico Fassio, Turin. I lead the CubeSat program at Space Eagle. IceRoute won ESA's EO Makerspace Hackathon, and our next experiment is registered for the ESA satellite OPS-SAT PRETTY.">
 <meta name="author" content="Federico Fassio">
 <link rel="canonical" href="https://federicofassio.it/">
-
-<!-- L'anteprima quando si manda il link (WhatsApp, iMessage, Telegram,
-     LinkedIn, X): la copertina è l'hero del sito a 1200x630. -->
 <meta property="og:type" content="profile">
 <meta property="og:site_name" content="Federico Fassio">
-<meta property="og:title" content="Federico Fassio · I build things that have to work on their own.">
-<meta property="og:description" content="CubeSat project manager and CubeSAR chief engineer at Space Eagle, co-founder of YET. Turin.">
+<meta property="og:title" content="Federico Fassio. I build things that have to work on their own">
+<meta property="og:description" content="Federico Fassio, Turin. I lead the CubeSat program at Space Eagle. IceRoute won ESA's EO Makerspace Hackathon, and our next experiment is registered for the ESA satellite OPS-SAT PRETTY.">
 <meta property="og:url" content="https://federicofassio.it/">
 <meta property="og:locale" content="en_GB">
 <meta property="og:locale:alternate" content="it_IT">
 <meta property="og:image" content="https://federicofassio.it/img/cover.jpg">
-<meta property="og:image:type" content="image/jpeg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Federico Fassio: I build things that have to work on their own.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Federico Fassio · I build things that have to work on their own.">
-<meta name="twitter:description" content="CubeSat project manager and CubeSAR chief engineer at Space Eagle, co-founder of YET. Turin.">
+<meta name="twitter:title" content="Federico Fassio. I build things that have to work on their own">
+<meta name="twitter:description" content="Federico Fassio, Turin. I lead the CubeSat program at Space Eagle. IceRoute won ESA's EO Makerspace Hackathon, and our next experiment is registered for the ESA satellite OPS-SAT PRETTY.">
 <meta name="twitter:image" content="https://federicofassio.it/img/cover.jpg">
-<meta name="twitter:image:alt" content="Federico Fassio: I build things that have to work on their own.">
-<meta name="theme-color" content="#03060e">
-
-<!-- Il marchio: cinque tacche a campana sull'orizzonte. File veri e non
-     incorporati, così Google li mostra accanto al sito nei risultati. -->
-<link rel="icon" href="/favicon.ico" sizes="48x48">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="icon" href="/favicon-96x96.png" sizes="96x96" type="image/png">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="manifest" href="/site.webmanifest">
-
-<!-- Dati strutturati: legano il nome ai profili e a Space Eagle, così chi
-     cerca "Federico Fassio" trova una scheda sola invece di frammenti sparsi. -->
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "WebSite",
-  "name": "Federico Fassio",
-  "alternateName": "federicofassio.it",
-  "url": "https://federicofassio.it/"
-}
-</script>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Person",
-  "name": "Federico Fassio",
-  "url": "https://federicofassio.it/",
-  "jobTitle": "CubeSat project manager and CubeSAR chief engineer, Space Eagle APS",
-  "email": "mailto:fedefas.210@gmail.com",
-  "address": {"@type": "PostalAddress", "addressLocality": "Torino", "addressCountry": "IT"},
-  "affiliation": {"@type": "Organization", "name": "Space Eagle APS", "url": "https://www.spaceeagle.it"},
-  "knowsAbout": ["Synthetic aperture radar", "Earth observation", "Onboard edge computing", "Rocketry", "Data analysis"],
-  "sameAs": [
-    "https://www.linkedin.com/in/federico-fassio-202a623b8/",
-    "https://www.instagram.com/federicofassioo/",
-    "https://www.tiktok.com/@imdoublef",
-    "https://github.com/DoubleF35"
-  ]
-}
-</script>
-
-<!-- La lingua scelta si applica prima del disegno, così non si vede il cambio -->
-<script>
-try{
-  var L = localStorage.getItem('lang');
-  if(L === 'it' || L === 'en'){
-    document.documentElement.setAttribute('data-lang', L);
-    document.documentElement.setAttribute('lang', L);
-  }
-}catch(e){}
-</script>
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-
-<link rel="stylesheet" href="assets/site.css?v=11">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="preload" href="assets/fonts/host-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css?v=71594dd8">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebSite","name":"Federico Fassio","alternateName":"federicofassio.it","url":"https://federicofassio.it/"},{"@context":"https://schema.org","@type":"Person","name":"Federico Fassio","url":"https://federicofassio.it/","jobTitle":"CubeSat project manager and CubeSAR chief engineer, Space Eagle APS","email":"mailto:fedefas.210@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Torino","addressCountry":"IT"},"affiliation":{"@type":"Organization","name":"Space Eagle APS","url":"https://www.spaceeagle.it"},"knowsAbout":["Synthetic aperture radar","Earth observation","Onboard edge computing","Machine learning","Rocketry","PCB design"],"sameAs":["https://www.linkedin.com/in/federico-fassio-202a623b8/","https://www.instagram.com/federicofassioo/","https://www.tiktok.com/@imdoublef","https://github.com/DoubleF35"]}]</script>
+<script>try{var l=localStorage.getItem('lang');if(l==='it'||l==='en'){var h=document.documentElement;h.setAttribute('data-lang',l);h.setAttribute('lang',l)}}catch(e){}</script>
 </head>
 <body>
-<a class="skip" href="#main" data-l="en">Skip to content</a>
-<a class="skip" href="#main" data-l="it">Salta al contenuto</a>
-
-<nav class="nav" id="nav">
-  <div class="nav__in">
-    <a class="brand" href="#top">
-      <!-- Il marchio: nove tacche a campana su una riga, come il cumulo dell'hero -->
-      <svg viewBox="0 0 17 14" aria-hidden="true"><rect class="h" x="0" y="11" width="1" height="2"/><rect class="h" x="2" y="9" width="1" height="4"/><rect x="4" y="6" width="1" height="7"/><rect x="6" y="3" width="1" height="10"/><rect x="8" y="0" width="1" height="13"/><rect x="10" y="3" width="1" height="10"/><rect x="12" y="6" width="1" height="7"/><rect class="h" x="14" y="9" width="1" height="4"/><rect class="h" x="16" y="11" width="1" height="2"/><rect class="h" x="0" y="13" width="17" height="1"/></svg>
-      Federico Fassio
-    </a>
-    <ul class="nav__links" id="navlinks">
-      <li><a href="#about"><span data-l="en">About</span><span data-l="it">Chi sono</span></a></li>
-      <li><a href="#projects"><span data-l="en">Projects</span><span data-l="it">Progetti</span></a></li>
-      <li><a href="#path"><span data-l="en">Timeline</span><span data-l="it">Percorso</span></a></li>
-      <li><a href="#stack">Stack</a></li>
-      <li><a href="#contact"><span data-l="en">Contact</span><span data-l="it">Contatti</span></a></li>
-      <li class="nav__extra"><a href="https://github.com/DoubleF35" rel="me">GitHub</a></li>
-      <li class="nav__extra"><a href="https://www.instagram.com/federicofassioo/" rel="me">Instagram</a></li>
-      <li class="nav__extra"><a href="https://www.tiktok.com/@imdoublef" rel="me">TikTok</a></li>
-    </ul>
-    <div class="nav__end">
-      <div class="lang" id="lang" role="group" aria-label="Lingua / Language">
-        <button type="button" value="en" lang="en" aria-pressed="true">EN</button><span aria-hidden="true">·</span><button type="button" value="it" lang="it" aria-pressed="false">IT</button>
-      </div>
-      <a class="nav__gh" href="https://github.com/DoubleF35" rel="me">GitHub</a>
-      <button type="button" class="burger" id="burger" aria-expanded="false" aria-controls="navlinks">
-        <i aria-hidden="true"></i>Menu
-      </button>
-    </div>
-  </div>
-  <span class="nav__comb" aria-hidden="true"></span>
-</nav>
-
-<header class="hero" id="top">
-  <canvas class="hero__comb" aria-hidden="true"></canvas>
-  <span class="hero__horizon" aria-hidden="true"></span>
-  <div class="hero__in">
-    <h1>
-      <span data-l="en">I build things that have to work <em>on their own</em>.</span>
-      <span data-l="it">Costruisco cose che devono funzionare <em>da&nbsp;sole</em>.</span>
-    </h1>
-    <p class="hero__deck" data-l="en">Federico Fassio, <span class="age-now">16</span>, Turin. CubeSat project manager and CubeSAR chief engineer at Space Eagle, co-founder of YET.</p>
-    <p class="hero__deck" data-l="it">Federico Fassio, <span class="age-now">16</span> anni, Torino. Project manager dei CubeSat e chief engineer di CubeSAR in Space Eagle, cofondatore di YET.</p>
-    <p class="hero__links">
-      <a href="#projects"><span data-l="en">Projects</span><span data-l="it">Progetti</span></a>
-      <a href="#contact"><span data-l="en">Get in touch</span><span data-l="it">Scrivimi</span></a>
-    </p>
-  </div>
+<a class="skip" href="#main"><span data-l="en">Skip to content</span><span data-l="it">Salta al contenuto</span></a>
+<header class="nav">
+  <a class="nav__me" href="./">Federico Fassio</a>
+  <nav class="nav__links" aria-label="Menu">
+    <a href="#work"><span data-l="en">Work</span><span data-l="it">Progetti</span></a>
+    <a href="#path"><span data-l="en">Timeline</span><span data-l="it">Percorso</span></a>
+    <a href="#about"><span data-l="en">About</span><span data-l="it">Chi sono</span></a>
+    <a href="#contact"><span data-l="en">Contact</span><span data-l="it">Contatti</span></a>
+  </nav>
+  <div class="lang" role="group" aria-label="Language"><button type="button" value="en" aria-pressed="true">EN</button><button type="button" value="it" aria-pressed="false">IT</button></div>
+  <a class="pill on" href="mailto:fedefas.210@gmail.com"><span data-l="en">Get in touch</span><span data-l="it">Scrivimi</span></a>
+  <button class="burger" type="button" aria-expanded="false">Menu</button>
 </header>
-
 <main id="main">
-
-  <!-- ====================== RISULTATI ======================
-       Cinque numeri, e ognuno porta alla pagina che lo spiega. I piazzamenti
-       sono in oro, come nel resto del sito; i conteggi no. -->
-  <section class="facts" aria-labelledby="facts-h"><div class="wrap">
-    <h2 class="vh" id="facts-h"><span data-l="en">Results</span><span data-l="it">Risultati</span></h2>
-    <ul>
-      <li class="is-prize"><a href="iceroute/">
-        <b><span data-l="en">1<i>st</i></span><span data-l="it">1º</span></b>
-        <span class="lab">EO Makerspace Hackathon 2026, ESA <span class="nw">Φ-lab</span></span>
-      </a></li>
-      <li class="is-prize"><a href="tobe/">
-        <b><span data-l="en">2<i>nd</i></span><span data-l="it">2º</span></b>
-        <span class="lab"><span data-l="en">hackTurin 2026, Smart Crossing challenge</span><span data-l="it">hackTurin 2026, challenge Smart Crossing</span></span>
-      </a></li>
-      <li class="is-prize"><a href="edunity/">
-        <b><span data-l="en">2<i>nd</i></span><span data-l="it">2º</span></b>
-        <span class="lab"><span data-l="en">Fin4Teen 2026, SellaLab, national ranking</span><span data-l="it">Fin4Teen 2026, SellaLab, classifica nazionale</span></span>
-      </a></li>
-      <li><a href="yet-community/">
-        <b>150</b>
-        <span class="lab"><span data-l="en">YET members, from Turin to Rome</span><span data-l="it">membri di YET, da Torino a Roma</span></span>
-      </a></li>
-      <li><a href="https://www.tiktok.com/@imdoublef" rel="me">
-        <b>10<i>M+</i></b>
-        <span class="lab"><span data-l="en">views across my accounts</span><span data-l="it">visualizzazioni sui miei account</span></span>
-      </a></li>
-    </ul>
-  </div></section>
-
-  <!-- ====================== CHI SONO ====================== -->
-  <section id="about"><div class="wrap">
-    <h2><span data-l="en">About</span><span data-l="it">Chi sono</span></h2>
-    <div class="about">
-      <div>
-        <p data-l="en">
-          I am <span class="age-now">16</span> and a student at Liceo Scientifico Galileo Ferraris in Turin.
-          At <a href="https://www.spaceeagle.it">Space Eagle APS</a>, the student rocketry team, I am
-          project manager of the CubeSat projects, <a href="iceroute/">IceRoute</a> and
-          <a href="cubesar/">CubeSAR</a>, and chief engineer of CubeSAR. I co-founded <a href="yet-community/">YET</a> and
-          <a href="edunity/">EdUnity</a>, and built the
-          <a href="seeker/">Seeker programme</a>: rockets designed in simulation, instrumented,
-          flown and recovered.
-        </p>
-        <p data-l="it">
-          Ho <span class="age-now">16</span> anni e studio al Liceo Scientifico Galileo Ferraris di Torino.
-          In <a href="https://www.spaceeagle.it">Space Eagle APS</a>, il team studentesco di
-          missilistica, sono project manager dei progetti CubeSat, <a href="iceroute/">IceRoute</a>
-          e <a href="cubesar/">CubeSAR</a>, e chief engineer di CubeSAR. Ho cofondato
-          <a href="yet-community/">YET</a> ed <a href="edunity/">EdUnity</a>, e ho
-          costruito il <a href="seeker/">programma Seeker</a>: razzi progettati in simulazione,
-          strumentati, lanciati e recuperati.
-        </p>
-        <p data-l="en">
-          On <a href="https://www.tiktok.com/@imdoublef" rel="me">TikTok</a> I document what I build and
-          talk about deep tech and space: almost 10k followers, and more than 10 million views across
-          my accounts.
-        </p>
-        <p data-l="it">
-          Su <a href="https://www.tiktok.com/@imdoublef" rel="me">TikTok</a> racconto quello che costruisco
-          e parlo di deep tech e spazio: quasi 10k follower e più di 10 milioni di visualizzazioni
-          complessive sui miei account.
-        </p>
-        <p data-l="en">I usually start from a real physical problem and try to end up with something that runs.</p>
-        <p data-l="it">Di solito parto da un problema fisico vero e cerco di arrivare a qualcosa che gira.</p>
-      </div>
-      <figure class="portrait">
-        <span class="frame"><img src="img/ritratto.jpeg?v=2" width="1600" height="1690" alt="Federico Fassio" loading="lazy" decoding="async"></span>
-      </figure>
+<section class="story" data-step="-1" aria-label="IceRoute">
+  <div class="pin">
+    <canvas id="ice" aria-hidden="true"></canvas>
+    <div class="hero">
+      <h1><span data-l="en">I build things that have to work on their own.</span><span data-l="it">Costruisco cose che devono funzionare da sole.</span></h1>
+      <p class="lede"><span data-l="en">Federico Fassio, <span class="age">17</span>, Turin. I lead the CubeSat program at Space Eagle, and our next experiment is registered for an ESA satellite.</span><span data-l="it">Federico Fassio, <span class="age">17</span> anni, Torino. Guido il programma CubeSat di Space Eagle, e il nostro prossimo esperimento è registrato per un satellite ESA.</span></p>
+      <div class="pills"><a class="pill on" href="#work"><span data-l="en">See the work</span><span data-l="it">Guarda i progetti</span></a><a class="pill" href="#contact"><span data-l="en">Get in touch</span><span data-l="it">Scrivimi</span></a></div>
     </div>
-  </div></section>
+    <div class="cap"><b>55 MB</b><h2><span data-l="en">One radar picture of the Arctic</span><span data-l="it">Una foto radar dell'Artico</span></h2><p><span data-l="en">Radar sees the ice through clouds and in the dark. But the whole scene has to reach the ground before anyone can read it, and by then the ice has moved.</span><span data-l="it">Il radar vede il ghiaccio attraverso le nuvole e al buio. Però tutta la scena deve arrivare a terra prima che qualcuno la legga, e intanto il ghiaccio si è mosso.</span></p></div>
+    <div class="cap"><b>2 MB</b><h2><span data-l="en">A neural network small enough to go along</span><span data-l="it">Una rete neurale abbastanza piccola da viaggiare con lui</span></h2><p><span data-l="en">I trained it to split the scene into open water, thin ice and thick ice. It is made to run on the satellite, right after the picture.</span><span data-l="it">L'ho addestrata a dividere la scena in acqua libera, ghiaccio sottile e ghiaccio spesso. È fatta per girare sul satellite, subito dopo la foto.</span></p></div>
+    <div class="cap"><b>522 km</b><h2><span data-l="en">The route this ship is allowed to take</span><span data-l="it">La rotta che questa nave può fare davvero</span></h2><p><span data-l="en">The straight line is 496 km, but it crosses land and ice that the IMO rules forbid to this ship, in red. IceRoute finds the way around: 23 and a half hours.</span><span data-l="it">La linea retta è di 496 km, ma attraversa terra e ghiaccio che le regole IMO vietano a questa nave, in rosso. IceRoute trova la strada per girarci intorno: 23 ore e mezza.</span></p></div>
+    <div class="cap"><b>148 KB</b><h2><span data-l="en">What the ship actually needs</span><span data-l="it">Quello che serve davvero alla nave</span></h2><p><span data-l="en">The ice map and the route, 439 times less data than the picture. This idea won ESA's EO Makerspace Hackathon in June 2026.</span><span data-l="it">La mappa del ghiaccio e la rotta, 439 volte meno dati della foto. Con questa idea abbiamo vinto l'EO Makerspace Hackathon dell'ESA a giugno 2026.</span></p><a class="pill" href="iceroute/"><span data-l="en">Open IceRoute</span><span data-l="it">Apri IceRoute</span></a></div>
+    <div class="ticks"><span><span data-l="en">A real Sentinel-1 scene: Hudson Strait, 1 July 2020. Map and route come from IceRoute, run on the ground.</span><span data-l="it">Una scena Sentinel-1 vera: Stretto di Hudson, 1 luglio 2020. Mappa e rotta sono di IceRoute, calcolate a terra.</span></span><ol aria-hidden="true"><li><i></i></li><li><i></i></li><li><i></i></li><li><i></i></li></ol></div>
+  </div>
+</section>
 
-  <!-- ====================== PROGETTI ====================== -->
-  <section id="projects"><div class="wrap">
-    <canvas class="sep" aria-hidden="true"></canvas>
-    <h2><span data-l="en">Projects</span><span data-l="it">Progetti</span></h2>
+<section class="sec wrap" id="results">
+  <div class="head"><h2><span data-l="en">What came out of it</span><span data-l="it">Cosa ne è uscito</span></h2></div>
+  <div class="grid res">
+    <a class="box lead" href="iceroute/"><span class="pic raw"><img src="img/esa-hackathon.jpeg" width="1125" height="671" alt="The Space Eagle team at ESA in Frascati with the first prize" data-it="Il team Space Eagle all'ESA di Frascati con il primo premio" loading="lazy" decoding="async"></span><span class="big"><span data-l="en">1st</span><span data-l="it">1º</span></span><p><span data-l="en"><strong>EO Makerspace Hackathon, ESA <span class="nb">Φ-lab</span></strong>With IceRoute. Frascati, June 2026.</span><span data-l="it"><strong>EO Makerspace Hackathon, ESA <span class="nb">Φ-lab</span></strong>Con IceRoute. Frascati, giugno 2026.</span></p></a>
+    <a class="box" href="tobe/"><span class="big"><span data-l="en">2nd</span><span data-l="it">2º</span></span><p><span data-l="en"><strong>hackTurin 2026</strong>With To.Be, Smart Crossing challenge.</span><span data-l="it"><strong>hackTurin 2026</strong>Con To.Be, challenge Smart Crossing.</span></p></a>
+    <a class="box" href="edunity/"><span class="big"><span data-l="en">2nd</span><span data-l="it">2º</span></span><p><span data-l="en"><strong>Fin4Teen, SellaLab</strong>With EdUnity, national ranking.</span><span data-l="it"><strong>Fin4Teen, SellaLab</strong>Con EdUnity, classifica nazionale.</span></p></a>
+    <a class="box" href="yet-community/"><span class="big">200</span><p><span data-l="en"><strong>Members in YET</strong>And seven events across Italy.</span><span data-l="it"><strong>Ragazzi in YET</strong>E sette eventi in giro per l'Italia.</span></p></a>
+    <a class="box" href="https://www.tiktok.com/@imdoublef" target="_blank" rel="noopener"><span class="big">10M</span><p><span data-l="en"><strong>Views on my videos</strong>I film what I build, as @imdoublef.</span><span data-l="it"><strong>Visualizzazioni</strong>Filmo quello che costruisco, su @imdoublef.</span></p></a>
+  </div>
+</section>
 
-    <!-- Uno grande, due medi, tre piccoli: il peso segue l'ordine. Stesso
-         markup per tutti (a.pitem > .frame + .pitem__text), cambia solo la
-         classe sul <li>: is-feat, is-wide, niente. -->
-    <ul class="plist">
-      <li id="iceroute" class="is-feat has-sub"><a class="pitem" href="iceroute/">
-        <span class="frame"><video data-lazy data-anim="img/iceroute-console.avif" muted loop playsinline preload="none" width="1280" height="748" poster="img/iceroute-console-poster.jpg"><source src="img/iceroute-console.mp4" type="video/mp4"></video></span>
-        <div class="pitem__text">
-          <p class="pitem__meta"><span data-l="en">Project manager and software author · Space Eagle APS</span><span data-l="it">Project manager e autore del software · Space Eagle APS</span></p>
-          <h3 class="pitem__name">IceRoute</h3>
-          <p class="pitem__deck" data-l="en">Sea ice segmentation onboard the satellite, and the Arctic route computed in orbit.</p>
-          <p class="pitem__deck" data-l="it">Segmentazione del ghiaccio marino a bordo del satellite, e la rotta artica calcolata in orbita.</p>
-          <p class="pitem__prize"><b><span data-l="en">1st</span><span data-l="it">1º</span></b><span>EO Makerspace Hackathon 2026, ESA <span class="nw">Φ-lab</span></span></p>
-          <dl class="sheet">
-            <div><dt><span data-l="en">Downlink reduction, measured</span><span data-l="it">Riduzione del downlink, misurata</span></dt><dd>439 : 1</dd></div>
-            <div><dt><span data-l="en">Packet sent to the ship</span><span data-l="it">Pacchetto inviato alla nave</span></dt><dd>148 KB</dd></div>
-            <div><dt><span data-l="en">Model on board</span><span data-l="it">Modello a bordo</span></dt><dd>2&nbsp;MB INT8</dd></div>
-          </dl>
-          <span class="pitem__go"><span data-l="en">Open the project</span><span data-l="it">Apri il progetto</span></span>
-        </div>
-      </a>
-      <!-- Egida sta dentro IceRoute: una riga sotto, non una voce a sé -->
-      <a class="psub" href="iceroute/egida/">
-        <span class="psub__lab"><span data-l="en">Inside IceRoute</span><span data-l="it">Dentro IceRoute</span></span>
-        <span class="psub__name">Egida</span>
-        <span class="psub__deck"><span data-l="en">The Arctic route that burns the least fuel. Selected by SVST, Silicon Valley Study Tour.</span><span data-l="it">La rotta artica che consuma meno carburante. Selezionata da SVST, Silicon Valley Study Tour.</span></span>
-        <span class="pitem__go"><span data-l="en">Open Egida</span><span data-l="it">Apri Egida</span></span>
-      </a></li>
-      <li id="cubesar" class="is-wide"><a class="pitem" href="cubesar/">
-        <span class="frame"><img src="img/cubesar-montaggio.jpg" width="960" height="720" alt="" loading="lazy"></span>
-        <div class="pitem__text">
-          <p class="pitem__meta"><span data-l="en">Project manager and chief engineer · In development</span><span data-l="it">Project manager e chief engineer · In sviluppo</span></p>
-          <h3 class="pitem__name">CubeSAR</h3>
-          <p class="pitem__deck" data-l="en">A 2U CubeSat demo that turns towards the light, recharges, and processes its pictures onboard with a neural model.</p>
-          <p class="pitem__deck" data-l="it">Una demo di CubeSat 2U che si orienta verso la luce, si ricarica ed elabora a bordo le sue foto con un modello neurale.</p>
-          <span class="pitem__go"><span data-l="en">Open the project</span><span data-l="it">Apri il progetto</span></span>
-        </div>
-      </a></li>
-      <li id="yet" class="is-wide"><a class="pitem" href="yet-community/">
-        <span class="frame"><img src="img/yet.jpg" width="1600" height="1200" alt="" loading="lazy"></span>
-        <div class="pitem__text">
-          <p class="pitem__meta"><span data-l="en">Co-founder · 150 members</span><span data-l="it">Cofondatore · 150 membri</span></p>
-          <h3 class="pitem__name">YET</h3>
-          <p class="pitem__deck" data-l="en">A club for 16 to 23-year-olds who are building something. No selection, no fee, 150 members from Turin to Rome.</p>
-          <p class="pitem__deck" data-l="it">Il club per ragazzi fra i 16 e i 23 anni che stanno costruendo qualcosa. Niente selezione, niente quota, 150 membri da Torino a Roma.</p>
-          <span class="pitem__go"><span data-l="en">Open the project</span><span data-l="it">Apri il progetto</span></span>
-        </div>
-      </a></li>
-      <li id="tobe"><a class="pitem" href="tobe/">
-        <span class="frame"><img src="img/hackturin-premio.jpg" width="1600" height="1067" alt="" loading="lazy"></span>
-        <div class="pitem__text">
-          <p class="pitem__meta">hackTurin 2026 · Space Eagle / To.Be</p>
-          <h3 class="pitem__name">To.Be</h3>
-          <p class="pitem__deck" data-l="en">Pods on city buses that spot abandoned waste and full bins, and an open platform that sends each report to whoever has to fix it. Four of us built it in a weekend.</p>
-          <p class="pitem__deck" data-l="it">Pod sui bus di linea che riconoscono rifiuti abbandonati e cassonetti pieni, e una piattaforma aperta che manda ogni segnalazione a chi deve intervenire. L'abbiamo costruita in quattro in un fine settimana.</p>
-          <p class="pitem__prize"><b><span data-l="en">2nd</span><span data-l="it">2º</span></b><span data-l="en">hackTurin 2026, Smart Crossing challenge</span><span data-l="it">hackTurin 2026, challenge Smart Crossing</span></p>
-          <span class="pitem__go"><span data-l="en">Open the project</span><span data-l="it">Apri il progetto</span></span>
-        </div>
-      </a></li>
-      <li id="seeker"><a class="pitem" href="seeker/">
-        <span class="frame"><img src="img/seeker-ii-scrivania.jpg" width="1024" height="768" alt="" loading="lazy"></span>
-        <div class="pitem__text">
-          <p class="pitem__meta"><span data-l="en">2 vehicles · First rocket at 14</span><span data-l="it">2 vettori · Primo razzo a 14 anni</span></p>
-          <h3 class="pitem__name"><span data-l="en">Seeker programme</span><span data-l="it">Programma Seeker</span></h3>
-          <p class="pitem__deck" data-l="en">Model rockets designed end to end, from the simulation to the recovery. <span class="nw">Seeker-II</span> carries a flight computer I designed.</p>
-          <p class="pitem__deck" data-l="it">Razzi modellistici progettati dall'inizio alla fine, dalla simulazione al recupero. <span class="nw">Seeker-II</span> porta un computer di volo progettato da me.</p>
-          <span class="pitem__go"><span data-l="en">Open the project</span><span data-l="it">Apri il progetto</span></span>
-        </div>
-      </a></li>
-      <li id="edunity"><a class="pitem" href="edunity/">
-        <span class="frame"><img src="img/edunity.jpeg" width="1600" height="1200" alt="" loading="lazy"></span>
-        <div class="pitem__text">
-          <p class="pitem__meta"><span data-l="en">Co-founder · Online</span><span data-l="it">Cofondatore · Online</span></p>
-          <h3 class="pitem__name">EdUnity</h3>
-          <p class="pitem__deck" data-l="en">A free platform for studying with AI, designed especially for students with learning disabilities and student athletes. More than a thousand registered users.</p>
-          <p class="pitem__deck" data-l="it">Una piattaforma gratuita per studiare con l'AI, pensata in particolare per studenti con DSA e studenti-atleti. Più di mille utenti registrati.</p>
-          <p class="pitem__prize"><b><span data-l="en">2nd</span><span data-l="it">2º</span></b><span>Fin4Teen 2026, SellaLab</span></p>
-          <span class="pitem__go"><span data-l="en">Open the project</span><span data-l="it">Apri il progetto</span></span>
-        </div>
-      </a></li>
-    </ul>
-
-    <div class="more">
-      <h3><span data-l="en">Also on GitHub</span><span data-l="it">Altro su GitHub</span></h3>
-      <ul>
-        <li><a href="https://github.com/DoubleF35/afterword">
-          <span class="name">afterword</span>
-          <span class="desc" data-l="en">Chat with someone from your message history, in their voice. Style and memory, no fine-tuning.</span>
-          <span class="desc" data-l="it">Parlare con qualcuno a partire dalla cronologia dei messaggi, con la sua voce. Stile e memoria, senza fine-tuning.</span>
-        </a></li>
-        <li><a href="https://doublef35.github.io/unsited/">
-          <span class="name">unsited</span>
-          <span class="desc" data-l="en">Find local businesses with no website, on the map. Fully client-side, built on Google Maps.</span>
-          <span class="desc" data-l="it">Trova sulla mappa le attività locali senza sito. Tutto lato client, costruito su Google Maps.</span>
-        </a></li>
-      </ul>
+<section class="sec wrap" id="opssat">
+  <div class="ops">
+    <div>
+      <h2><span data-l="en">Next, a real satellite</span><span data-l="it">Adesso, un satellite vero</span></h2>
+      <p class="lede"><span data-l="en">ESA registered our experiment, called ELE, to run on OPS-SAT PRETTY, a CubeSat that is already in orbit. It is IceRoute in its smallest form: radar tiles go up, the network on board tells ice from water, the map comes down.</span><span data-l="it">ESA ha registrato il nostro esperimento, si chiama ELE, per farlo girare su OPS-SAT PRETTY, un CubeSat che è già in orbita. È IceRoute nella forma più piccola: le tessere radar salgono, la rete a bordo distingue ghiaccio e acqua, la mappa scende.</span></p>
+      <ol class="steps">
+        <li class="done"><span><span data-l="en">2 Dec 2026</span><span data-l="it">2 dic 2026</span></span><span><span data-l="en">Registered by ESA</span><span data-l="it">Registrato da ESA</span></span></li>
+        <li class="done"><span><span data-l="en">15 Dec 2026</span><span data-l="it">15 dic 2026</span></span><span><span data-l="en">Flight package v1.0 delivered</span><span data-l="it">Pacchetto di volo v1.0 consegnato</span></span></li>
+        <li class="now"><span><span data-l="en">Next</span><span data-l="it">Prossimo</span></span><span><span data-l="en">Test on the FlatSat at TU Graz</span><span data-l="it">Prova sul FlatSat a TU Graz</span></span></li>
+        <li><span><span data-l="en">Then</span><span data-l="it">Poi</span></span><span><span data-l="en">The run in orbit</span><span data-l="it">La prova in orbita</span></span></li>
+      </ol>
     </div>
-  </div></section>
+    <div>
+      <div class="board" role="img" aria-label="Radar tiles turning into an ice map"></div>
+      <p class="note"><span data-l="en">Radar on one side, ice map on the other. Sea ice off East Greenland, 13 October 2020, mapped by IceRoute's network on my PC. Touch a tile to see the radar again.</span><span data-l="it">Da una parte il radar, dall'altra la mappa del ghiaccio. Groenlandia orientale, 13 ottobre 2020, mappata dalla rete di IceRoute sul mio PC. Tocca una tessera per rivedere il radar.</span></p>
+    </div>
+  </div>
+</section>
 
-  <!-- ====================== PERCORSO ====================== -->
-  <section id="path"><div class="wrap">
-    <canvas class="sep" aria-hidden="true"></canvas>
-    <h2><span data-l="en">Timeline</span><span data-l="it">Percorso</span></h2>
-    <p class="lede-i" data-l="en">Almost everything on this page I did at 16, alongside school.</p>
-    <p class="lede-i" data-l="it">Quasi tutto quello che c'è in questa pagina l'ho fatto a 16 anni, insieme alla scuola.</p>
+<section class="sec wrap" id="cubesar">
+  <div class="bay">
+    <div class="bay__t"><h2>CubeSAR</h2><p class="lede"><span data-l="en">A 2U satellite we are building to fly under a stratospheric balloon. It takes its own radar images, processes them on board and sends down only the result.</span><span data-l="it">Un satellite 2U che stiamo costruendo per volare sotto un pallone stratosferico. Fa le sue immagini radar, le elabora a bordo e manda giù solo il risultato.</span></p><a class="pill" href="cubesar/"><span data-l="en">Open CubeSAR</span><span data-l="it">Apri CubeSAR</span></a></div>
+    <div class="cv"><canvas id="sat" role="img" aria-label="3D model of the CubeSAR 2U that comes apart while you scroll"></canvas>
+      <div class="tag dn" data-at="ant"><span><span data-l="en">Radar antenna, 5.8 GHz</span><span data-l="it">Antenna radar, 5,8 GHz</span></span></div>
+      <div class="tag wide" data-at="sol"><span><span data-l="en">Solar cells</span><span data-l="it">Celle solari</span></span></div>
+      <div class="tag t3" data-at="rad"><span><span data-l="en">Radar board</span><span data-l="it">Scheda radar</span></span></div>
+      <div class="tag wide t2" data-at="obc"><span><span data-l="en">Onboard computer</span><span data-l="it">Computer di bordo</span></span></div>
+    </div>
+    <p class="note"><span data-l="en">Simplified model, drawn from our CAD. Drag to turn it.</span><span data-l="it">Modello semplificato, disegnato dal nostro CAD. Trascinalo per girarlo.</span></p>
+  </div>
+  <div class="grid spec">
+    <div class="box"><b><span data-l="en">30.3 km</span><span data-l="it">30,3 km</span></b><p><span data-l="en">Where the balloon bursts in our flight simulation, after 74 minutes. Then a parachute.</span><span data-l="it">Dove scoppia il pallone nella nostra simulazione di volo, dopo 74 minuti. Poi paracadute.</span></p></div>
+    <div class="box"><b><span data-l="en">5.8 GHz</span><span data-l="it">5,8 GHz</span></b><p><span data-l="en">A radar we designed ourselves, made to image the ground about 10 km away.</span><span data-l="it">Un radar progettato da noi, per riprendere il terreno a circa 10 km di distanza.</span></p></div>
+    <div class="box"><b>227 mm</b><p><span data-l="en">Long, and 100 by 100 on the ends. Two CubeSat units, one next to the other.</span><span data-l="it">Di lunghezza, e 100 per 100 alle estremità. Due unità CubeSat, una accanto all'altra.</span></p></div>
+    <div class="box"><b><span data-l="en">4 students</span><span data-l="it">4 studenti</span></b><p><span data-l="en">Is the team I coordinate. I am project manager and chief engineer.</span><span data-l="it">È il team che coordino. Sono project manager e chief engineer.</span></p></div>
+  </div>
+</section>
 
-    <ol class="tl">
-      <li class="is-now is-key">
-        <p class="tl__when"><span class="tl__date"><span data-l="en">Feb&nbsp;2026 – now</span><span data-l="it">feb&nbsp;2026 – oggi</span></span><span class="tl__age"><span data-l="en">from age 16</span><span data-l="it">dai 16 anni</span></span></p>
-        <div class="tl__body">
-          <div class="tl__text">
-            <h3 class="tl__name"><a href="https://www.spaceeagle.it">Space Eagle APS</a></h3>
-            <p class="tl__role" data-l="en">CubeSat project manager, CubeSAR chief engineer · Turin</p>
-            <p class="tl__role" data-l="it">Project manager CubeSat, chief engineer di CubeSAR · Torino</p>
-            <p class="tl__line" data-l="en">A student rocketry team. I am project manager of its two CubeSat projects, <a href="cubesar/">CubeSAR</a> and <a href="iceroute/">IceRoute</a>, and chief engineer of CubeSAR.</p>
-            <p class="tl__line" data-l="it">Un team studentesco di missilistica. Sono project manager dei suoi due progetti CubeSat, <a href="cubesar/">CubeSAR</a> e <a href="iceroute/">IceRoute</a>, e chief engineer di CubeSAR.</p>
-            <details class="tl__more">
-              <summary><span data-l="en">Read the story</span><span data-l="it">Leggi la storia</span></summary>
-              <div class="tl__story">
-                <p data-l="en">
-                  The team builds everything in house, from propulsion to avionics. I joined as an
-                  associate member in February 2026 and have worked on ICARO and IceRoute since then.
-                  Since August 2026 I have been planning and splitting the work on the two CubeSat
-                  projects, and checking that what we present outside matches the technical side.
-                </p>
-                <p data-l="it">
-                  Il team sviluppa tutto in casa, dalla propulsione all'avionica. Sono entrato come socio
-                  a febbraio 2026 e da allora lavoro su ICARO e IceRoute. Da agosto 2026 pianifico e divido il
-                  lavoro sui due progetti CubeSat, e controllo che quello che presentiamo all'esterno
-                  corrisponda alla parte tecnica.
-                </p>
-              </div>
-            </details>
-          </div>
-        </div>
-      </li>
-      <li class="is-now is-key">
-        <p class="tl__when"><span class="tl__date"><span data-l="en">Jul&nbsp;2026 – now</span><span data-l="it">lug&nbsp;2026 – oggi</span></span><span class="tl__age"><span data-l="en">from age 16</span><span data-l="it">dai 16 anni</span></span></p>
-        <div class="tl__body">
-          <div class="tl__text">
-            <h3 class="tl__name"><a href="yet-community/">YET · Young Entrepreneurs Together</a></h3>
-            <p class="tl__role" data-l="en">Co-founder · Turin</p>
-            <p class="tl__role" data-l="it">Cofondatore · Torino</p>
-            <p class="tl__line" data-l="en">A club for young people who are building something. 150 members, from Turin to Rome.</p>
-            <p class="tl__line" data-l="it">Un club per ragazzi che stanno costruendo qualcosa. 150 membri, da Torino a Roma.</p>
-            <details class="tl__more">
-              <summary><span data-l="en">Read the story</span><span data-l="it">Leggi la storia</span></summary>
-              <div class="tl__story">
-                <ul data-l="en">
-                  <li>I run the meetings where members present their projects and get direct criticism</li>
-                  <li>I keep in touch with local founders, mentors and startups</li>
-                  <li>I look after the website, the tools and the online channels</li>
-                </ul>
-                <ul data-l="it">
-                  <li>Conduco gli incontri in cui i membri presentano i loro progetti e ricevono critiche dirette</li>
-                  <li>Tengo i contatti con founder, mentor e startup del territorio</li>
-                  <li>Curo il sito, gli strumenti e i canali online</li>
-                </ul>
-              </div>
-            </details>
-          </div>
-        </div>
-      </li>
-      <li>
-        <p class="tl__when"><span class="tl__date"><span data-l="en">Nov&nbsp;2026</span><span data-l="it">nov&nbsp;2026</span></span><span class="tl__age"><span data-l="en">age 16</span><span data-l="it">16 anni</span></span></p>
-        <div class="tl__body">
-          <div class="tl__text">
-            <h3 class="tl__name"><a href="iceroute/egida/">SVST Hackathon</a></h3>
-            <p class="tl__role" data-l="en">With Egida · Verbania</p>
-            <p class="tl__role" data-l="it">Con Egida · Verbania</p>
-            <p class="tl__line" data-l="en">Egida is built on <a href="iceroute/">IceRoute</a>: the Arctic route that burns the least fuel, computed from the ice the satellite sees, with an MVP that runs the neural network in the browser.</p>
-            <p class="tl__line" data-l="it">Egida nasce da <a href="iceroute/">IceRoute</a>: la rotta artica che consuma meno carburante, calcolata dal ghiaccio che vede il satellite, con un MVP che fa girare la rete neurale nel browser.</p>
-            <p class="tl__prize" data-l="en">Selected by SVST, Silicon Valley Study Tour</p>
-            <p class="tl__prize" data-l="it">Selezionata da SVST, Silicon Valley Study Tour</p>
-          </div>
-        </div>
-      </li>
-      <li>
-        <p class="tl__when"><span class="tl__date"><span data-l="en">Oct&nbsp;2026</span><span data-l="it">ott&nbsp;2026</span></span><span class="tl__age"><span data-l="en">age 16</span><span data-l="it">16 anni</span></span></p>
-        <div class="tl__body">
-          <div class="tl__text">
-            <h3 class="tl__name"><a href="tobe/">hackTurin 2026</a></h3>
-            <p class="tl__role" data-l="en">Space Eagle / To.Be team · Turin</p>
-            <p class="tl__role" data-l="it">Team Space Eagle / To.Be · Torino</p>
-            <p class="tl__line" data-l="en">Pods on city buses that spot abandoned waste and full bins, and an open platform that sends each report to whoever has to fix it. Four of us built it in a weekend.</p>
-            <p class="tl__line" data-l="it">Pod sui bus di linea che riconoscono rifiuti abbandonati e cassonetti pieni, e una piattaforma aperta che manda ogni segnalazione a chi deve intervenire. L'abbiamo costruita in quattro in un fine settimana.</p>
-            <p class="tl__prize" data-l="en">Smart Crossing challenge by GOMA Elettronica, €1,000</p>
-            <p class="tl__prize" data-l="it">Challenge Smart Crossing di GOMA Elettronica, 1.000&nbsp;€</p>
-          </div>
-          <p class="ord"><span data-l="en">2nd</span><span data-l="it">2º</span></p>
-        </div>
-      </li>
-      <li>
-        <p class="tl__when"><span class="tl__date"><span data-l="en">2026</span><span data-l="it">2026</span></span><span class="tl__age"><span data-l="en">age 16</span><span data-l="it">16 anni</span></span></p>
-        <div class="tl__body">
-          <div class="tl__text">
-            <h3 class="tl__name"><a href="seeker/">Seeker-II</a></h3>
-            <p class="tl__role" data-l="en">Model rocket · Seeker programme</p>
-            <p class="tl__role" data-l="it">Razzo modellistico · programma Seeker</p>
-            <p class="tl__line" data-l="en">It carries a flight computer I designed: <span class="nw">ESP32-C3</span>, altimeter, IMU and LoRa telemetry at 433&nbsp;MHz.</p>
-            <p class="tl__line" data-l="it">Porta un computer di volo progettato da me: <span class="nw">ESP32-C3</span>, altimetro, IMU e telemetria LoRa a 433&nbsp;MHz.</p>
-          </div>
-        </div>
-      </li>
-      <li>
-        <p class="tl__when"><span class="tl__date"><span data-l="en">Feb – Jun&nbsp;2026</span><span data-l="it">feb – giu&nbsp;2026</span></span><span class="tl__age"><span data-l="en">age 16</span><span data-l="it">16 anni</span></span></p>
-        <div class="tl__body">
-          <div class="tl__text">
-            <h3 class="tl__name"><a href="edunity/">EdUnity</a></h3>
-            <p class="tl__role" data-l="en">Co-founder, with four schoolmates</p>
-            <p class="tl__role" data-l="it">Cofondatore, con quattro compagni di scuola</p>
-            <p class="tl__line" data-l="en">A free platform for studying with AI, designed especially for students with learning disabilities and student athletes.</p>
-            <p class="tl__line" data-l="it">Una piattaforma gratuita per studiare con l'AI, pensata in particolare per studenti con DSA e studenti-atleti.</p>
-            <p class="tl__prize" data-l="en">Fin4Teen 2026, SellaLab's startup programme, national ranking</p>
-            <p class="tl__prize" data-l="it">Fin4Teen 2026, il programma per startup di SellaLab, classifica nazionale</p>
-          </div>
-          <p class="ord"><span data-l="en">2nd</span><span data-l="it">2º</span></p>
-        </div>
-      </li>
-      <li>
-        <p class="tl__when"><span class="tl__date"><span data-l="en">Dec&nbsp;2025 – Jun&nbsp;2026</span><span data-l="it">dic&nbsp;2025 – giu&nbsp;2026</span></span><span class="tl__age"><span data-l="en">age 16</span><span data-l="it">16 anni</span></span></p>
-        <div class="tl__body">
-          <div class="tl__text">
-            <h3 class="tl__name"><a href="iceroute/">EO Makerspace Hackathon 2026</a></h3>
-            <p class="tl__role">ESA <span class="nw">Φ-lab</span> Challenges · Frascati</p>
-            <p class="tl__line" data-l="en">With IceRoute: sea ice segmentation running onboard the satellite.</p>
-            <p class="tl__line" data-l="it">Con IceRoute: la segmentazione del ghiaccio marino fatta a bordo del satellite.</p>
-            <details class="tl__more">
-              <summary><span data-l="en">Read the story</span><span data-l="it">Leggi la storia</span></summary>
-              <div class="tl__story">
-                <p data-l="en">
-                  Run in collaboration with WMF (We Make Future) and IngeniArs s.r.l. Team: Simone Avella,
-                  Federico Fassio, Giuseppe Mondilla, Lorenzo Razzano. Advisor: Riccardo Apa.
-                </p>
-                <p data-l="it">
-                  In collaborazione con WMF (We Make Future) e IngeniArs s.r.l. Squadra: Simone Avella,
-                  Federico Fassio, Giuseppe Mondilla, Lorenzo Razzano. Advisor: Riccardo Apa.
-                </p>
-              </div>
-            </details>
-          </div>
-          <p class="ord"><span data-l="en">1st</span><span data-l="it">1º</span></p>
-        </div>
-      </li>
-      <li>
-        <p class="tl__when"><span class="tl__date"><span data-l="en">2025</span><span data-l="it">2025</span></span><span class="tl__age"><span data-l="en">age 15</span><span data-l="it">15 anni</span></span></p>
-        <div class="tl__body">
-          <div class="tl__text">
-            <h3 class="tl__name"><a href="seeker/">Seeker-One</a></h3>
-            <p class="tl__role" data-l="en">Model rocket · Seeker programme</p>
-            <p class="tl__role" data-l="it">Razzo modellistico · programma Seeker</p>
-            <p class="tl__line" data-l="en">The first vehicle of the programme, designed in OpenRocket to set the baseline: geometry, stability margin, recovery.</p>
-            <p class="tl__line" data-l="it">Il primo vettore del programma, progettato in OpenRocket per fissare la base: geometria, margine di stabilità, recupero.</p>
-          </div>
-        </div>
-      </li>
-      <li>
-        <p class="tl__when"><span class="tl__date"><span data-l="en">2024</span><span data-l="it">2024</span></span><span class="tl__age"><span data-l="en">age 14</span><span data-l="it">14 anni</span></span></p>
-        <div class="tl__body">
-          <div class="tl__text">
-            <h3 class="tl__name"><a href="seeker/"><span data-l="en">First rocket</span><span data-l="it">Primo razzo</span></a></h3>
-            <p class="tl__role" data-l="en">Model rocket · before Seeker</p>
-            <p class="tl__role" data-l="it">Razzo modellistico · prima di Seeker</p>
-            <p class="tl__line" data-l="en">The first rocket I built, at my desk, a year before <span class="nw">Seeker-One</span>.</p>
-            <p class="tl__line" data-l="it">Il primo razzo che ho costruito, sulla mia scrivania, un anno prima di <span class="nw">Seeker-One</span>.</p>
-          </div>
-        </div>
-      </li>
-      <li class="is-now">
-        <p class="tl__when"><span class="tl__date"><span data-l="en">2023 – now</span><span data-l="it">2023 – oggi</span></span><span class="tl__age"><span data-l="en">from age 13</span><span data-l="it">dai 13 anni</span></span></p>
-        <div class="tl__body">
-          <div class="tl__text">
-            <h3 class="tl__name">Liceo Scientifico Galileo Ferraris</h3>
-            <p class="tl__role" data-l="en">Student · Turin</p>
-            <p class="tl__role" data-l="it">Studente · Torino</p>
-          </div>
-        </div>
-      </li>
-      <li class="is-side">
-        <p class="tl__when"><span class="tl__date"><span data-l="en">Alongside</span><span data-l="it">In parallelo</span></span></p>
-        <div class="tl__body">
-          <div class="tl__text">
-            <h3 class="tl__name"><a href="https://www.tiktok.com/@imdoublef" rel="me">TikTok</a></h3>
-            <p class="tl__role">Content creator · @imdoublef</p>
-            <p class="tl__line" data-l="en">I document what I build, and deep tech and space in general. Almost 10k followers, and more than 10 million views across my accounts.</p>
-            <p class="tl__line" data-l="it">Racconto quello che costruisco, e in generale deep tech e spazio. Quasi 10k follower e più di 10 milioni di visualizzazioni complessive sui miei account.</p>
-          </div>
-        </div>
-      </li>
+<section class="sec wrap" id="work">
+  <div class="head"><h2><span data-l="en">Things I have built</span><span data-l="it">Cose che ho costruito</span></h2><p class="lede"><span data-l="en">Rockets, a community, software, hackathons. Most of it takes something messy, like a radar scene or a pile of PDFs, and gets one useful answer out.</span><span data-l="it">Razzi, una community, software, hackathon. Quasi tutto parte da qualcosa di confuso, come una scena radar o una pila di PDF, e ne tira fuori una risposta utile.</span></p></div>
+  <div class="grid work">
+    <a class="box w7" href="iceroute/"><span class="pic raw"><video data-src="img/iceroute-console-sar.mp4" poster="img/iceroute-console-sar.jpg" width="1280" height="748" muted loop playsinline preload="none" aria-label="The IceRoute console"></video></span><div class="txt"><h3>IceRoute</h3><p><span data-l="en">Sea ice mapping and Arctic routes, sized for a CubeSat. About 25,000 lines of Python and more than 600 tests, written by me after the hackathon.</span><span data-l="it">Mappe del ghiaccio marino e rotte artiche, a misura di CubeSat. Circa 25.000 righe di Python e più di 600 test, scritti da me dopo l'hackathon.</span></p><p class="win"><span data-l="en">1st place, ESA <span class="nb">Φ-lab</span></span><span data-l="it">1º posto, ESA <span class="nb">Φ-lab</span></span></p></div></a>
+    <a class="box w5" href="yet-community/"><span class="pic"><img src="img/yet.jpg" width="1600" height="1200" alt="A YET evening in Turin" data-it="Una serata YET a Torino" loading="lazy" decoding="async"></span><div class="txt"><h3>YET</h3><p><span data-l="en">Young Entrepreneurs Together. A community for people aged 16 to 23 who are building something. No selection, no fee.</span><span data-l="it">Young Entrepreneurs Together. Una community per chi ha fra i 16 e i 23 anni e sta costruendo qualcosa. Niente selezione, niente quota.</span></p><p class="win"><span data-l="en">About 200 members</span><span data-l="it">Circa 200 membri</span></p></div></a>
+    <a class="box w5" href="seeker/"><span class="rocket"><img src="img/seeker-ii-openrocket.png" width="775" height="177" alt="Side view of Seeker-II in OpenRocket" data-it="Vista laterale di Seeker-II in OpenRocket" loading="lazy" decoding="async"></span><div class="txt"><h3>Seeker</h3><p><span data-l="en">Model rockets from simulation to recovery. Seeker-II carries a flight computer I designed and reaches 320 m in OpenRocket.</span><span data-l="it">Razzi modello, dalla simulazione al recupero. Seeker-II porta un computer di volo progettato da me e in OpenRocket arriva a 320 m.</span></p><p class="win"><span data-l="en">First rocket at 14</span><span data-l="it">Primo razzo a 14 anni</span></p></div></a>
+    <a class="box w7" href="tobe/"><span class="pic"><img src="img/hackturin-premio.jpg" width="1600" height="1067" alt="The award ceremony at hackTurin 2026" data-it="La premiazione a hackTurin 2026" loading="lazy" decoding="async"></span><div class="txt"><h3>To.Be</h3><p><span data-l="en">Pods on city buses that spot abandoned waste and full bins and tell whoever has to fix it. Four of us built it in a weekend.</span><span data-l="it">Pod sui bus di linea che riconoscono rifiuti abbandonati e cassonetti pieni e avvisano chi deve intervenire. Costruito in quattro in un fine settimana.</span></p><p class="win"><span data-l="en">2nd place, hackTurin</span><span data-l="it">2º posto, hackTurin</span></p></div></a>
+    <div class="box w4"><div class="laps" aria-hidden="true"><div></div></div><div class="txt"><h3>f4kit</h3><p><span data-l="en">A Python package that reads Formula 4 timing PDFs: 222 sessions, about 93,000 laps, 570 tests. One square, one session. I also wrote down the two models that did not work.</span><span data-l="it">Un pacchetto Python che legge i PDF dei tempi di Formula 4: 222 sessioni, circa 93.000 giri, 570 test. Un quadratino, una sessione. Ho documentato anche i due modelli che non funzionavano.</span></p></div></div>
+    <a class="box w4" href="edunity/"><span class="pic"><img src="img/edunity.jpeg" width="1600" height="1200" alt="The EdUnity team" data-it="Il team di EdUnity" loading="lazy" decoding="async"></span><div class="txt"><h3>EdUnity</h3><p><span data-l="en">A free AI study platform for students with learning disabilities and student athletes. I co-founded it, was CTO, then left.</span><span data-l="it">Una piattaforma gratuita per studiare con l'AI, per studenti con DSA e studenti-atleti. L'ho cofondata, sono stato CTO, poi sono uscito.</span></p><p class="win"><span data-l="en">2nd place, Fin4Teen</span><span data-l="it">2º posto, Fin4Teen</span></p></div></a>
+    <a class="box w4" href="https://newspace.consulting/ships-sail-the-arctic-on-yesterdays-ice-map-with-ai-they-dont-have-to/" target="_blank" rel="noopener"><span class="quote"><img src="img/scena-radar.jpg" width="1200" height="720" alt="" loading="lazy" decoding="async"></span><div class="txt"><h3>Ships sail the Arctic on yesterday's ice map</h3><p><span data-l="en">My article on New Space Consulting, October 2026: why the ice map should be made on board the satellite.</span><span data-l="it">Il mio articolo su New Space Consulting, ottobre 2026: perché la mappa del ghiaccio andrebbe fatta a bordo del satellite.</span></p></div></a>
+  </div>
+</section>
+
+<section class="sec wrap" id="path">
+  <div class="head"><h2><span data-l="en">Timeline</span><span data-l="it">Percorso</span></h2></div>
+  <div class="path">
+    <ol>
+      <li data-pic="img/space-eagle.jpeg" data-pos="46% 50%"><a href="https://www.spaceeagle.it" target="_blank" rel="noopener"><span><span data-l="en">Feb 2026, now</span><span data-l="it">Feb 2026, in corso</span></span><span><strong>Space Eagle</strong><em><span data-l="en">Project manager of the CubeSat program, chief engineer of CubeSAR. Before that I worked on the recovery system of the ICARO rocket.</span><span data-l="it">Project manager del programma CubeSat, chief engineer di CubeSAR. Prima ho lavorato al sistema di recupero del razzo ICARO.</span></em></span></a></li>
+      <li data-pic="img/yet-fondatori.jpg"><a href="yet-community/"><span><span data-l="en">2026, now</span><span data-l="it">2026, in corso</span></span><span><strong>YET, Young Entrepreneurs Together</strong><em><span data-l="en">Co-founder. A community for people aged 16 to 23 who are building something.</span><span data-l="it">Cofondatore. Una community per chi ha fra i 16 e i 23 anni e sta costruendo qualcosa.</span></em></span></a></li>
+      <li data-pic="img/scena-radar.jpg"><a href="#opssat"><span><span data-l="en">Dec 2026</span><span data-l="it">Dic 2026</span></span><span><strong>ESA OPS-SAT PRETTY</strong><em><span data-l="en">Our experiment is registered with ESA and the flight package is delivered.</span><span data-l="it">Il nostro esperimento è registrato da ESA e il pacchetto di volo è consegnato.</span></em></span></a></li>
+      <li data-pic="img/teenventures-team.jpg"><a href="https://project18.eu" target="_blank" rel="noopener"><span>Nov 2026</span><span><strong>Project18</strong><em><span data-l="en">First ambassador for Italy of the European program for young founders.</span><span data-l="it">Primo ambassador per l'Italia del programma europeo per giovani founder.</span></em></span></a></li>
+      <li data-pic="img/egida-rotte.jpg"><a href="iceroute/egida/"><span>Nov 2026</span><span><strong>SVST Hackathon, Verbania</strong><em><span data-l="en">Selected with Egida, the Arctic route that burns the least fuel.</span><span data-l="it">Selezionati con Egida, la rotta artica che consuma meno carburante.</span></em></span></a></li>
+      <li data-pic="img/scena-greenland.jpg"><a href="https://newspace.consulting/ships-sail-the-arctic-on-yesterdays-ice-map-with-ai-they-dont-have-to/" target="_blank" rel="noopener"><span><span data-l="en">Oct 2026</span><span data-l="it">Ott 2026</span></span><span><strong>New Space Consulting</strong><em><span data-l="en">I wrote an article on ice maps made on board the satellite.</span><span data-l="it">Ho scritto un articolo sulle mappe del ghiaccio fatte a bordo del satellite.</span></em></span></a></li>
+      <li data-pic="img/yet-palco.jpg"><div><span><span data-l="en">Oct 2026</span><span data-l="it">Ott 2026</span></span><span><strong>YET Business Hackathon</strong><em><span data-l="en">The first hackathon I organised, with Enter Academy. 25 applications.</span><span data-l="it">Il primo hackathon che ho organizzato, con Enter Academy. 25 candidature.</span></em></span></div></li>
+      <li data-pic="img/hackturin-premio.jpg"><a href="tobe/"><span><span data-l="en">Oct 2026</span><span data-l="it">Ott 2026</span></span><span><strong>hackTurin</strong><em><span data-l="en">2nd place and €1,000 with To.Be, in the Smart Crossing challenge.</span><span data-l="it">2º posto e 1.000 € con To.Be, nella challenge Smart Crossing.</span></em></span></a></li>
+      <li data-pic="img/esa-hackathon.jpeg"><a href="iceroute/"><span><span data-l="en">Jun 2026</span><span data-l="it">Giu 2026</span></span><span><strong>EO Makerspace Hackathon, ESA <span class="nb">Φ-lab</span></strong><em><span data-l="en">1st place in Frascati with IceRoute, after six months of work.</span><span data-l="it">1º posto a Frascati con IceRoute, dopo sei mesi di lavoro.</span></em></span></a></li>
+      <li data-pic="img/fin4teen.jpeg"><a href="edunity/"><span><span data-l="en">Feb to Jun 2026</span><span data-l="it">Feb-giu 2026</span></span><span><strong>EdUnity</strong><em><span data-l="en">Co-founder and CTO until I left. 2nd in Italy at Fin4Teen by SellaLab.</span><span data-l="it">Cofondatore e CTO finché non sono uscito. 2º in Italia a Fin4Teen di SellaLab.</span></em></span></a></li>
+      <li data-pic="img/seeker-ii-scrivania.jpg"><a href="seeker/"><span>2026</span><span><strong>Seeker-II</strong><em><span data-l="en">A model rocket with a flight computer I designed.</span><span data-l="it">Un razzo modello con un computer di volo progettato da me.</span></em></span></a></li>
+      <li data-pic="img/seeker-one.jpg"><a href="seeker/"><span>2025</span><span><strong>Seeker-One</strong><em><span data-l="en">The first vehicle of the program: geometry, stability, parachute.</span><span data-l="it">Il primo vettore del programma: geometria, stabilità, paracadute.</span></em></span></a></li>
+      <li data-pic="img/primo-razzo-2024.jpg"><a href="seeker/"><span>2024</span><span><strong><span data-l="en">First rocket</span><span data-l="it">Primo razzo</span></strong><em><span data-l="en">Built at my desk, at 14.</span><span data-l="it">Costruito sulla mia scrivania, a 14 anni.</span></em></span></a></li>
+      <li data-pic="img/ritratto.jpeg"><div><span><span data-l="en">2023 to 2028</span><span data-l="it">2023-2028</span></span><span><strong>Liceo Scientifico Galileo Ferraris</strong><em><span data-l="en">High school in Turin. Everything above happened next to it.</span><span data-l="it">Il liceo, a Torino. Tutto quello che c'è qui sopra è successo nel frattempo.</span></em></span></div></li>
     </ol>
+    <div><div class="path__pic" aria-hidden="true"></div></div>
+  </div>
+</section>
 
-    <div class="photos">
-      <figure>
-        <span class="frame"><img src="img/esa-hackathon.jpeg" width="1125" height="671" alt="At ESA, Frascati" data-alt-it="All'ESA, Frascati" loading="lazy"></span>
-        <figcaption>ESA <span class="nw">Φ-lab</span>, Frascati</figcaption>
-      </figure>
-      <figure>
-        <span class="frame"><img src="img/hackturin-team.jpg" width="1400" height="933" alt="The team at hackTurin 2026" data-alt-it="Il team a hackTurin 2026" loading="lazy"></span>
-        <figcaption>hackTurin 2026</figcaption>
-      </figure>
-      <figure>
-        <span class="frame"><img src="img/teenventures-iceroute.jpg" width="1396" height="785" alt="IceRoute at TeenVentures Demo Night" data-alt-it="IceRoute alla TeenVentures Demo Night" loading="lazy"></span>
-        <figcaption>TeenVentures Demo Night</figcaption>
-      </figure>
-      <figure>
-        <span class="frame"><img src="img/yet-sala.jpg" width="1600" height="1200" alt="A YET meeting" data-alt-it="Un incontro YET" loading="lazy"></span>
-        <figcaption data-l="en">A YET meeting</figcaption>
-        <figcaption data-l="it">Un incontro YET</figcaption>
-      </figure>
-      <figure>
-        <span class="frame"><img src="img/space-eagle.jpeg" width="1280" height="853" alt="Space Eagle APS" loading="lazy"></span>
-        <figcaption>Space Eagle APS</figcaption>
-      </figure>
-      <figure>
-        <span class="frame"><img src="img/fin4teen.jpeg" width="1600" height="1200" alt="Fin4Teen, SellaLab" loading="lazy"></span>
-        <figcaption>Fin4Teen, SellaLab</figcaption>
-      </figure>
-      <figure>
-        <span class="frame"><img src="img/yet-palco.jpg" width="1100" height="825" alt="On stage at a YET evening" data-alt-it="Sul palco a una serata YET" loading="lazy"></span>
-        <figcaption data-l="en">Opening a YET evening</figcaption>
-        <figcaption data-l="it">L'apertura di una serata YET</figcaption>
-      </figure>
-      <figure>
-        <span class="frame"><img src="img/teenventures-team.jpg" width="1400" height="788" alt="The team at TeenVentures" data-alt-it="Il team a TeenVentures" loading="lazy"></span>
-        <figcaption>TeenVentures</figcaption>
-      </figure>
+<section class="sec wrap" id="about">
+  <div class="about">
+    <img src="img/teenventures-pitch.jpg" width="1600" height="900" alt="Federico on stage presenting the IceRoute console" data-it="Federico sul palco mentre presenta la console di IceRoute" loading="lazy" decoding="async">
+    <div class="about__t">
+      <h2><span data-l="en">I start from a physical problem and stop when it runs</span><span data-l="it">Parto da un problema fisico e mi fermo quando gira</span></h2>
+      <p><span data-l="en">I am <span class="age">17</span> and I go to Liceo Scientifico Galileo Ferraris in Turin. I built my first rocket at 14, then I wanted it to measure its own flight, and from there I got to electronics, satellites and machine learning.</span><span data-l="it">Ho <span class="age">17</span> anni e vado al Liceo Scientifico Galileo Ferraris di Torino. Il primo razzo l'ho costruito a 14 anni, poi volevo che misurasse il suo volo, e da lì sono arrivato a elettronica, satelliti e machine learning.</span></p>
+      <p><span data-l="en">I want to study aerospace engineering. What interests me most is AI that runs on board: satellites that understand what they see, and send down an answer instead of a file.</span><span data-l="it">Voglio studiare ingegneria aerospaziale. La cosa che mi interessa di più è l'AI che gira a bordo: satelliti che capiscono quello che vedono e mandano giù una risposta invece di un file.</span></p>
+      <p><span data-l="en">Outside of this: motorsport, calisthenics, and four study trips between England, Scotland, Spain and Ireland.</span><span data-l="it">Fuori da qui: motorsport, calisthenics, e quattro viaggi studio fra Inghilterra, Scozia, Spagna e Irlanda.</span></p>
     </div>
-  </div></section>
+  </div>
+  <div class="grid stack">
+    <div class="box"><h3><span data-l="en">Languages</span><span data-l="it">Linguaggi</span></h3><p>Python, C++, JavaScript, Bash, VHDL</p></div>
+    <div class="box"><h3>Machine learning</h3><p>PyTorch, ONNX Runtime, NumPy, pandas, scikit-learn</p></div>
+    <div class="box"><h3>Web</h3><p>React, Vite, Firebase, Cloudflare, WebGL</p></div>
+    <div class="box"><h3>Hardware</h3><p>KiCad, ESP32, Arduino, Raspberry Pi, FPGA, LoRa</p></div>
+    <div class="box"><h3><span data-l="en">Design and simulation</span><span data-l="it">Progettazione e simulazione</span></h3><p><span data-l="en">Fusion 360, OpenRocket, OrcaSlicer, 3D printing</span><span data-l="it">Fusion 360, OpenRocket, OrcaSlicer, stampa 3D</span></p></div>
+  </div>
+</section>
 
-  <!-- ====================== STACK ====================== -->
-  <section id="stack"><div class="wrap">
-    <canvas class="sep" aria-hidden="true"></canvas>
-    <h2>Stack</h2>
-    <ul class="stack">
-      <li><span class="lab"><span data-l="en">Languages</span><span data-l="it">Linguaggi</span></span><span class="val">Python, C++, JavaScript, Bash</span></li>
-      <li><span class="lab"><span data-l="en">ML and data</span><span data-l="it">ML e dati</span></span><span class="val">PyTorch, ONNX Runtime, NumPy, pandas, scikit-learn, Streamlit</span></li>
-      <li><span class="lab">Web</span><span class="val">React, Vite, HTML, CSS, Firebase, Cloudflare</span></li>
-      <li><span class="lab"><span data-l="en">Hardware and simulation</span><span data-l="it">Hardware e simulazione</span></span><span class="val">ESP32, LoRa, Fusion 360, OpenRocket, FPGA, VHDL</span></li>
-      <li><span class="lab"><span data-l="en">Tools</span><span data-l="it">Strumenti</span></span><span class="val">Linux, Git, GitHub Actions, GNU Make</span></li>
-    </ul>
-  </div></section>
-
-  <!-- ====================== CONTATTI ====================== -->
-  <section id="contact"><div class="wrap">
-    <canvas class="sep" aria-hidden="true"></canvas>
-    <h2><span data-l="en">Contact</span><span data-l="it">Contatti</span></h2>
-    <div class="contact">
-      <div>
-        <p data-l="en">Write to me if you work on Earth observation, onboard computing or rocketry, or if you are building something in Turin.</p>
-        <p data-l="it">Scrivimi se lavori su osservazione della Terra, calcolo di bordo o missilistica, o se stai costruendo qualcosa a Torino.</p>
-        <a class="mail" href="mailto:fedefas.210@gmail.com">fedefas.210@gmail.com</a>
-      </div>
-      <dl class="clist">
-        <div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/federico-fassio-202a623b8/" rel="me">Federico Fassio</a></dd></div>
-        <div><dt>GitHub</dt><dd><a href="https://github.com/DoubleF35" rel="me">@DoubleF35</a></dd></div>
-        <div><dt>Instagram</dt><dd><a href="https://www.instagram.com/federicofassioo/" rel="me">@federicofassioo</a></dd></div>
-        <div><dt>TikTok</dt><dd><a href="https://www.tiktok.com/@imdoublef" rel="me">@imdoublef</a></dd></div>
-        <div><dt>Space Eagle</dt><dd><a href="mailto:federico.fassio@spaceeagle.it">federico.fassio@spaceeagle.it</a></dd></div>
-      </dl>
-    </div>
-  </div></section>
-
+<div class="film" tabindex="0" role="group" aria-label="Photos"><figure><img src="img/iceroute-premio.jpeg" width="1600" height="900" alt="ESA ESRIN, Frascati" data-it="ESA ESRIN, Frascati" loading="lazy" decoding="async"><figcaption>ESA ESRIN, Frascati</figcaption></figure><figure><img src="img/hackturin-team.jpg" width="1400" height="933" alt="hackTurin 2026" data-it="hackTurin 2026" loading="lazy" decoding="async"><figcaption>hackTurin 2026</figcaption></figure><figure><img src="img/yet-13-settembre.jpg" width="1600" height="1066" alt="YET, September 2026" data-it="YET, settembre 2026" loading="lazy" decoding="async"><figcaption><span data-l="en">YET, September 2026</span><span data-l="it">YET, settembre 2026</span></figcaption></figure><figure><img src="img/cubesar-2u.jpg" width="1200" height="1600" alt="CubeSAR, the bench demo" data-it="CubeSAR, la demo da banco" loading="lazy" decoding="async"><figcaption><span data-l="en">CubeSAR, the bench demo</span><span data-l="it">CubeSAR, la demo da banco</span></figcaption></figure><figure><img src="img/teenventures-iceroute.jpg" width="1396" height="785" alt="IceRoute at TeenVentures" data-it="IceRoute a TeenVentures" loading="lazy" decoding="async"><figcaption><span data-l="en">IceRoute at TeenVentures</span><span data-l="it">IceRoute a TeenVentures</span></figcaption></figure><figure><img src="img/seeker-ii.jpeg" width="1600" height="1200" alt="Seeker-II" data-it="Seeker-II" loading="lazy" decoding="async"><figcaption>Seeker-II</figcaption></figure><figure><img src="img/yet-sala.jpg" width="1600" height="1200" alt="A YET meeting" data-it="Un incontro YET" loading="lazy" decoding="async"><figcaption><span data-l="en">A YET meeting</span><span data-l="it">Un incontro YET</span></figcaption></figure><figure><img src="img/hackturin-mole.jpg" width="1200" height="1200" alt="To.Be in its Mole-shaped case" data-it="To.Be nel case a forma di Mole" loading="lazy" decoding="async"><figcaption><span data-l="en">To.Be in its Mole-shaped case</span><span data-l="it">To.Be nel case a forma di Mole</span></figcaption></figure><figure><img src="img/cubesar-banco.jpg" width="1600" height="1200" alt="My desk, most evenings" data-it="La mia scrivania, quasi tutte le sere" loading="lazy" decoding="async"><figcaption><span data-l="en">My desk, most evenings</span><span data-l="it">La mia scrivania, quasi tutte le sere</span></figcaption></figure></div>
 </main>
-
-<footer class="foot">
-  <div class="wrap foot__in">
-    <p data-l="en">© 2026 Federico Fassio, Turin</p>
-    <p data-l="it">© 2026 Federico Fassio, Torino</p>
-    <p><a href="https://github.com/DoubleF35/doublef35.github.io"><span data-l="en">Source on GitHub</span><span data-l="it">Sorgente su GitHub</span></a></p>
+<footer class="end" id="contact">
+  <img src="img/scena-greenland.jpg" width="1600" height="840" alt="" loading="lazy" decoding="async">
+  <div class="wrap">
+    <h2><span data-l="en">Building something that has to fly?</span><span data-l="it">Stai costruendo qualcosa che deve volare?</span></h2>
+    <p class="lede"><span data-l="en">Write to me about Earth observation, onboard computing, rockets, or if you are building something in Turin. I also take freelance work: websites, CAD and PCB design.</span><span data-l="it">Scrivimi per osservazione della Terra, calcolo di bordo, razzi, o se stai costruendo qualcosa a Torino. Faccio anche lavori da freelance: siti web, CAD e progettazione di PCB.</span></p>
+    <a class="mail link" href="mailto:fedefas.210@gmail.com">fedefas.210@gmail.com</a>
+    <div class="foot">
+      <div><a href="https://www.linkedin.com/in/federico-fassio-202a623b8/" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/DoubleF35" target="_blank" rel="noopener">GitHub</a></div>
+      <div><a href="https://www.tiktok.com/@imdoublef" target="_blank" rel="noopener">TikTok</a><a href="https://www.instagram.com/federicofassioo/" target="_blank" rel="noopener">Instagram</a></div>
+      <div><a href="https://www.spaceeagle.it" target="_blank" rel="noopener">Space Eagle</a><a href="https://yetcommunity.it" target="_blank" rel="noopener">YET</a></div>
+      <div><a href="mailto:federico.fassio@spaceeagle.it">federico.fassio@spaceeagle.it</a><a href="https://github.com/DoubleF35/doublef35.github.io" target="_blank" rel="noopener"><span data-l="en">Source of this site</span><span data-l="it">Sorgente del sito</span></a></div>
+      <p class="fine"><span data-l="en">© 2026 Federico Fassio, Turin. The radar scenes on this site are real: they contain modified Copernicus Sentinel-1 data (2018 to 2020) from the AI4Arctic dataset by DTU and ESA. Behind this text, sea ice off East Greenland on 13 October 2020.</span><span data-l="it">© 2026 Federico Fassio, Torino. Le scene radar di questo sito sono vere: contengono dati Copernicus Sentinel-1 modificati (2018-2020) dal dataset AI4Arctic di DTU ed ESA. Dietro a questo testo, ghiaccio marino al largo della Groenlandia orientale il 13 ottobre 2020.</span></p>
+    </div>
   </div>
 </footer>
-
-<script src="assets/site.js?v=11"></script>
+<script src="assets/ice-data.js?v=28e5de15" defer></script>
+<script src="assets/gl.js?v=9bdf1825" defer></script>
+<script src="assets/main.js?v=017efcb3" defer></script>
 </body>
 </html>
