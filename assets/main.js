@@ -52,6 +52,17 @@ $$('video[data-src]').forEach(function(v){ if(calm){ v.controls=true; v.src=v.da
 $$('[data-yt]').forEach(function(a){ a.addEventListener('click',function(e){ if(e.metaKey||e.ctrlKey) return; e.preventDefault(); var d=document.createElement('div'),f=document.createElement('iframe'); d.className='shot';
   f.src='https://www.youtube-nocookie.com/embed/'+a.dataset.yt+'?autoplay=1&rel=0'; f.title='YouTube'; f.allow='autoplay; encrypted-media; picture-in-picture'; f.allowFullscreen=true; f.referrerPolicy='strict-origin-when-cross-origin'; d.appendChild(f); a.replaceWith(d); }); });
 
+/* caroselli: schede, avanti e indietro, slide ingrandita */
+var tabs=$$('.tabs [role=tab]');
+if(tabs.length){ var deck=function(){ return $('.deck:not([hidden])'); };
+  var pick=function(b){ tabs.forEach(function(x){ var on=x===b,k=x.id.slice(4); x.setAttribute('aria-selected',on); x.tabIndex=on?0:-1; $('#deck-'+k).hidden=!on; $('[data-for='+k+']').hidden=!on; }); deck().scrollLeft=0; };
+  tabs.forEach(function(b,i){ b.addEventListener('click',function(){ pick(b); }); b.addEventListener('keydown',function(e){ var d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0; if(d){ var n=tabs[(i+d+tabs.length)%tabs.length]; pick(n); n.focus(); } }); });
+  var step=function(d){ var k=deck(); k.scrollBy({left:d*k.firstElementChild.offsetWidth,behavior:calm?'auto':'smooth'}); };
+  $$('[data-deck]').forEach(function(b){ b.addEventListener('click',function(){ step(+b.dataset.deck); }); });
+  $$('.deck').forEach(function(k){ k.addEventListener('keydown',function(e){ if(e.target!==k) return; if(e.key==='ArrowRight'){ e.preventDefault(); step(1); } if(e.key==='ArrowLeft'){ e.preventDefault(); step(-1); } }); });
+  var dl=document.createElement('dialog'); dl.className='zoom'; dl.innerHTML='<img alt="">'; document.body.appendChild(dl); dl.addEventListener('click',function(){ dl.close(); });
+  $$('[data-zoom]').forEach(function(b){ b.addEventListener('click',function(){ var i=$('img',b),z=$('img',dl); z.src=i.src; z.alt=i.alt; dl.showModal(); }); }); }
+
 /* slide */
 $$('.slides').forEach(function(t){ var c=t.nextElementSibling,L=t.children,out=$('[data-n]',c),go=function(d){ t.scrollTo({left:t.scrollLeft+d*t.clientWidth,behavior:calm?'auto':'smooth'}); };
   $('[data-prev]',c).onclick=function(){ go(-1); }; $('[data-next]',c).onclick=function(){ go(1); };

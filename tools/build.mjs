@@ -25,6 +25,7 @@ const nav = u => `<a class="skip" href="#main">${t('Skip to content', 'Salta al 
   <a class="nav__me" href="${u || './'}">Federico Fassio</a>
   <nav class="nav__links" aria-label="Menu">
     <a href="${u}#work">${t('Work', 'Progetti')}</a>
+    <a href="${u}#content">${t('Content', 'Divulgazione')}</a>
     <a href="${u}#path">${t('Timeline', 'Percorso')}</a>
     <a href="${u}#about">${t('About', 'Chi sono')}</a>
     <a href="#contact">${t('Contact', 'Contatti')}</a>
@@ -118,6 +119,62 @@ const PATHS = [
 ];
 const FILM = [['iceroute-premio.jpeg', 1600, 900, 'ESA ESRIN, Frascati'], ['hackturin-team.jpg', 1400, 933, 'hackTurin 2026'], ['yet-13-settembre.jpg', 1600, 1066, 'YET, September 2026', 'YET, settembre 2026'], ['cubesar-2u.jpg', 1200, 1600, 'CubeSAR, the bench demo', 'CubeSAR, la demo da banco'], ['teenventures-iceroute.jpg', 1396, 785, 'IceRoute at TeenVentures', 'IceRoute a TeenVentures'], ['seeker-ii.jpeg', 1600, 1200, 'Seeker-II'], ['yet-sala.jpg', 1600, 1200, 'A YET meeting', 'Un incontro YET'], ['hackturin-mole.jpg', 1200, 1200, 'To.Be in its Mole-shaped case', 'To.Be nel case a forma di Mole'], ['cubesar-banco.jpg', 1600, 1200, 'My desk, most evenings', 'La mia scrivania, quasi tutte le sere']];
 
+/* ---------- divulgazione ----------
+   Numeri letti dal profilo TikTok il 29 dicembre 2026. Quando li aggiorni, cambia anche STATS_DAY. */
+const STATS_DAY = ['29 December 2026', '29 dicembre 2026'];
+const TT = id => `${L.tt}/photo/${id}`;
+const DECKS = [
+  { k: 'ml', id: '7705049174378548513', n: 6, w: 760, h: 950, tab: ['Machine learning', 'Machine learning'],
+    h3: ['5 projects that teach you machine learning math', '5 progetti che ti insegnano la matematica del machine learning'],
+    p: ['Linear regression that finds Kepler\'s third law again from 35 real orbits. PCA on a satellite image. A neural network for sea ice, a Markov chain for solar storms, and a decision tree that rediscovers NASA\'s rule for dangerous asteroids.', 'Una regressione lineare che ritrova la terza legge di Keplero da 35 orbite vere. La PCA su un\'immagine satellitare. Una rete neurale per il ghiaccio marino, una catena di Markov per le tempeste solari, e un albero di decisione che riscopre la regola della NASA per gli asteroidi pericolosi.'],
+    s: [['29.5K', '29,5K', 'views', 'visualizzazioni'], ['1,471', '1.471', 'saves, one every 20 views', 'salvataggi, uno ogni 20 visualizzazioni']] },
+  { k: 'la', id: '7707294115993488673', n: 6, w: 506, h: 632, tab: ['Linear algebra', 'Algebra lineare'],
+    h3: ['5 projects that teach you linear algebra', '5 progetti che ti insegnano l\'algebra lineare'],
+    p: ['Rotation matrices to follow the ISS, the cross product on the orbit of Mars, least squares on Mercury, SVD on a picture of the Sun, and the eigenvalues that explain why the James Webb telescope has to keep correcting its position.', 'Matrici di rotazione per seguire la ISS, il prodotto vettoriale sull\'orbita di Marte, i minimi quadrati su Mercurio, la SVD su una foto del Sole, e gli autovalori che spiegano perché il telescopio James Webb deve correggere di continuo la sua posizione.'],
+    s: [['5.5K', '5,5K', 'views', 'visualizzazioni'], ['150', '150', 'saves', 'salvataggi']] },
+  { k: 'rk', id: '7706526981386472737', n: 5, w: 506, h: 632, tab: ['Rockets', 'Razzi'],
+    h3: ['My rockets, and the physics behind each one', 'I miei razzi, e la fisica dietro a ognuno'],
+    p: ['Four rockets, one idea each: why a rocket flies straight, how fast it comes down under a parachute, what a flight computer measures, and why the big ones are mostly fuel.', 'Quattro razzi, un\'idea per ognuno: perché un razzo vola dritto, a che velocità scende con il paracadute, cosa misura un computer di volo, e perché quelli grandi sono quasi tutti carburante.'],
+    s: [['3.2K', '3,2K', 'views', 'visualizzazioni'], ['4', '4', 'rockets', 'razzi']] },
+];
+const POSTS = [
+  ['p-world', 900, 503, '7722158511781727527', '282.9K', 'Aerospace universities in the world, ranked', 'Le università di aerospaziale nel mondo, in classifica'],
+  ['p-europe', 610, 643, '7721364559763688737', '256.4K', 'The same, for Europe', 'La stessa cosa, per l\'Europa'],
+  ['p-stack', 506, 632, '7702770680881761569', '193.9K', 'What I work with now', 'Con cosa lavoro adesso'],
+  ['p-linkedin', 790, 592, '7719196167397051681', '140.9K', 'LinkedIn at 17', 'LinkedIn a 17 anni'],
+  ['p-hackathon', 720, 720, '7710245376829263137', '55.2K', 'What you need to win a hackathon', 'Cosa serve per vincere un hackathon'],
+  ['p-satellite', 506, 632, '7699584378430623009', '49.1K', 'Building a satellite', 'Costruire un satellite'],
+  ['p-nerd', 506, 632, '7723725778126392615', '31.3K', 'Being a nerd is a flex', 'Essere nerd è una figata'],
+];
+const contentSection = u => `<section class="sec wrap" id="content">
+  <div class="head"><h2>${t('I explain it while I build it', 'Lo spiego mentre lo costruisco')}</h2>${p('On TikTok I am <a class="link" href="' + L.tt + '" ' + ext + '>@imdoublef</a>. I show what I am working on, and I make carousels that teach the math behind it with real data: orbits, satellite images, solar storms, asteroids.', 'Su TikTok sono <a class="link" href="' + L.tt + '" ' + ext + '>@imdoublef</a>. Faccio vedere a cosa sto lavorando, e faccio caroselli che insegnano la matematica che c\'è dietro con dati veri: orbite, immagini satellitari, tempeste solari, asteroidi.', 'lede')}</div>
+  <div class="read">
+    <div class="read__t">
+      <div class="tabs" role="tablist" aria-label="Carousels">${DECKS.map((d, i) => `<button type="button" role="tab" id="tab-${d.k}" aria-controls="deck-${d.k}" aria-selected="${!i}"${i ? ' tabindex="-1"' : ''}>${t(...d.tab)}</button>`).join('')}</div>
+      ${DECKS.map((d, i) => `<div class="read__i" data-for="${d.k}"${i ? ' hidden' : ''}><h3>${t(...d.h3)}</h3>${p(...d.p)}<dl>${d.s.map(([a, aI, x, xI]) => `<div><dt>${t(x, xI)}</dt><dd>${t(a, aI)}</dd></div>`).join('')}</dl><a class="pill" href="${TT(d.id)}" ${ext}>${t('Open it on TikTok', 'Aprilo su TikTok')}</a></div>`).join('\n      ')}
+    </div>
+    <div class="read__d">
+      ${DECKS.map((d, i) => `<ol class="deck" id="deck-${d.k}" role="tabpanel" aria-labelledby="tab-${d.k}" tabindex="0"${i ? ' hidden' : ''}>${Array.from({ length: d.n }, (_, k) => `<li><button type="button" data-zoom aria-label="Slide ${k + 1} / ${d.n}"><img src="${u}img/tiktok/${d.k}-${k}.jpg" width="${d.w}" height="${d.h}" alt="${esc(d.h3[0])}, slide ${k + 1}" data-it="${esc(d.h3[1])}, slide ${k + 1}" loading="lazy" decoding="async"></button></li>`).join('')}</ol>`).join('\n      ')}
+      <div class="deck__n"><button class="pill" type="button" data-deck="-1">${t('Back', 'Indietro')}</button><button class="pill" type="button" data-deck="1">${t('Next', 'Avanti')}</button><span class="note">${t('Tap a slide to read it bigger.', 'Tocca una slide per leggerla più grande.')}</span></div>
+    </div>
+  </div>
+  <div class="grid spec nums">
+    <div class="box"><b>${t('10.1K', '10,1K')}</b>${p('Followers.', 'Follower.')}</div>
+    <div class="box"><b>${t('1.5M', '1,5M')}</b>${p('Views on the 34 posts online now, all from October 2026 on.', 'Visualizzazioni sui 34 post online adesso, tutti da ottobre 2026 in poi.')}</div>
+    <div class="box"><b>${t('17K', '17K')}</b>${p('Saves on the same posts. It is the number I look at the most.', 'Salvataggi sugli stessi post. È il numero che guardo di più.')}</div>
+    <div class="box"><b>${t('263K', '263K')}</b>${p('Likes on the account.', 'Mi piace sull\'account.')}</div>
+  </div>
+  <h3 class="wall__h">${t('The ones people watched the most', 'Quelli che hanno guardato di più')}</h3>
+  <div class="wall">${POSTS.map(([f, w, h, id, v, a, b]) => `<a href="${TT(id)}" ${ext} style="--r:${(w / h).toFixed(3)}"><span class="pic"><img src="${u}img/tiktok/${f}.jpg" width="${w}" height="${h}" alt="" loading="lazy" decoding="async"></span><strong>${t(v, v.replace('.', ','))}</strong><em>${t(a, b)}</em></a>`).join('')}</div>
+  <div class="grid work more">
+    ${card('w4', L.art, `<span class="quote"><img src="${u}img/scena-radar.jpg" width="1200" height="720" alt="" loading="lazy" decoding="async"></span>`, t('An article on New Space Consulting', 'Un articolo su New Space Consulting'), p('Ships sail the Arctic on yesterday\'s ice map. I explain why the map should be made on board the satellite. October 2026.', 'Le navi attraversano l\'Artico con la mappa del ghiaccio di ieri. Spiego perché la mappa andrebbe fatta a bordo del satellite. Ottobre 2026.'))}
+    <div class="box w4"><span class="pic">${img(u, 'teenventures-iceroute.jpg', 1396, 785, 'Presenting IceRoute at TeenVentures Demo Night', 'La presentazione di IceRoute alla TeenVentures Demo Night')}</span><div class="txt"><h3>${t('On stage', 'Sul palco')}</h3>${p('IceRoute at TeenVentures Demo Night, and the evenings of YET, where I am one of the hosts.', 'IceRoute alla TeenVentures Demo Night, e le serate di YET, dove sono uno di quelli che conducono.')}</div></div>
+    <a class="box w4 collab" href="mailto:federico.fassio@spaceeagle.it?subject=TikTok"><div class="txt"><h3>${t('Work with me', 'Lavoriamo insieme')}</h3>${p('If you make a tool that people like me would really use, for studying, coding or building hardware, write to me with an idea.', 'Se fai uno strumento che uno come me userebbe davvero, per studiare, programmare o costruire hardware, scrivimi con un\'idea.')}<p class="win">federico.fassio@spaceeagle.it</p></div></a>
+  </div>
+  <p class="note">${t('TikTok numbers read on ' + STATS_DAY[0] + '.', 'Numeri di TikTok letti il ' + STATS_DAY[1] + '.')}</p>
+</section>
+`;
+
 const cap = (big, bigIt, h, hIt, a, b, x = '') => `<div class="cap"><b>${t(big, bigIt)}</b><h2>${t(h, hIt)}</h2>${p(a, b)}${x}</div>`;
 const card = (cls, href, vis, h, body, win) => `<a class="box ${cls}" href="${href}"${href.startsWith('http') ? ' ' + ext : ''}>${vis}<div class="txt"><h3>${h}</h3>${body}${win ? `<p class="win">${win}</p>` : ''}</div></a>`;
 
@@ -150,7 +207,7 @@ page({
     <a class="box" href="tobe/"><span class="big">${t('2nd', '2º')}</span>${p('<strong>hackTurin 2026</strong>With To.Be, Smart Crossing challenge.', '<strong>hackTurin 2026</strong>Con To.Be, challenge Smart Crossing.')}</a>
     <a class="box" href="edunity/"><span class="big">${t('2nd', '2º')}</span>${p('<strong>Fin4Teen, SellaLab</strong>With EdUnity, national ranking.', '<strong>Fin4Teen, SellaLab</strong>Con EdUnity, classifica nazionale.')}</a>
     <a class="box" href="yet-community/"><span class="big">200</span>${p('<strong>Members in YET</strong>And seven events across Italy.', '<strong>Ragazzi in YET</strong>E sette eventi in giro per l\'Italia.')}</a>
-    <a class="box" href="${L.tt}" ${ext}><span class="big">10M</span>${p('<strong>Views on my videos</strong>I film what I build, as @imdoublef.', '<strong>Visualizzazioni</strong>Filmo quello che costruisco, su @imdoublef.')}</a>
+    <a class="box" href="#content"><span class="big">10K</span>${p('<strong>Followers on TikTok</strong>I explain what I build, as @imdoublef.', '<strong>Follower su TikTok</strong>Spiego quello che costruisco, su @imdoublef.')}</a>
   </div>
 </section>
 
@@ -199,12 +256,12 @@ page({
     ${card('w5', 'yet-community/', `<span class="pic">${img(u, 'yet.jpg', 1600, 1200, 'A YET evening in Turin', 'Una serata YET a Torino')}</span>`, 'YET', p('Young Entrepreneurs Together. A community for people aged 16 to 23 who are building something. No selection, no fee.', 'Young Entrepreneurs Together. Una community per chi ha fra i 16 e i 23 anni e sta costruendo qualcosa. Niente selezione, niente quota.'), t('About 200 members', 'Circa 200 membri'))}
     ${card('w5', 'seeker/', `<span class="rocket">${img(u, 'seeker-ii-profilo.png', 701, 129, 'Side view of Seeker-II in OpenRocket', 'Vista laterale di Seeker-II in OpenRocket')}</span>`, 'Seeker', p('Model rockets from simulation to recovery. Seeker-II carries a flight computer I designed and reaches 320 m in OpenRocket.', 'Razzi modello, dalla simulazione al recupero. Seeker-II porta un computer di volo progettato da me e in OpenRocket arriva a 320 m.'), t('First rocket at 14', 'Primo razzo a 14 anni'))}
     ${card('w7', 'tobe/', `<span class="pic">${img(u, 'hackturin-premio.jpg', 1600, 1067, 'The award ceremony at hackTurin 2026', 'La premiazione a hackTurin 2026')}</span>`, 'To.Be', p('Pods on city buses that spot abandoned waste and full bins and tell whoever has to fix it. Four of us built it in a weekend.', 'Pod sui bus di linea che riconoscono rifiuti abbandonati e cassonetti pieni e avvisano chi deve intervenire. Costruito in quattro in un fine settimana.'), t('2nd place, hackTurin', '2º posto, hackTurin'))}
-    <div class="box w4"><div class="laps" aria-hidden="true"><div></div></div><div class="txt"><h3>f4kit</h3>${p('A Python package that reads Formula 4 timing PDFs: 222 sessions, about 93,000 laps, 570 tests. One square, one session. I also wrote down the two models that did not work.', 'Un pacchetto Python che legge i PDF dei tempi di Formula 4: 222 sessioni, circa 93.000 giri, 570 test. Un quadratino, una sessione. Ho documentato anche i due modelli che non funzionavano.')}</div></div>
-    ${card('w4', 'edunity/', `<span class="pic">${img(u, 'edunity.jpeg', 1600, 1200, 'The EdUnity team', 'Il team di EdUnity')}</span>`, 'EdUnity', p('A free AI study platform for students with learning disabilities and student athletes. I co-founded it, was CTO, then left.', 'Una piattaforma gratuita per studiare con l\'AI, per studenti con DSA e studenti-atleti. L\'ho cofondata, sono stato CTO, poi sono uscito.'), t('2nd place, Fin4Teen', '2º posto, Fin4Teen'))}
-    ${card('w4', L.art, `<span class="quote"><img src="${u}img/scena-radar.jpg" width="1200" height="720" alt="" loading="lazy" decoding="async"></span>`, 'Ships sail the Arctic on yesterday\'s ice map', p('My article on New Space Consulting, October 2026: why the ice map should be made on board the satellite.', 'Il mio articolo su New Space Consulting, ottobre 2026: perché la mappa del ghiaccio andrebbe fatta a bordo del satellite.'))}
+    <div class="box w6"><div class="laps" aria-hidden="true"><div></div></div><div class="txt"><h3>f4kit</h3>${p('A Python package that reads Formula 4 timing PDFs: 222 sessions, about 93,000 laps, 570 tests. One square, one session. I also wrote down the two models that did not work.', 'Un pacchetto Python che legge i PDF dei tempi di Formula 4: 222 sessioni, circa 93.000 giri, 570 test. Un quadratino, una sessione. Ho documentato anche i due modelli che non funzionavano.')}</div></div>
+    ${card('w6', 'edunity/', `<span class="pic">${img(u, 'edunity.jpeg', 1600, 1200, 'The EdUnity team', 'Il team di EdUnity')}</span>`, 'EdUnity', p('A free AI study platform for students with learning disabilities and student athletes. I co-founded it, was CTO, then left.', 'Una piattaforma gratuita per studiare con l\'AI, per studenti con DSA e studenti-atleti. L\'ho cofondata, sono stato CTO, poi sono uscito.'), t('2nd place, Fin4Teen', '2º posto, Fin4Teen'))}
   </div>
 </section>
 
+${contentSection(u)}
 <section class="sec wrap" id="path">
   <div class="head"><h2>${t('Timeline', 'Percorso')}</h2></div>
   <div class="path">

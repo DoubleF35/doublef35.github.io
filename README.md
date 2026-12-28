@@ -40,6 +40,12 @@ Per non pesare: si disegna solo quando la scena è sullo schermo, la risoluzione
 scende da sola se i fotogrammi rallentano, sui telefoni i box sono un quarto. Con
 "riduci movimento" attivo resta ferma. Senza WebGL2 al suo posto c'è una foto radar.
 
+## Divulgazione
+
+La sezione `#content` sta in `tools/build.mjs`: `DECKS` sono i caroselli da
+sfogliare, `POSTS` i post più visti. Le immagini sono in `img/tiktok/`. I numeri
+sono scritti a mano: quando li aggiorni dal profilo, cambia anche `STATS_DAY`.
+
 ## Età
 
 L'età nella hero e in "Chi sono" (`<span class="age">`) la calcola `main.js`: dal
