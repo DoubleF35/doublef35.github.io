@@ -96,8 +96,6 @@ a.box:hover .pic img,a.box:hover .pic video{filter:none;transform:scale(1.03)}
 @media (prefers-reduced-motion:no-preference){@supports (animation-timeline:view()){
   .grid>.box{animation:lay linear both;animation-timeline:view();animation-range:entry 0% entry 62%;transform-origin:50% 0}
   .grid>.box:nth-child(even){animation-range:entry 8% entry 78%}
-  .work .rocket img{animation:fly linear both;animation-timeline:view();animation-range:entry 30% cover 55%}
-  @keyframes fly{from{transform:translateX(70%)}to{transform:none}}
   @keyframes lay{from{transform:translate3d(0,70px,-190px) rotateX(-24deg);opacity:.15}to{transform:none;opacity:1}}
 }}
 
@@ -152,8 +150,8 @@ a.box:hover .pic img,a.box:hover .pic video{filter:none;transform:scale(1.03)}
 /* progetti */
 .w7{grid-column:span 7}.w5{grid-column:span 5}.w4{grid-column:span 4}.w6{grid-column:span 6}.w8{grid-column:span 8}.w12{grid-column:span 12}.w3{grid-column:span 3}
 .work .w7,.work .w5{min-height:560px}.work .w4{min-height:480px}
-.rocket{display:grid;align-content:center;padding:34px 24px 10px;background:#050506;min-height:230px;overflow:hidden;flex:1}
-.rocket img{width:104%;max-width:none;filter:invert(1) hue-rotate(180deg) brightness(1.25);mix-blend-mode:screen}
+.rocket{display:grid;place-content:center;place-items:center;grid-template-columns:minmax(0,1fr);padding:34px 28px;background:#050506;min-height:230px;overflow:hidden;flex:1}
+.rocket img{width:100%;height:auto;filter:invert(1) hue-rotate(180deg) brightness(1.25);mix-blend-mode:screen}
 .laps{flex:1;min-height:230px;display:flex;align-items:end;padding:24px;background:#050506}
 .laps div{display:grid;grid-template-columns:repeat(23,minmax(0,1fr));gap:4px;width:100%}
 .laps i{aspect-ratio:1;background:#2a2e33;transition:background .4s calc(var(--i)*4ms)}
