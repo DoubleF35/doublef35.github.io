@@ -32,9 +32,6 @@ if(bd){ var h='',x,y; for(y=0;y<6;y++) for(x=0;x<10;x++) h+='<i style="--x:'+(x/
   new IntersectionObserver(function(e){ bd.classList.toggle('go',e[e.length-1].intersectionRatio>.45); },{threshold:[0,.45,.6]}).observe(bd);
   bd.addEventListener('pointerover',function(e){ var i=e.target.closest('i'); if(!i) return; i.classList.add('back'); clearTimeout(i._t); i._t=setTimeout(function(){ i.classList.remove('back'); },1100); }); }
 
-/* f4kit: un quadratino per ogni sessione letta, 222 in tutto */
-var lp=$('.laps div'); if(lp){ var s=''; for(var k=0;k<222;k++) s+='<i style="--i:'+k+'"></i>'; lp.innerHTML=s; }
-
 /* percorso: la foto segue la riga che sta a meta' schermo */
 var rows=$$('.path li'),fr=$('.path__pic');
 if(fr&&rows.length&&getComputedStyle(fr).display!=='none'){ var cache={};
