@@ -24,7 +24,7 @@
 <meta name="twitter:description" content="To.Be: Sentinella Torino, an open civic platform where pods on city buses spot abandoned waste and full bins and each report goes to whoever has to fix it. 2nd at hackTurin 2026, Smart Crossing challenge by GOMA Elettronica.">
 <meta name="twitter:image" content="https://federicofassio.it/img/hackturin-premio.jpg">
 <meta name="twitter:image:alt" content="Award ceremony at hackTurin 2026">
-<meta name="theme-color" content="#03060e">
+<meta name="theme-color" content="#000000">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-96x96.png" sizes="96x96" type="image/png">
@@ -36,6 +36,7 @@
 
 <!-- La lingua scelta si applica prima del disegno, così non si vede il cambio -->
 <script>
+document.documentElement.classList.add('js');
 try{
   var L = localStorage.getItem('lang');
   if(L === 'it' || L === 'en'){
@@ -45,134 +46,205 @@ try{
 }catch(e){}
 </script>
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/site.css?v=11">
+<link rel="preload" href="../assets/fonts/albert-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css?v=12">
 </head>
 <body>
 <a class="skip" href="#main" data-l="en">Skip to content</a>
 <a class="skip" href="#main" data-l="it">Salta al contenuto</a>
 
-<nav class="nav is-stuck nav--page" id="nav">
-  <div class="nav__in">
-    <a class="brand" href="../">
-      <!-- Il marchio: nove tacche a campana su una riga, come il cumulo dell'hero -->
-      <svg viewBox="0 0 17 14" aria-hidden="true"><rect class="h" x="0" y="11" width="1" height="2"/><rect class="h" x="2" y="9" width="1" height="4"/><rect x="4" y="6" width="1" height="7"/><rect x="6" y="3" width="1" height="10"/><rect x="8" y="0" width="1" height="13"/><rect x="10" y="3" width="1" height="10"/><rect x="12" y="6" width="1" height="7"/><rect class="h" x="14" y="9" width="1" height="4"/><rect class="h" x="16" y="11" width="1" height="2"/><rect class="h" x="0" y="13" width="17" height="1"/></svg>
-      Federico Fassio
-    </a>
-    <ul class="nav__links" id="navlinks">
-      <li><a href="../#about"><span data-l="en">About</span><span data-l="it">Chi sono</span></a></li>
-      <li><a href="../#projects"><span data-l="en">Projects</span><span data-l="it">Progetti</span></a></li>
-      <li><a href="../#path"><span data-l="en">Timeline</span><span data-l="it">Percorso</span></a></li>
-      <li><a href="../#stack">Stack</a></li>
-      <li><a href="../#contact"><span data-l="en">Contact</span><span data-l="it">Contatti</span></a></li>
-      <li class="nav__extra"><a href="https://github.com/DoubleF35" rel="me">GitHub</a></li>
-      <li class="nav__extra"><a href="https://www.instagram.com/federicofassioo/" rel="me">Instagram</a></li>
-      <li class="nav__extra"><a href="https://www.tiktok.com/@imdoublef" rel="me">TikTok</a></li>
-    </ul>
+<header class="nav is-solid is-tint" id="nav" data-tone="light" style="--tint:var(--slate)">
+  <div class="wrap nav__in">
+    <a class="brand" href="../">Federico Fassio</a>
+    <nav class="nav__main" aria-label="Main">
+      <button type="button" class="nav__link" id="mega-b" aria-expanded="false" aria-controls="mega"><span data-l="en">Projects</span><span data-l="it">Progetti</span><svg class="i" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></button>
+      <a class="nav__link" href="../#path"><span data-l="en">Timeline</span><span data-l="it">Percorso</span></a>
+      <a class="nav__link" href="../#about"><span data-l="en">About</span><span data-l="it">Chi sono</span></a>
+    </nav>
     <div class="nav__end">
       <div class="lang" id="lang" role="group" aria-label="Lingua / Language">
-        <button type="button" value="en" lang="en" aria-pressed="true">EN</button><span aria-hidden="true">·</span><button type="button" value="it" lang="it" aria-pressed="false">IT</button>
+        <button type="button" value="en" lang="en" aria-pressed="true">EN</button><button type="button" value="it" lang="it" aria-pressed="false">IT</button>
       </div>
-      <a class="nav__gh" href="https://github.com/DoubleF35" rel="me">GitHub</a>
-      <button type="button" class="burger" id="burger" aria-expanded="false" aria-controls="navlinks">
-        <i aria-hidden="true"></i>Menu
-      </button>
+      <a class="btn" href="#contact"><span data-l="en">Get in touch</span><span data-l="it">Scrivimi</span></a>
+      <button type="button" class="burger" id="burger" aria-expanded="false" aria-controls="menu"><i aria-hidden="true"></i><i aria-hidden="true"></i><span class="vh">Menu</span></button>
     </div>
   </div>
-  <span class="nav__comb" aria-hidden="true"></span>
-</nav>
+  <!-- I progetti: un box per ognuno. --c è il colore che prende al passaggio. -->
+  <div class="mega" id="mega">
+    <div class="wrap">
+      <ul>
+        <li><a href="../iceroute/" style="--c:#0b0c0e;--on:#fff"><b>IceRoute</b><span><span data-l="en">Sea ice maps made on board the satellite</span><span data-l="it">Mappe del ghiaccio fatte a bordo del satellite</span></span></a></li>
+        <li><a href="../iceroute/egida/" style="--c:#193a29;--on:#fff"><b>Egida</b><span><span data-l="en">The Arctic route that burns the least fuel</span><span data-l="it">La rotta artica che consuma meno carburante</span></span></a></li>
+        <li><a href="../cubesar/" style="--c:#a8927c;--on:#000"><b>CubeSAR</b><span><span data-l="en">A 2U radar satellite, up to 30 km on a balloon</span><span data-l="it">Un satellite radar 2U, a 30 km con un pallone</span></span></a></li>
+        <li><a href="../yet-community/" style="--c:#79648c;--on:#fff"><b>YET</b><span><span data-l="en">A club for 16 to 23-year-olds who are building something</span><span data-l="it">Il club per chi sta costruendo qualcosa, dai 16 ai 23 anni</span></span></a></li>
+        <li><a href="../tobe/" style="--c:#839cb2;--on:#000"><b>To.Be</b><span><span data-l="en">City buses that spot and report waste</span><span data-l="it">Bus di linea che vedono i rifiuti e li segnalano</span></span></a></li>
+        <li><a href="../seeker/" style="--c:#dcdcdc;--on:#000"><b><span data-l="en">Seeker programme</span><span data-l="it">Programma Seeker</span></b><span><span data-l="en">Model rockets, from the simulation to the recovery</span><span data-l="it">Razzi modellistici, dalla simulazione al recupero</span></span></a></li>
+        <li><a href="../edunity/" style="--c:#e8e2da;--on:#000"><b>EdUnity</b><span><span data-l="en">A free platform for studying with AI</span><span data-l="it">Una piattaforma gratuita per studiare con l'AI</span></span></a></li>
+        <li><a href="https://github.com/DoubleF35" rel="me"><b>GitHub</b><span><span data-l="en">All the code, @DoubleF35</span><span data-l="it">Tutto il codice, @DoubleF35</span></span></a></li>
+      </ul>
+    </div>
+  </div>
+</header>
 
-<main id="main" class="proj">
-  <div class="wrap">
-    <p class="crumb"><a href="../#projects"><span data-l="en">All projects</span><span data-l="it">Tutti i progetti</span></a></p>
-    <article class="row" id="tobe">
-      <p class="meta"><span>hackTurin 2026</span><span>Space Eagle / To.Be</span></p>
-      <h1>To.Be</h1>
-      <figure class="row__fig">
-        <span class="frame"><img src="../img/hackturin-premio.jpg" width="1600" height="1067" alt="Award ceremony at hackTurin 2026" data-alt-it="Premiazione di hackTurin 2026" loading="lazy"></span>
-      </figure>
-      <div class="row__text">
-        <p data-l="en">
-          Sentinella Torino, an open civic platform for Turin. Pods with a camera ride on city
-          buses: on an Arduino UNO&nbsp;Q a vision model spots abandoned waste, bulky items and full
-          bins, and the pod files a report only after seeing the object in three frames in a row.
-          Citizens add reports and confirmations from their phone, and any other team can plug in
-          its own sensors through an API: traffic lights, air quality, pedestrian counters.
-        </p>
-        <p data-l="it">
-          Sentinella Torino, una piattaforma civica aperta per Torino. Sui bus di linea viaggiano
-          dei pod con una camera: su una Arduino UNO&nbsp;Q un modello di visione riconosce rifiuti
-          abbandonati, ingombranti e cassonetti pieni, e il pod manda la segnalazione solo dopo
-          aver visto l'oggetto in tre frame di fila. I cittadini aggiungono segnalazioni e
-          conferme dal telefono, e qualsiasi altro team può collegare i suoi sensori tramite API:
-          semafori, qualità dell'aria, contapedoni.
-        </p>
-        <p data-l="en">
-          The platform merges duplicates within 40&nbsp;m, marks a report as verified when a bus and
-          a citizen agree, ranks it by severity, confirmations and waiting time, and sends it to
-          whoever has to fix it, from Amiat to the council. When a bus passes the spot twice
-          without seeing the problem, the report closes on its own. Only the category, the
-          position, the confidence and a crop of the object leave the pod: never whole frames,
-          never people. Four of us built it over a weekend.
-        </p>
-        <p data-l="it">
-          La piattaforma unisce i doppioni entro 40&nbsp;m, segna una segnalazione come verificata
-          quando bus e cittadino concordano, la ordina per gravità, conferme e attesa e la manda a
-          chi deve intervenire, da Amiat al Comune. Quando un bus ripassa due volte dal punto
-          senza più vedere il problema, la segnalazione si chiude da sola. Dal pod escono solo
-          categoria, posizione, confidenza e il ritaglio dell'oggetto: mai frame interi, mai
-          persone. L'abbiamo costruita in quattro, in un fine settimana.
-        </p>
-        <p class="prize"><b><span data-l="en">2nd</span><span data-l="it">2º</span></b><span data-l="en">hackTurin 2026, Smart Crossing challenge by GOMA Elettronica</span><span data-l="it">hackTurin 2026, challenge Smart Crossing di GOMA Elettronica</span></p>
-        <p class="specs">Arduino UNO&nbsp;Q, OpenCV, FastAPI, SQLite, Leaflet</p>
-      </div>
-    </article>
-    <div class="gal">
-      <figure class="yt">
-        <span class="frame"><iframe src="https://www.youtube-nocookie.com/embed/R6ej7PeYbj8?rel=0" title="To.Be on YouTube" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></span>
-      </figure>
-      <div class="photos photos--fit">
-        <figure>
-          <span class="frame"><img src="../img/hackturin-team.jpg" width="1400" height="933" alt="The team at hackTurin 2026" data-alt-it="Il team a hackTurin 2026" loading="lazy"></span>
-          <figcaption data-l="en">The team at hackTurin 2026</figcaption>
-          <figcaption data-l="it">Il team a hackTurin 2026</figcaption>
-        </figure>
-        <figure>
-          <span class="frame"><img src="../img/hackturin-attestato.jpg" width="1200" height="2133" alt="The certificate: 2nd place and €1,000 to Space Eagle / To.Be, Smart Crossing challenge" data-alt-it="L'attestato: 2º posto e 1.000&nbsp;€ a Space Eagle / To.Be, challenge Smart Crossing" loading="lazy"></span>
-          <figcaption data-l="en">The certificate: 2nd place and €1,000 to Space Eagle / To.Be, Smart Crossing challenge</figcaption>
-          <figcaption data-l="it">L'attestato: 2º posto e 1.000&nbsp;€ a Space Eagle / To.Be, challenge Smart Crossing</figcaption>
-        </figure>
-      </div>
-      <div class="photos photos--fit photos--sq">
-        <figure>
-          <span class="frame"><img src="../img/hackturin-lavoro.jpg" width="1080" height="1080" alt="The team at work during hackTurin, with the device and the model's training curves on the laptop" data-alt-it="Il team al lavoro durante hackTurin, con il dispositivo e le curve di addestramento del modello sul portatile" loading="lazy"></span>
-          <figcaption data-l="en">At work during the hackathon, with the device on the desk</figcaption>
-          <figcaption data-l="it">Al lavoro durante l'hackathon, con il dispositivo sul tavolo</figcaption>
-        </figure>
-        <figure>
-          <span class="frame"><img src="../img/hackturin-mole.jpg" width="1200" height="1200" alt="The device in a 3D-printed case shaped like the Mole Antonelliana, in the Unione Industriali congress hall" data-alt-it="Il dispositivo in un case stampato in 3D a forma di Mole Antonelliana, nella sala del Centro Congressi dell'Unione Industriali" loading="lazy"></span>
-          <figcaption data-l="en">The device, in a case shaped like the Mole Antonelliana, at the Unione Industriali congress centre</figcaption>
-          <figcaption data-l="it">Il dispositivo, in un case a forma di Mole Antonelliana, al Centro Congressi dell'Unione Industriali</figcaption>
-        </figure>
+<div class="menu" id="menu">
+  <ul>
+    <li><a href="../iceroute/">IceRoute<svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5"/></svg></a></li>
+    <li><a href="../iceroute/egida/">Egida<svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5"/></svg></a></li>
+    <li><a href="../cubesar/">CubeSAR<svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5"/></svg></a></li>
+    <li><a href="../yet-community/">YET<svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5"/></svg></a></li>
+    <li><a href="../tobe/">To.Be<svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5"/></svg></a></li>
+    <li><a href="../seeker/"><span data-l="en">Seeker programme</span><span data-l="it">Programma Seeker</span><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5"/></svg></a></li>
+    <li><a href="../edunity/">EdUnity<svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5"/></svg></a></li>
+    <li><a href="../#path"><span data-l="en">Timeline</span><span data-l="it">Percorso</span></a></li>
+    <li><a href="../#about"><span data-l="en">About</span><span data-l="it">Chi sono</span></a></li>
+    <li><a href="#contact"><span data-l="en">Contact</span><span data-l="it">Contatti</span></a></li>
+  </ul>
+  <ul class="menu__sub">
+    <li><a href="https://www.linkedin.com/in/federico-fassio-202a623b8/" rel="me">LinkedIn</a></li>
+    <li><a href="https://github.com/DoubleF35" rel="me">GitHub</a></li>
+    <li><a href="https://www.instagram.com/federicofassioo/" rel="me">Instagram</a></li>
+    <li><a href="https://www.tiktok.com/@imdoublef" rel="me">TikTok</a></li>
+  </ul>
+</div>
+
+<main id="main">
+  <header class="phead phead--slate phead--drop" data-tone="light" data-tint="var(--slate)"><div class="wrap">
+    <p class="crumb"><a href="../#projects"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 8h-11M7 3.5 2.5 8 7 12.5"/></svg><span data-l="en">All projects</span><span data-l="it">Tutti i progetti</span></a></p>
+    <h1>To.Be</h1>
+    <div class="phead__row">
+      <p class="phead__deck" data-l="en">Sentinella Torino, an open civic platform for Turin.</p>
+      <p class="phead__deck" data-l="it">Sentinella Torino, una piattaforma civica aperta per Torino.</p>
+      <div class="phead__meta">
+        <p class="prize"><b><span data-l="en">2nd</span><span data-l="it">2º</span></b><span><span data-l="en">hackTurin 2026, Smart Crossing challenge by GOMA Elettronica</span><span data-l="it">hackTurin 2026, challenge Smart Crossing di GOMA Elettronica</span></span></p>
       </div>
     </div>
-    <nav class="pnav" aria-label="Projects">
-      <a class="prev" href="../yet-community/"><span class="lab"><span data-l="en">Previous project</span><span data-l="it">Progetto precedente</span></span><span class="name"><span data-l="en">YET</span><span data-l="it">YET</span></span></a>
-      <a class="next" href="../seeker/"><span class="lab"><span data-l="en">Next project</span><span data-l="it">Progetto successivo</span></span><span class="name"><span data-l="en">Seeker programme</span><span data-l="it">Programma Seeker</span></span></a>
-    </nav>
-  </div>
+    <!-- il pod vede, segnala, ripassa, chiude: assets/cards.js, "bus" -->
+    <div class="phead__fig jus jus--box">
+      <div class="box scene--card scene--flat" data-vis="bus" style="--ar:1.25;--card:#7690a8" aria-hidden="true"><canvas></canvas></div>
+      <figure style="--ar:1.5">
+        <div class="box"><img src="../img/hackturin-premio.jpg" width="1600" height="1067" alt="Award ceremony at hackTurin 2026" data-alt-it="Premiazione di hackTurin 2026" decoding="async"></div>
+        <figcaption data-l="en">Award ceremony at hackTurin 2026.</figcaption>
+        <figcaption data-l="it">La premiazione di hackTurin 2026.</figcaption>
+      </figure>
+    </div>
+  </div></header>
+
+  <section class="sec sec--near" data-tone="light"><div class="wrap">
+    <div class="body">
+      <div class="body__text">
+        <p data-l="en">Pods with a camera ride on city buses: on an Arduino UNO&nbsp;Q a vision model spots abandoned waste, bulky items and full bins, and the pod files a report only after seeing the object in three frames in a row. Citizens add reports and confirmations from their phone, and any other team can plug in its own sensors through an API: traffic lights, air quality, pedestrian counters.</p>
+        <p data-l="it">Sui bus di linea viaggiano dei pod con una camera: su una Arduino UNO&nbsp;Q un modello di visione riconosce rifiuti abbandonati, ingombranti e cassonetti pieni, e il pod manda la segnalazione solo dopo aver visto l'oggetto in tre frame di fila. I cittadini aggiungono segnalazioni e conferme dal telefono, e qualsiasi altro team può collegare i suoi sensori tramite API: semafori, qualità dell'aria, contapedoni.</p>
+        <p data-l="en">The platform merges duplicates within 40&nbsp;m, marks a report as verified when a bus and a citizen agree, ranks it by severity, confirmations and waiting time, and sends it to whoever has to fix it, from Amiat to the council. When a bus passes the spot twice without seeing the problem, the report closes on its own. Only the category, the position, the confidence and a crop of the object leave the pod: never whole frames, never people. Four of us built it over a weekend.</p>
+        <p data-l="it">La piattaforma unisce i doppioni entro 40&nbsp;m, segna una segnalazione come verificata quando bus e cittadino concordano, la ordina per gravità, conferme e attesa e la manda a chi deve intervenire, da Amiat al Comune. Quando un bus ripassa due volte dal punto senza più vedere il problema, la segnalazione si chiude da sola. Dal pod escono solo categoria, posizione, confidenza e il ritaglio dell'oggetto: mai frame interi, mai persone. L'abbiamo costruita in quattro, in un fine settimana.</p>
+      </div>
+      <dl class="body__side mini mini--ink">
+        <div><dt><span data-l="en">Board</span><span data-l="it">Scheda</span></dt><dd>Arduino UNO&nbsp;Q</dd></div>
+        <div><dt><span data-l="en">Vision</span><span data-l="it">Visione</span></dt><dd>OpenCV</dd></div>
+        <div><dt>Server</dt><dd>FastAPI, SQLite</dd></div>
+        <div><dt><span data-l="en">Map</span><span data-l="it">Mappa</span></dt><dd>Leaflet</dd></div>
+      </dl>
+    </div>
+    <dl class="nums nums--4 rv" style="--card:var(--slate);--on:#000;margin-top:clamp(48px,6vw,88px)">
+      <div class="is-hot"><dt><span data-l="en">frames in a row with the object, then the pod files the report</span><span data-l="it">fotogrammi di fila con l'oggetto, poi il pod manda la segnalazione</span></dt><dd>3</dd></div>
+      <div><dt><span data-l="en">duplicates closer than this become one report</span><span data-l="it">i doppioni più vicini di così diventano una sola segnalazione</span></dt><dd>40&nbsp;m</dd></div>
+      <div><dt><span data-l="en">passes without seeing the problem, and the report closes on its own</span><span data-l="it">passaggi senza vedere il problema, e la segnalazione si chiude da sola</span></dt><dd>2</dd></div>
+      <div><dt><span data-l="en">of us, over a weekend</span><span data-l="it">persone, in un fine settimana</span></dt><dd>4</dd></div>
+    </dl>
+  </div></section>
+
+  <section class="sec sec--black" data-tone="dark"><div class="wrap">
+    <h2 class="vh">Video</h2>
+    <figure>
+      <a class="box yt" href="https://www.youtube.com/watch?v=R6ej7PeYbj8" data-yt="R6ej7PeYbj8" data-name="To.Be on YouTube" style="--y:78%">
+        <img src="../img/hackturin-mole.jpg" width="1200" height="1200" alt="The device in a 3D-printed case shaped like the Mole Antonelliana, in the Unione Industriali congress hall" data-alt-it="Il dispositivo in un case stampato in 3D a forma di Mole Antonelliana, nella sala del Centro Congressi dell'Unione Industriali" loading="lazy" decoding="async">
+        <span class="yt__play"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15L20 12z"/></svg></i><span data-l="en">Watch the To.Be video</span><span data-l="it">Guarda il video di To.Be</span></span>
+      </a>
+      <figcaption data-l="en">The device, in a case shaped like the Mole Antonelliana, at the Unione Industriali congress centre.</figcaption>
+      <figcaption data-l="it">Il dispositivo, in un case a forma di Mole Antonelliana, al Centro Congressi dell'Unione Industriali.</figcaption>
+    </figure>
+  </div></section>
+
+  <section class="sec" data-tone="light"><div class="wrap">
+    <h2 class="vh"><span data-l="en">Photos</span><span data-l="it">Foto</span></h2>
+    <div class="jus">
+      <figure style="--ar:1.5005">
+        <div class="box"><img src="../img/hackturin-team.jpg" width="1400" height="933" alt="The team at hackTurin 2026" data-alt-it="Il team a hackTurin 2026" loading="lazy" decoding="async"></div>
+        <figcaption data-l="en">The team at hackTurin 2026.</figcaption>
+        <figcaption data-l="it">Il team a hackTurin 2026.</figcaption>
+      </figure>
+      <figure style="--ar:1.0">
+        <div class="box"><img src="../img/hackturin-lavoro.jpg" width="1080" height="1080" alt="The team at work during hackTurin, with the device and the model's training curves on the laptop" data-alt-it="Il team al lavoro durante hackTurin, con il dispositivo e le curve di addestramento del modello sul portatile" loading="lazy" decoding="async"></div>
+        <figcaption data-l="en">At work during the hackathon, with the device on the desk.</figcaption>
+        <figcaption data-l="it">Al lavoro durante l'hackathon, con il dispositivo sul tavolo.</figcaption>
+      </figure>
+      <figure style="--ar:0.5626;--arm:.9">
+        <div class="box"><img src="../img/hackturin-attestato.jpg" width="1200" height="2133" alt="The certificate: 2nd place and €1,000 to Space Eagle / To.Be, Smart Crossing challenge" data-alt-it="L'attestato: 2º posto e 1.000&nbsp;€ a Space Eagle / To.Be, challenge Smart Crossing" loading="lazy" decoding="async"></div>
+        <figcaption data-l="en">The certificate: 2nd place and €1,000 to Space Eagle / To.Be, Smart Crossing challenge.</figcaption>
+        <figcaption data-l="it">L'attestato: 2º posto e 1.000&nbsp;€ a Space Eagle / To.Be, challenge Smart Crossing.</figcaption>
+      </figure>
+    </div>
+  </div></section>
+
+  <nav class="sec" data-tone="light" aria-label="Projects"><div class="wrap next">
+    <a href="../seeker/" style="--card:#dcdcdc;--on:#000"><span><span data-l="en">Next project</span><span data-l="it">Progetto successivo</span><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5"/></svg></span><b><span data-l="en">Seeker programme</span><span data-l="it">Programma Seeker</span></b></a>
+    <a class="next__prev" href="../yet-community/"><span><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 8h-11M7 3.5 2.5 8 7 12.5"/></svg><span data-l="en">Previous project</span><span data-l="it">Progetto precedente</span></span><b>YET</b></a>
+  </div></nav>
 </main>
 
-<footer class="foot">
-  <div class="wrap foot__in">
-    <p data-l="en">© 2026 Federico Fassio, Turin</p>
-    <p data-l="it">© 2026 Federico Fassio, Torino</p>
-    <p><a href="https://github.com/DoubleF35/doublef35.github.io"><span data-l="en">Source on GitHub</span><span data-l="it">Sorgente su GitHub</span></a></p>
+<!-- ====================== CONTATTI ====================== -->
+<footer class="foot" id="contact" data-tone="dark">
+  <div class="wrap">
+    <p class="foot__say" data-l="en">Write to me if you work on Earth observation, onboard computing or rocketry, or if you are building something in Turin.</p>
+    <p class="foot__say" data-l="it">Scrivimi se lavori su osservazione della Terra, calcolo di bordo o missilistica, o se stai costruendo qualcosa a Torino.</p>
+    <a class="mail" href="mailto:fedefas.210@gmail.com">fedefas.210@gmail.com</a>
+    <div class="foot__cols">
+      <div>
+        <h2><span data-l="en">Projects</span><span data-l="it">Progetti</span></h2>
+        <ul>
+          <li><a href="../iceroute/">IceRoute</a></li>
+          <li><a href="../iceroute/egida/">Egida</a></li>
+          <li><a href="../cubesar/">CubeSAR</a></li>
+          <li><a href="../yet-community/">YET</a></li>
+          <li><a href="../tobe/">To.Be</a></li>
+          <li><a href="../seeker/"><span data-l="en">Seeker programme</span><span data-l="it">Programma Seeker</span></a></li>
+          <li><a href="../edunity/">EdUnity</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2><span data-l="en">Elsewhere</span><span data-l="it">Altrove</span></h2>
+        <ul>
+          <li><a href="https://www.linkedin.com/in/federico-fassio-202a623b8/" rel="me">LinkedIn</a></li>
+          <li><a href="https://github.com/DoubleF35" rel="me">GitHub</a></li>
+          <li><a href="https://www.instagram.com/federicofassioo/" rel="me">Instagram</a></li>
+          <li><a href="https://www.tiktok.com/@imdoublef" rel="me">TikTok</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Space Eagle APS</h2>
+        <ul class="is-one">
+          <li><a href="mailto:federico.fassio@spaceeagle.it">federico.fassio@spaceeagle.it</a></li>
+          <li><a href="https://www.spaceeagle.it">spaceeagle.it</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2><span data-l="en">This site</span><span data-l="it">Questo sito</span></h2>
+        <ul>
+          <li><a href="../#about"><span data-l="en">About</span><span data-l="it">Chi sono</span></a></li>
+          <li><a href="../#path"><span data-l="en">Timeline</span><span data-l="it">Percorso</span></a></li>
+          <li><a href="../#stack">Stack</a></li>
+          <li><a href="https://github.com/DoubleF35/doublef35.github.io"><span data-l="en">Source on GitHub</span><span data-l="it">Sorgente su GitHub</span></a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot__end">
+      <p>© 2026 Federico Fassio, <span data-l="en">Turin</span><span data-l="it">Torino</span></p>
+      <p>Space Eagle APS · YET</p>
+    </div>
   </div>
 </footer>
 
-<script src="../assets/site.js?v=11"></script>
+<script defer src="../assets/site.js?v=12"></script>
+<script defer src="../assets/gl.js?v=12"></script>
+<script defer src="../assets/cards.js?v=12"></script>
 </body>
 </html>

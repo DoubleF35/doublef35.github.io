@@ -24,7 +24,7 @@
 <meta name="twitter:description" content="YET, Young Entrepreneurs Together: the club for 16 to 23-year-olds who are building something. Co-founded by Federico Fassio. 150 members, from Turin to Rome.">
 <meta name="twitter:image" content="https://federicofassio.it/img/yet.jpg">
 <meta name="twitter:image:alt" content="A YET community evening">
-<meta name="theme-color" content="#03060e">
+<meta name="theme-color" content="#000000">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-96x96.png" sizes="96x96" type="image/png">
@@ -36,6 +36,7 @@
 
 <!-- La lingua scelta si applica prima del disegno, così non si vede il cambio -->
 <script>
+document.documentElement.classList.add('js');
 try{
   var L = localStorage.getItem('lang');
   if(L === 'it' || L === 'en'){
@@ -45,123 +46,194 @@ try{
 }catch(e){}
 </script>
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/site.css?v=11">
+<link rel="preload" href="../assets/fonts/albert-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css?v=12">
 </head>
 <body>
 <a class="skip" href="#main" data-l="en">Skip to content</a>
 <a class="skip" href="#main" data-l="it">Salta al contenuto</a>
 
-<nav class="nav is-stuck nav--page" id="nav">
-  <div class="nav__in">
-    <a class="brand" href="../">
-      <!-- Il marchio: nove tacche a campana su una riga, come il cumulo dell'hero -->
-      <svg viewBox="0 0 17 14" aria-hidden="true"><rect class="h" x="0" y="11" width="1" height="2"/><rect class="h" x="2" y="9" width="1" height="4"/><rect x="4" y="6" width="1" height="7"/><rect x="6" y="3" width="1" height="10"/><rect x="8" y="0" width="1" height="13"/><rect x="10" y="3" width="1" height="10"/><rect x="12" y="6" width="1" height="7"/><rect class="h" x="14" y="9" width="1" height="4"/><rect class="h" x="16" y="11" width="1" height="2"/><rect class="h" x="0" y="13" width="17" height="1"/></svg>
-      Federico Fassio
-    </a>
-    <ul class="nav__links" id="navlinks">
-      <li><a href="../#about"><span data-l="en">About</span><span data-l="it">Chi sono</span></a></li>
-      <li><a href="../#projects"><span data-l="en">Projects</span><span data-l="it">Progetti</span></a></li>
-      <li><a href="../#path"><span data-l="en">Timeline</span><span data-l="it">Percorso</span></a></li>
-      <li><a href="../#stack">Stack</a></li>
-      <li><a href="../#contact"><span data-l="en">Contact</span><span data-l="it">Contatti</span></a></li>
-      <li class="nav__extra"><a href="https://github.com/DoubleF35" rel="me">GitHub</a></li>
-      <li class="nav__extra"><a href="https://www.instagram.com/federicofassioo/" rel="me">Instagram</a></li>
-      <li class="nav__extra"><a href="https://www.tiktok.com/@imdoublef" rel="me">TikTok</a></li>
-    </ul>
+<header class="nav is-solid is-tint" id="nav" data-tone="dark" style="--tint:var(--iris)">
+  <div class="wrap nav__in">
+    <a class="brand" href="../">Federico Fassio</a>
+    <nav class="nav__main" aria-label="Main">
+      <button type="button" class="nav__link" id="mega-b" aria-expanded="false" aria-controls="mega"><span data-l="en">Projects</span><span data-l="it">Progetti</span><svg class="i" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></button>
+      <a class="nav__link" href="../#path"><span data-l="en">Timeline</span><span data-l="it">Percorso</span></a>
+      <a class="nav__link" href="../#about"><span data-l="en">About</span><span data-l="it">Chi sono</span></a>
+    </nav>
     <div class="nav__end">
       <div class="lang" id="lang" role="group" aria-label="Lingua / Language">
-        <button type="button" value="en" lang="en" aria-pressed="true">EN</button><span aria-hidden="true">·</span><button type="button" value="it" lang="it" aria-pressed="false">IT</button>
+        <button type="button" value="en" lang="en" aria-pressed="true">EN</button><button type="button" value="it" lang="it" aria-pressed="false">IT</button>
       </div>
-      <a class="nav__gh" href="https://github.com/DoubleF35" rel="me">GitHub</a>
-      <button type="button" class="burger" id="burger" aria-expanded="false" aria-controls="navlinks">
-        <i aria-hidden="true"></i>Menu
-      </button>
+      <a class="btn" href="#contact"><span data-l="en">Get in touch</span><span data-l="it">Scrivimi</span></a>
+      <button type="button" class="burger" id="burger" aria-expanded="false" aria-controls="menu"><i aria-hidden="true"></i><i aria-hidden="true"></i><span class="vh">Menu</span></button>
     </div>
   </div>
-  <span class="nav__comb" aria-hidden="true"></span>
-</nav>
+  <!-- I progetti: un box per ognuno. --c è il colore che prende al passaggio. -->
+  <div class="mega" id="mega">
+    <div class="wrap">
+      <ul>
+        <li><a href="../iceroute/" style="--c:#0b0c0e;--on:#fff"><b>IceRoute</b><span><span data-l="en">Sea ice maps made on board the satellite</span><span data-l="it">Mappe del ghiaccio fatte a bordo del satellite</span></span></a></li>
+        <li><a href="../iceroute/egida/" style="--c:#193a29;--on:#fff"><b>Egida</b><span><span data-l="en">The Arctic route that burns the least fuel</span><span data-l="it">La rotta artica che consuma meno carburante</span></span></a></li>
+        <li><a href="../cubesar/" style="--c:#a8927c;--on:#000"><b>CubeSAR</b><span><span data-l="en">A 2U radar satellite, up to 30 km on a balloon</span><span data-l="it">Un satellite radar 2U, a 30 km con un pallone</span></span></a></li>
+        <li><a href="../yet-community/" style="--c:#79648c;--on:#fff"><b>YET</b><span><span data-l="en">A club for 16 to 23-year-olds who are building something</span><span data-l="it">Il club per chi sta costruendo qualcosa, dai 16 ai 23 anni</span></span></a></li>
+        <li><a href="../tobe/" style="--c:#839cb2;--on:#000"><b>To.Be</b><span><span data-l="en">City buses that spot and report waste</span><span data-l="it">Bus di linea che vedono i rifiuti e li segnalano</span></span></a></li>
+        <li><a href="../seeker/" style="--c:#dcdcdc;--on:#000"><b><span data-l="en">Seeker programme</span><span data-l="it">Programma Seeker</span></b><span><span data-l="en">Model rockets, from the simulation to the recovery</span><span data-l="it">Razzi modellistici, dalla simulazione al recupero</span></span></a></li>
+        <li><a href="../edunity/" style="--c:#e8e2da;--on:#000"><b>EdUnity</b><span><span data-l="en">A free platform for studying with AI</span><span data-l="it">Una piattaforma gratuita per studiare con l'AI</span></span></a></li>
+        <li><a href="https://github.com/DoubleF35" rel="me"><b>GitHub</b><span><span data-l="en">All the code, @DoubleF35</span><span data-l="it">Tutto il codice, @DoubleF35</span></span></a></li>
+      </ul>
+    </div>
+  </div>
+</header>
 
-<main id="main" class="proj">
-  <div class="wrap">
-    <p class="crumb"><a href="../#projects"><span data-l="en">All projects</span><span data-l="it">Tutti i progetti</span></a></p>
-    <article class="row" id="yet">
-      <p class="meta"><span><span data-l="en">Co-founder</span><span data-l="it">Cofondatore</span></span><span><span data-l="en">150 members</span><span data-l="it">150 membri</span></span></p>
-      <h1>YET</h1>
-      <figure class="row__fig shot--43">
-        <span class="frame"><img src="../img/yet.jpg" width="1600" height="1200" alt="A YET community evening" data-alt-it="Un incontro della community YET" loading="lazy"></span>
+<div class="menu" id="menu">
+  <ul>
+    <li><a href="../iceroute/">IceRoute<svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5"/></svg></a></li>
+    <li><a href="../iceroute/egida/">Egida<svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5"/></svg></a></li>
+    <li><a href="../cubesar/">CubeSAR<svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5"/></svg></a></li>
+    <li><a href="../yet-community/">YET<svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5"/></svg></a></li>
+    <li><a href="../tobe/">To.Be<svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5"/></svg></a></li>
+    <li><a href="../seeker/"><span data-l="en">Seeker programme</span><span data-l="it">Programma Seeker</span><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5"/></svg></a></li>
+    <li><a href="../edunity/">EdUnity<svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5"/></svg></a></li>
+    <li><a href="../#path"><span data-l="en">Timeline</span><span data-l="it">Percorso</span></a></li>
+    <li><a href="../#about"><span data-l="en">About</span><span data-l="it">Chi sono</span></a></li>
+    <li><a href="#contact"><span data-l="en">Contact</span><span data-l="it">Contatti</span></a></li>
+  </ul>
+  <ul class="menu__sub">
+    <li><a href="https://www.linkedin.com/in/federico-fassio-202a623b8/" rel="me">LinkedIn</a></li>
+    <li><a href="https://github.com/DoubleF35" rel="me">GitHub</a></li>
+    <li><a href="https://www.instagram.com/federicofassioo/" rel="me">Instagram</a></li>
+    <li><a href="https://www.tiktok.com/@imdoublef" rel="me">TikTok</a></li>
+  </ul>
+</div>
+
+<main id="main">
+  <header class="phead phead--iris phead--drop" data-tone="dark" data-tint="var(--iris)"><div class="wrap">
+    <p class="crumb"><a href="../#projects"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 8h-11M7 3.5 2.5 8 7 12.5"/></svg><span data-l="en">All projects</span><span data-l="it">Tutti i progetti</span></a></p>
+    <h1>YET</h1>
+    <div class="phead__row">
+      <p class="phead__deck" data-l="en">Young Entrepreneurs Together is a club for 16 to 23-year-olds who are building something, even if it is only an idea so far.</p>
+      <p class="phead__deck" data-l="it">Young Entrepreneurs Together è il club per ragazzi fra i 16 e i 23 anni che stanno costruendo qualcosa, anche solo un'idea.</p>
+      <div class="phead__meta">
+        <p><span data-l="en">Co-founder. 150 members</span><span data-l="it">Cofondatore. 150 membri</span></p>
+      </div>
+    </div>
+    <!-- 150 punti, uno per membro: assets/cards.js, "crowd" -->
+    <div class="phead__fig jus jus--box">
+      <div class="box scene--card scene--flat" data-vis="crowd" style="--ar:1.1;--card:#665377" aria-hidden="true"><canvas></canvas></div>
+      <figure style="--ar:1.5">
+        <div class="box"><img src="../img/yet-13-settembre.jpg" width="1600" height="1066" alt="The YET community on stage under the screen reading Build ambition. Build YET." data-alt-it="La community YET sul palco, sotto lo schermo con la scritta Build ambition. Build YET." decoding="async"></div>
+        <figcaption data-l="en">The YET evening of 13 September 2026.</figcaption>
+        <figcaption data-l="it">La serata YET del 13 settembre 2026.</figcaption>
+      </figure>
+    </div>
+  </div></header>
+
+  <section class="sec sec--near" data-tone="light"><div class="wrap">
+    <div class="body">
+      <div class="body__text body__text--big">
+        <p data-l="en">There is no selection and no fee. We started it because Turin had nothing like it, and at seventeen anyone trying to start a company usually does it alone. There are 150 of us now, from Turin to Rome. At the meetings each person presents what they are working on and gets direct criticism.</p>
+        <p data-l="it">Non c'è selezione e non si paga quota. L'abbiamo fondato perché a Torino non c'era niente del genere, e a diciassette anni chi prova a fare impresa di solito lo fa da solo. Oggi siamo 150, da Torino a Roma. Agli incontri ognuno presenta quello che sta facendo e riceve critiche dirette.</p>
+      </div>
+      <div class="body__side">
+        <p class="links"><a href="https://yetcommunity.it">yetcommunity.it<svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></a><a href="https://github.com/DoubleF35/yet">Repository<svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></a></p>
+      </div>
+    </div>
+  </div></section>
+
+  <section class="sec sec--mist" data-tone="light"><div class="wrap">
+    <h2 class="vh"><span data-l="en">Photos</span><span data-l="it">Foto</span></h2>
+    <div class="jus">
+      <figure style="--ar:1.5009">
+        <div class="box"><img src="../img/yet-fondatori.jpg" width="1600" height="1066" alt="The four founders of YET in front of the YET backdrop" data-alt-it="I quattro fondatori di YET davanti al pannello YET" loading="lazy" decoding="async"></div>
+        <figcaption data-l="en">The four founders of YET.</figcaption>
+        <figcaption data-l="it">I quattro fondatori di YET.</figcaption>
+      </figure>
+      <figure style="--ar:0.5625">
+        <div class="box"><video data-loop data-anim="../img/yet-serata.avif" muted loop playsinline preload="none" width="576" height="1024" poster="../img/yet-serata.jpg"><source src="../img/yet-serata.mp4" type="video/mp4"></video></div>
+        <figcaption data-l="en">A YET evening, from the room.</figcaption>
+        <figcaption data-l="it">Una serata YET, dalla sala.</figcaption>
+      </figure>
+    </div>
+    <div class="jus">
+      <figure style="--ar:1.3333">
+        <div class="box"><img src="../img/yet.jpg" width="1600" height="1200" alt="A YET community evening" data-alt-it="Un incontro della community YET" loading="lazy" decoding="async"></div>
         <figcaption data-l="en">A YET evening, Turin, October 2026.</figcaption>
         <figcaption data-l="it">Una serata YET, Torino, ottobre 2026.</figcaption>
       </figure>
-      <div class="row__text">
-        <p data-l="en">
-          Young Entrepreneurs Together is a club for 16 to 23-year-olds who are building something,
-          even if it is only an idea so far. There is no selection and no fee. We started it because
-          Turin had nothing like it, and at seventeen anyone trying to start a company usually does
-          it alone. There are 150 of us now, from Turin to Rome. At the meetings each person presents
-          what they are working on and gets direct criticism.
-        </p>
-        <p data-l="it">
-          Young Entrepreneurs Together è il club per ragazzi fra i 16 e i 23 anni che stanno
-          costruendo qualcosa, anche solo un'idea. Non c'è selezione e non si paga quota. L'abbiamo
-          fondato perché a Torino non c'era niente del genere, e a diciassette anni chi prova a fare
-          impresa di solito lo fa da solo. Oggi siamo 150, da Torino a Roma. Agli incontri ognuno
-          presenta quello che sta facendo e riceve critiche dirette.
-        </p>
-        <p class="links">
-          <a href="https://yetcommunity.it">yetcommunity.it</a>
-          <a href="https://github.com/DoubleF35/yet">Repository</a>
-        </p>
-      </div>
-    </article>
-    <div class="gal">
-      <div class="jrow">
-        <figure class="r-32">
-          <span class="frame"><img src="../img/yet-fondatori.jpg" width="1600" height="1066" alt="The four founders of YET in front of the YET backdrop" data-alt-it="I quattro fondatori di YET davanti al pannello YET" loading="lazy"></span>
-          <figcaption data-l="en">The four founders of YET</figcaption>
-          <figcaption data-l="it">I quattro fondatori di YET</figcaption>
-        </figure>
-        <figure class="r-32">
-          <span class="frame"><img src="../img/yet-13-settembre.jpg" width="1600" height="1066" alt="The YET community on stage under the screen reading Build ambition. Build YET." data-alt-it="La community YET sul palco, sotto lo schermo con la scritta Build ambition. Build YET." loading="lazy"></span>
-          <figcaption data-l="en">The YET evening of 13 September 2026</figcaption>
-          <figcaption data-l="it">La serata YET del 13 settembre 2026</figcaption>
-        </figure>
-        <figure class="r-916">
-          <span class="frame"><video data-anim="../img/yet-serata.avif" autoplay muted loop playsinline preload="auto" poster="../img/yet-serata.jpg"><source src="../img/yet-serata.mp4" type="video/mp4"></video></span>
-          <figcaption data-l="en">A YET evening, from the room</figcaption>
-          <figcaption data-l="it">Una serata YET, dalla sala</figcaption>
-        </figure>
-      </div>
-      <div class="photos photos--fit">
-        <figure>
-          <span class="frame"><img src="../img/yet-palco.jpg" width="1100" height="825" alt="Opening a YET evening" data-alt-it="L'apertura di una serata YET" loading="lazy"></span>
-          <figcaption data-l="en">Opening a YET evening</figcaption>
-          <figcaption data-l="it">L'apertura di una serata YET</figcaption>
-        </figure>
-        <figure>
-          <span class="frame"><img src="../img/yet-sala.jpg" width="1600" height="1200" alt="A YET meeting" data-alt-it="Un incontro YET" loading="lazy"></span>
-          <figcaption data-l="en">A YET meeting</figcaption>
-          <figcaption data-l="it">Un incontro YET</figcaption>
-        </figure>
-      </div>
+      <figure style="--ar:1.3333">
+        <div class="box"><img src="../img/yet-palco.jpg" width="1100" height="825" alt="Opening a YET evening" data-alt-it="L'apertura di una serata YET" loading="lazy" decoding="async"></div>
+        <figcaption data-l="en">Opening a YET evening.</figcaption>
+        <figcaption data-l="it">L'apertura di una serata YET.</figcaption>
+      </figure>
+      <figure style="--ar:1.3333">
+        <div class="box"><img src="../img/yet-sala.jpg" width="1600" height="1200" alt="A YET meeting" data-alt-it="Un incontro YET" loading="lazy" decoding="async"></div>
+        <figcaption data-l="en">A YET meeting.</figcaption>
+        <figcaption data-l="it">Un incontro YET.</figcaption>
+      </figure>
     </div>
-    <nav class="pnav" aria-label="Projects">
-      <a class="prev" href="../cubesar/"><span class="lab"><span data-l="en">Previous project</span><span data-l="it">Progetto precedente</span></span><span class="name"><span data-l="en">CubeSAR</span><span data-l="it">CubeSAR</span></span></a>
-      <a class="next" href="../tobe/"><span class="lab"><span data-l="en">Next project</span><span data-l="it">Progetto successivo</span></span><span class="name"><span data-l="en">To.Be</span><span data-l="it">To.Be</span></span></a>
-    </nav>
-  </div>
+  </div></section>
+
+  <nav class="sec" data-tone="light" aria-label="Projects"><div class="wrap next">
+    <a href="../tobe/" style="--card:#839cb2;--on:#000"><span><span data-l="en">Next project</span><span data-l="it">Progetto successivo</span><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5"/></svg></span><b>To.Be</b></a>
+    <a class="next__prev" href="../cubesar/"><span><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 8h-11M7 3.5 2.5 8 7 12.5"/></svg><span data-l="en">Previous project</span><span data-l="it">Progetto precedente</span></span><b>CubeSAR</b></a>
+  </div></nav>
 </main>
 
-<footer class="foot">
-  <div class="wrap foot__in">
-    <p data-l="en">© 2026 Federico Fassio, Turin</p>
-    <p data-l="it">© 2026 Federico Fassio, Torino</p>
-    <p><a href="https://github.com/DoubleF35/doublef35.github.io"><span data-l="en">Source on GitHub</span><span data-l="it">Sorgente su GitHub</span></a></p>
+<!-- ====================== CONTATTI ====================== -->
+<footer class="foot" id="contact" data-tone="dark">
+  <div class="wrap">
+    <p class="foot__say" data-l="en">Write to me if you work on Earth observation, onboard computing or rocketry, or if you are building something in Turin.</p>
+    <p class="foot__say" data-l="it">Scrivimi se lavori su osservazione della Terra, calcolo di bordo o missilistica, o se stai costruendo qualcosa a Torino.</p>
+    <a class="mail" href="mailto:fedefas.210@gmail.com">fedefas.210@gmail.com</a>
+    <div class="foot__cols">
+      <div>
+        <h2><span data-l="en">Projects</span><span data-l="it">Progetti</span></h2>
+        <ul>
+          <li><a href="../iceroute/">IceRoute</a></li>
+          <li><a href="../iceroute/egida/">Egida</a></li>
+          <li><a href="../cubesar/">CubeSAR</a></li>
+          <li><a href="../yet-community/">YET</a></li>
+          <li><a href="../tobe/">To.Be</a></li>
+          <li><a href="../seeker/"><span data-l="en">Seeker programme</span><span data-l="it">Programma Seeker</span></a></li>
+          <li><a href="../edunity/">EdUnity</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2><span data-l="en">Elsewhere</span><span data-l="it">Altrove</span></h2>
+        <ul>
+          <li><a href="https://www.linkedin.com/in/federico-fassio-202a623b8/" rel="me">LinkedIn</a></li>
+          <li><a href="https://github.com/DoubleF35" rel="me">GitHub</a></li>
+          <li><a href="https://www.instagram.com/federicofassioo/" rel="me">Instagram</a></li>
+          <li><a href="https://www.tiktok.com/@imdoublef" rel="me">TikTok</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Space Eagle APS</h2>
+        <ul class="is-one">
+          <li><a href="mailto:federico.fassio@spaceeagle.it">federico.fassio@spaceeagle.it</a></li>
+          <li><a href="https://www.spaceeagle.it">spaceeagle.it</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2><span data-l="en">This site</span><span data-l="it">Questo sito</span></h2>
+        <ul>
+          <li><a href="../#about"><span data-l="en">About</span><span data-l="it">Chi sono</span></a></li>
+          <li><a href="../#path"><span data-l="en">Timeline</span><span data-l="it">Percorso</span></a></li>
+          <li><a href="../#stack">Stack</a></li>
+          <li><a href="https://github.com/DoubleF35/doublef35.github.io"><span data-l="en">Source on GitHub</span><span data-l="it">Sorgente su GitHub</span></a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot__end">
+      <p>© 2026 Federico Fassio, <span data-l="en">Turin</span><span data-l="it">Torino</span></p>
+      <p>Space Eagle APS · YET</p>
+    </div>
   </div>
 </footer>
 
-<script src="../assets/site.js?v=11"></script>
+<script defer src="../assets/site.js?v=12"></script>
+<script defer src="../assets/gl.js?v=12"></script>
+<script defer src="../assets/cards.js?v=12"></script>
 </body>
 </html>
