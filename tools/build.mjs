@@ -22,7 +22,7 @@ const L = { gh: 'https://github.com/DoubleF35', li: 'https://www.linkedin.com/in
 /* ---------- pezzi comuni ---------- */
 const nav = u => `<a class="skip" href="#main">${t('Skip to content', 'Salta al contenuto')}</a>
 <header class="nav">
-  <a class="nav__me" href="${u || './'}">Federico Fassio</a>
+  <a class="nav__me" href="${u || './'}"><img src="${u}assets/logo.svg?v=2" width="19" height="24" alt="">Federico Fassio</a>
   <nav class="nav__links" aria-label="Menu">
     <a href="${u}#work">${t('Work', 'Progetti')}</a>
     <a href="${u}#content">${t('Content', 'Divulgazione')}</a>
@@ -76,9 +76,9 @@ function page({ path, title, titleIt, desc, cover = 'img/cover.jpg', body, scrip
 <meta name="twitter:description" content="${esc(desc)}">
 <meta name="twitter:image" content="${SITE + cover}">
 <meta name="theme-color" content="#000000">
-<link rel="icon" href="${u}favicon.ico" sizes="48x48">
-<link rel="icon" href="${u}favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="${u}apple-touch-icon.png">
+<link rel="icon" href="${u}favicon.ico?v=2" sizes="48x48">
+<link rel="icon" href="${u}favicon.svg?v=2" type="image/svg+xml">
+<link rel="apple-touch-icon" href="${u}apple-touch-icon.png?v=2">
 <link rel="manifest" href="${u}site.webmanifest">
 <link rel="preload" href="${u}assets/fonts/host-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 ${pre}<link rel="stylesheet" href="${u}assets/style.css?v=${ver('style.css')}">

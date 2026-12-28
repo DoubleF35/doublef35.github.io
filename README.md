@@ -51,6 +51,12 @@ sono scritti a mano: quando li aggiorni dal profilo, cambia anche `STATS_DAY`.
 L'età nella hero e in "Chi sono" (`<span class="age">`) la calcola `main.js`: dal
 1º dicembre di ogni anno sale di uno.
 
+## Logo
+
+Una F fatta di box, con il braccio in mezzo del colore della rotta. `python3 tools/logo.py`
+riscrive `favicon.svg`, `favicon.ico`, le icone per telefono e `assets/logo.svg`
+(quello nella barra).
+
 ## Anteprima dei link
 
 `img/cover.jpg`, 1200x630, è uno scatto della hero. Titolo e descrizione sono

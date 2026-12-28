@@ -355,3 +355,5 @@ a.collab:hover p{color:#000}
   .work.more .w4:nth-child(n){grid-column:1/-1}
   .collab .txt{padding-block:34px}
 }
+
+.nav__me{gap:11px}.nav__me img{width:15px;height:19px;flex:none}
