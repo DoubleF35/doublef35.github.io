@@ -13,8 +13,8 @@ const lang = process.argv[2] === 'it' ? 'it' : 'en';
 const site = path.resolve(__dirname, '..');
 const T = 12.5; // l'istante della scena, lo stesso di tools/poster.js
 const DECK = {
-  en: 'Federico Fassio, Turin. CubeSat project manager and CubeSAR chief engineer at Space Eagle, co-founder of YET.',
-  it: 'Federico Fassio, Torino. Project manager dei CubeSat e chief engineer di CubeSAR in Space Eagle, cofondatore di YET.'
+  en: 'Federico Fassio, Turin. I lead the CubeSat program at Space\u00a0Eagle, and our next experiment is registered for an ESA satellite.',
+  it: 'Federico Fassio, Torino. Guido il programma CubeSat di Space\u00a0Eagle, e il nostro prossimo esperimento è registrato per un satellite ESA.'
 };
 (async () => {
   // senza scheda grafica Chromium disegna WebGL col processore: è lento ma identico
