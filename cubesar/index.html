@@ -4,31 +4,31 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>CubeSAR · Federico Fassio</title>
-<meta name="description" content="CubeSAR: a 2U CubeSat with a 5.8 GHz radar designed in house, built to fly under a stratospheric balloon. It images the ground, processes the data onboard with a neural network and sends down only the results over LoRa. Federico Fassio is project manager and chief engineer, at Space Eagle APS.">
+<meta name="description" content="CubeSAR is a 2U CubeSat with its own 5.8 GHz radar, built by students at Space Eagle to fly under a stratospheric balloon and process radar data on board.">
 <meta name="author" content="Federico Fassio">
 <link rel="canonical" href="https://federicofassio.it/cubesar/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Federico Fassio">
 <meta property="og:title" content="CubeSAR · Federico Fassio">
-<meta property="og:description" content="CubeSAR: a 2U CubeSat with a 5.8 GHz radar designed in house, built to fly under a stratospheric balloon. It images the ground, processes the data onboard with a neural network and sends down only the results over LoRa. Federico Fassio is project manager and chief engineer, at Space Eagle APS.">
+<meta property="og:description" content="CubeSAR is a 2U CubeSat with its own 5.8 GHz radar, built by students at Space Eagle to fly under a stratospheric balloon and process radar data on board.">
 <meta property="og:url" content="https://federicofassio.it/cubesar/">
 <meta property="og:locale" content="en_GB">
 <meta property="og:locale:alternate" content="it_IT">
-<meta property="og:image" content="https://federicofassio.it/img/cubesar-banco.jpg">
+<meta property="og:image" content="https://federicofassio.it/minimal/img/cubesar-render.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1600">
-<meta property="og:image:height" content="1200">
-<meta property="og:image:alt" content="The CubeSAR 2U demo being assembled on the bench">
+<meta property="og:image:height" content="800">
+<meta property="og:image:alt" content="Render of the CubeSAR 2U, with the radar antenna on its side">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="CubeSAR · Federico Fassio">
-<meta name="twitter:description" content="CubeSAR: a 2U CubeSat with a 5.8 GHz radar designed in house, built to fly under a stratospheric balloon. It images the ground, processes the data onboard with a neural network and sends down only the results over LoRa. Federico Fassio is project manager and chief engineer, at Space Eagle APS.">
-<meta name="twitter:image" content="https://federicofassio.it/img/cubesar-banco.jpg">
-<meta name="twitter:image:alt" content="The CubeSAR 2U demo being assembled on the bench">
+<meta name="twitter:description" content="CubeSAR is a 2U CubeSat with its own 5.8 GHz radar, built by students at Space Eagle to fly under a stratospheric balloon and process radar data on board.">
+<meta name="twitter:image" content="https://federicofassio.it/minimal/img/cubesar-render.jpg">
+<meta name="twitter:image:alt" content="Render of the CubeSAR 2U, with the radar antenna on its side">
 <meta name="theme-color" content="#000000">
-<link rel="icon" href="/favicon.ico" sizes="48x48">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="icon" href="/favicon-96x96.png" sizes="96x96" type="image/png">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" href="/favicon.ico?v=2" sizes="48x48">
+<link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
+<link rel="icon" href="/favicon-96x96.png?v=2" sizes="96x96" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
 <link rel="manifest" href="/site.webmanifest">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Federico Fassio","item":"https://federicofassio.it/"},{"@type":"ListItem","position":2,"name":"CubeSAR","item":"https://federicofassio.it/cubesar/"}]}
@@ -47,7 +47,7 @@ try{
 </script>
 
 <link rel="preload" href="../assets/fonts/albert-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/site.css?v=12">
+<link rel="stylesheet" href="../assets/site.css?v=13">
 </head>
 <body>
 <a class="skip" href="#main" data-l="en">Skip to content</a>
@@ -55,9 +55,10 @@ try{
 
 <header class="nav is-solid" id="nav" data-tone="dark">
   <div class="wrap nav__in">
-    <a class="brand" href="../">Federico Fassio</a>
+    <a class="brand" href="../"><svg class="brand__f" viewBox="0 0 19 24" width="19" height="24" aria-hidden="true"><path fill="currentColor" d="M0 0h4v4h-4zM0 5h4v4h-4zM0 10h4v4h-4zM0 15h4v4h-4zM0 20h4v4h-4zM5 0h4v4h-4zM10 0h4v4h-4zM15 0h4v4h-4z"/><path fill="#ff4fae" d="M5 10h4v4h-4zM10 10h4v4h-4z"/></svg>Federico Fassio</a>
     <nav class="nav__main" aria-label="Main">
       <button type="button" class="nav__link" id="mega-b" aria-expanded="false" aria-controls="mega"><span data-l="en">Projects</span><span data-l="it">Progetti</span><svg class="i" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></button>
+      <a class="nav__link" href="../#content"><span data-l="en">Content</span><span data-l="it">Divulgazione</span></a>
       <a class="nav__link" href="../#path"><span data-l="en">Timeline</span><span data-l="it">Percorso</span></a>
       <a class="nav__link" href="../#about"><span data-l="en">About</span><span data-l="it">Chi sono</span></a>
     </nav>
@@ -73,12 +74,12 @@ try{
   <div class="mega" id="mega">
     <div class="wrap">
       <ul>
-        <li><a href="../iceroute/" style="--c:#0b0c0e;--on:#fff"><b>IceRoute</b><span><span data-l="en">Sea ice maps made on board the satellite</span><span data-l="it">Mappe del ghiaccio fatte a bordo del satellite</span></span></a></li>
+        <li><a href="../iceroute/" style="--c:#0b0c0e;--on:#fff"><b>IceRoute</b><span><span data-l="en">Sea ice maps and Arctic routes, sized for a CubeSat</span><span data-l="it">Mappe del ghiaccio e rotte artiche, a misura di CubeSat</span></span></a></li>
         <li><a href="../iceroute/egida/" style="--c:#193a29;--on:#fff"><b>Egida</b><span><span data-l="en">The Arctic route that burns the least fuel</span><span data-l="it">La rotta artica che consuma meno carburante</span></span></a></li>
         <li><a href="../cubesar/" style="--c:#a8927c;--on:#000"><b>CubeSAR</b><span><span data-l="en">A 2U radar satellite, up to 30 km on a balloon</span><span data-l="it">Un satellite radar 2U, a 30 km con un pallone</span></span></a></li>
-        <li><a href="../yet-community/" style="--c:#79648c;--on:#fff"><b>YET</b><span><span data-l="en">A club for 16 to 23-year-olds who are building something</span><span data-l="it">Il club per chi sta costruendo qualcosa, dai 16 ai 23 anni</span></span></a></li>
+        <li><a href="../yet-community/" style="--c:#79648c;--on:#fff"><b>YET</b><span><span data-l="en">A community for people aged 16 to 23 who are building something</span><span data-l="it">La community per chi sta costruendo qualcosa, dai 16 ai 23 anni</span></span></a></li>
         <li><a href="../tobe/" style="--c:#839cb2;--on:#000"><b>To.Be</b><span><span data-l="en">City buses that spot and report waste</span><span data-l="it">Bus di linea che vedono i rifiuti e li segnalano</span></span></a></li>
-        <li><a href="../seeker/" style="--c:#dcdcdc;--on:#000"><b><span data-l="en">Seeker programme</span><span data-l="it">Programma Seeker</span></b><span><span data-l="en">Model rockets, from the simulation to the recovery</span><span data-l="it">Razzi modellistici, dalla simulazione al recupero</span></span></a></li>
+        <li><a href="../seeker/" style="--c:#dcdcdc;--on:#000"><b>Seeker</b><span><span data-l="en">Model rockets, from the simulation to the recovery</span><span data-l="it">Razzi modello, dalla simulazione al recupero</span></span></a></li>
         <li><a href="../edunity/" style="--c:#e8e2da;--on:#000"><b>EdUnity</b><span><span data-l="en">A free platform for studying with AI</span><span data-l="it">Una piattaforma gratuita per studiare con l'AI</span></span></a></li>
         <li><a href="https://github.com/DoubleF35" rel="me"><b>GitHub</b><span><span data-l="en">All the code, @DoubleF35</span><span data-l="it">Tutto il codice, @DoubleF35</span></span></a></li>
       </ul>
@@ -93,8 +94,9 @@ try{
     <li><a href="../cubesar/">CubeSAR<svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5"/></svg></a></li>
     <li><a href="../yet-community/">YET<svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5"/></svg></a></li>
     <li><a href="../tobe/">To.Be<svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5"/></svg></a></li>
-    <li><a href="../seeker/"><span data-l="en">Seeker programme</span><span data-l="it">Programma Seeker</span><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5"/></svg></a></li>
+    <li><a href="../seeker/">Seeker<svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5"/></svg></a></li>
     <li><a href="../edunity/">EdUnity<svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5"/></svg></a></li>
+    <li><a href="../#content"><span data-l="en">Content</span><span data-l="it">Divulgazione</span></a></li>
     <li><a href="../#path"><span data-l="en">Timeline</span><span data-l="it">Percorso</span></a></li>
     <li><a href="../#about"><span data-l="en">About</span><span data-l="it">Chi sono</span></a></li>
     <li><a href="#contact"><span data-l="en">Contact</span><span data-l="it">Contatti</span></a></li>
@@ -112,8 +114,8 @@ try{
     <p class="crumb"><a href="../#projects"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 8h-11M7 3.5 2.5 8 7 12.5"/></svg><span data-l="en">All projects</span><span data-l="it">Tutti i progetti</span></a></p>
     <h1>CubeSAR</h1>
     <div class="phead__row">
-      <p class="phead__deck" data-l="en">A 2U radar satellite that will fly under a stratospheric balloon.</p>
-      <p class="phead__deck" data-l="it">Un satellite radar 2U che volerà sotto un pallone stratosferico.</p>
+      <p class="phead__deck" data-l="en">A 2U satellite with its own radar, made to fly under a stratospheric balloon.</p>
+      <p class="phead__deck" data-l="it">Un satellite 2U con il suo radar, fatto per volare sotto un pallone stratosferico.</p>
       <div class="phead__meta">
         <p><span data-l="en">Project manager and chief engineer, <span class="nw">Space Eagle APS</span>. In development</span><span data-l="it">Project manager e chief engineer, <span class="nw">Space Eagle APS</span>. In sviluppo</span></p>
       </div>
@@ -142,14 +144,20 @@ try{
   <section class="sec sec--black" data-tone="dark"><div class="wrap">
     <div class="body">
       <div class="body__text body__text--big">
-        <p data-l="en">Most of my time goes into it now. It is a 2U carrying a 5.8&nbsp;GHz radar we designed ourselves. It images the ground about 10&nbsp;km away, processes the data on board with a neural network, sends down only the results over LoRa, and comes back under a parachute.</p>
-        <p data-l="it">Adesso la maggior parte del mio tempo va qui. È un 2U con un radar a 5,8&nbsp;GHz progettato da noi. Riprende il terreno a circa 10&nbsp;km di distanza, elabora i dati a bordo con una rete neurale, manda giù solo i risultati via LoRa e torna a terra col paracadute.</p>
+        <p data-l="en"><a href="../iceroute/">IceRoute</a> works on images from someone else's satellite. With CubeSAR we want to do the whole chain: take the radar data, form the image, run the neural network on board, and send down only what it found.</p>
+        <p data-l="it"><a href="../iceroute/">IceRoute</a> lavora su immagini del satellite di qualcun altro. Con CubeSAR vogliamo fare tutta la catena: prendere i dati radar, formare l'immagine, far girare la rete neurale a bordo e mandare giù solo quello che ha trovato.</p>
+        <p data-l="en">The balloon version hangs in line with its parachute, with a motorised swivel to keep it pointed. I coordinate four students and I am responsible for the design.</p>
+        <p data-l="it">La versione per il pallone sta appesa in linea con il paracadute, con un girello motorizzato per tenerla puntata. Coordino quattro studenti e sono responsabile del progetto.</p>
+      </div>
+      <div class="body__side">
+        <p class="links"><a href="https://www.spaceeagle.it">spaceeagle.it<svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></a></p>
       </div>
     </div>
-    <dl class="nums nums--dark rv" style="--card:#fff;--on:#000;margin-top:clamp(40px,5vw,72px)">
-      <div class="is-hot"><dt><span data-l="en">Altitude at burst, simulated</span><span data-l="it">Quota dello scoppio, simulata</span></dt><dd><span data-l="en">30.3&nbsp;km</span><span data-l="it">30,3&nbsp;km</span><small><span data-l="en">after 74 minutes of climb</span><span data-l="it">dopo 74 minuti di salita</span></small></dd></div>
-      <div><dt><span data-l="en">Radar, designed by us</span><span data-l="it">Radar, progettato da noi</span></dt><dd><span data-l="en">5.8&nbsp;GHz</span><span data-l="it">5,8&nbsp;GHz</span></dd></div>
-      <div><dt><span data-l="en">Body length</span><span data-l="it">Lunghezza del corpo</span></dt><dd>227&nbsp;mm<small><span data-l="en">2U: two ten-centimetre cubes</span><span data-l="it">2U: due cubi da dieci centimetri</span></small></dd></div>
+    <dl class="nums nums--4 nums--dark rv" style="--card:#fff;--on:#000;margin-top:clamp(40px,5vw,72px)">
+      <div class="is-hot"><dt><span data-l="en">Where the balloon bursts in the flight simulation, after 74 minutes</span><span data-l="it">Dove scoppia il pallone nella simulazione di volo, dopo 74 minuti</span></dt><dd><span data-l="en">30.3&nbsp;km</span><span data-l="it">30,3&nbsp;km</span></dd></div>
+      <div><dt><span data-l="en">The radar, designed by us. It looks at the ground about 10&nbsp;km away</span><span data-l="it">Il radar, progettato da noi. Guarda il terreno a circa 10&nbsp;km</span></dt><dd><span data-l="en">5.8&nbsp;GHz</span><span data-l="it">5,8&nbsp;GHz</span></dd></div>
+      <div><dt><span data-l="en">LoRa link. Only the results come down</span><span data-l="it">Il collegamento LoRa. A terra scendono solo i risultati</span></dt><dd>868&nbsp;MHz</dd></div>
+      <div><dt><span data-l="en">Long, and 100&nbsp;×&nbsp;100&nbsp;mm across, with the antenna closed</span><span data-l="it">Di lunghezza, con una sezione di 100&nbsp;×&nbsp;100&nbsp;mm, ad antenna chiusa</span></dt><dd>227&nbsp;mm</dd></div>
     </dl>
   </div></section>
 
@@ -180,11 +188,10 @@ try{
     <div class="part__head">
       <h2><span data-l="en">The bench demo</span><span data-l="it">La demo da banco</span></h2>
       <div>
-        <p data-l="en">A 2U CubeSat demo that runs on its own on the desk. Reaction wheels turn it until it finds where the light is strongest; there it opens its solar panels and recharges. It takes pictures with a Pi Camera and a spectrometer, and a neural model running onboard processes them on the spot, edge computing, then sends the result to the ground station.</p>
-        <p data-l="it">Una demo di CubeSat 2U che sulla scrivania lavora da sola. Le ruote di reazione la fanno girare finché trova il punto con più luce: lì apre i pannelli solari e si ricarica. Fa le foto con una Pi Camera e uno spettrometro, e un modello neurale che gira a bordo le elabora sul posto, in edge computing, poi manda il risultato alla stazione di terra.</p>
+        <p data-l="en">It did not start with the balloon. In summer 2026 it was a 2U mock-up on a rail, with two small 60&nbsp;GHz radars. Then came this demo, which runs on its own on the desk. Reaction wheels turn it towards the light; there it opens its solar panels and recharges. It takes pictures with a Pi Camera and a spectrometer, processes them on board with a neural model and sends the result to the ground station.</p>
+        <p data-l="it">Non è partito dal pallone. Nell'estate 2026 era un modello 2U su una rotaia, con due piccoli radar a 60&nbsp;GHz. Poi è arrivata questa demo, che sulla scrivania lavora da sola. Le ruote di reazione la girano verso la luce: lì apre i pannelli solari e si ricarica. Fa le foto con una Pi Camera e uno spettrometro, le elabora a bordo con un modello neurale e manda il risultato alla stazione di terra.</p>
         <p data-l="en">It is the step below <a href="../iceroute/">IceRoute</a>: the same idea of processing onboard and sending down the result, on a desk where a mistake costs an afternoon rather than a mission.</p>
         <p data-l="it">È il gradino sotto <a href="../iceroute/">IceRoute</a>: la stessa idea di elaborare a bordo e mandare giù il risultato, su una scrivania dove uno sbaglio costa un pomeriggio e non una missione.</p>
-        <p class="links"><a href="https://github.com/DoubleF35/CubeSAR">Repository<svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></a></p>
       </div>
     </div>
     <div class="jus">
@@ -222,11 +229,52 @@ try{
         <figcaption data-l="it">Il 2U, in CAD.</figcaption>
       </figure>
     </div>
-    <div class="jus jus--narrow">
-      <figure style="--ar:1.4545">
-        <div class="box"><img src="../img/cubesar.png" width="1600" height="1100" alt="CAD model of the CubeSAR 6U" data-alt-it="Il modello CAD del CubeSAR 6U" loading="lazy" decoding="async"></div>
-        <figcaption data-l="en">The 6U, in CAD.</figcaption>
-        <figcaption data-l="it">Il 6U, in CAD.</figcaption>
+  </div></section>
+
+  <!-- le schede hanno lo sfondo nero come la sezione: restano sospese, senza riquadro -->
+  <section class="sec sec--black" id="6u" data-tone="dark"><div class="wrap">
+    <div class="part__head">
+      <h2><span data-l="en">The 6U</span><span data-l="it">Il 6U</span></h2>
+      <div>
+        <p data-l="en">In between we designed a full 6U, with ten boards, deployable wings and three reaction wheels. It is a complete engineering prototype on paper: CAD, avionics and ten PCBs drawn in KiCad, all passing the electrical and design checks. We are looking for a sponsor to have the boards made.</p>
+        <p data-l="it">Nel mezzo abbiamo progettato un 6U completo, con dieci schede, ali apribili e tre ruote di reazione. È un prototipo completo sulla carta: CAD, avionica e dieci PCB disegnate in KiCad, che passano tutti i controlli elettrici e di progetto. Cerchiamo uno sponsor per produrre le schede.</p>
+        <p class="links"><a href="https://github.com/DoubleF35/CubeSAR"><span data-l="en">The 6U on GitHub</span><span data-l="it">Il 6U su GitHub</span><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></a></p>
+      </div>
+    </div>
+    <div class="jus">
+      <figure style="--ar:1.3333">
+        <div class="box"><img src="../img/6u-internals.jpg" width="1200" height="900" alt="CAD of the CubeSAR 6U without the outer panels" data-alt-it="Il CAD del CubeSAR 6U senza i pannelli esterni" loading="lazy" decoding="async"></div>
+        <figcaption data-l="en">Inside, without the outer panels: three reaction wheels, batteries, onboard computer.</figcaption>
+        <figcaption data-l="it">Dentro, senza i pannelli esterni: tre ruote di reazione, batterie, computer di bordo.</figcaption>
+      </figure>
+      <figure style="--ar:1.3333">
+        <div class="box"><img src="../img/6u-cubesar-6u-stowed.jpg" width="1200" height="900" alt="CAD of the CubeSAR 6U with the solar wings folded" data-alt-it="Il CAD del CubeSAR 6U con le ali solari ripiegate" loading="lazy" decoding="async"></div>
+        <figcaption data-l="en">Closed, with the solar wings folded.</figcaption>
+        <figcaption data-l="it">Chiuso, con le ali solari ripiegate.</figcaption>
+      </figure>
+    </div>
+    <div class="jus">
+      <figure style="--ar:1.3333">
+        <div class="box"><img src="../img/6u-pcb-se-ext-09-obc.jpg" width="800" height="600" alt="Render of the onboard computer board" data-alt-it="Render della scheda del computer di bordo" loading="lazy" decoding="async"></div>
+        <figcaption data-l="en">Onboard computer: ESP32-S3 and Raspberry Pi.</figcaption>
+        <figcaption data-l="it">Computer di bordo: ESP32-S3 e Raspberry Pi.</figcaption>
+      </figure>
+      <figure style="--ar:1.3333">
+        <div class="box"><img src="../img/6u-pcb-se-ext-06-wing.jpg" width="800" height="600" alt="Render of the solar wing board" data-alt-it="Render della scheda dell'ala solare" loading="lazy" decoding="async"></div>
+        <figcaption data-l="en">Solar wing, ten cells.</figcaption>
+        <figcaption data-l="it">Ala solare, dieci celle.</figcaption>
+      </figure>
+      <figure style="--ar:1.3333">
+        <div class="box"><img src="../img/6u-pcb-se-ext-01-logo.jpg" width="800" height="600" alt="Render of the outer face of the satellite, with the Space Eagle logo" data-alt-it="Render della faccia esterna del satellite, con il logo Space Eagle" loading="lazy" decoding="async"></div>
+        <figcaption data-l="en">Outer face, with the radar window.</figcaption>
+        <figcaption data-l="it">Faccia esterna, con la finestra radar.</figcaption>
+      </figure>
+    </div>
+    <div class="jus">
+      <figure style="--ar:1.9902">
+        <div class="box"><img src="../img/6u-deployment-sequence.jpg" width="1218" height="612" alt="Six CAD views of the solar wings opening" data-alt-it="Sei viste CAD delle ali solari che si aprono" loading="lazy" decoding="async"></div>
+        <figcaption data-l="en">The wings opening, in six steps.</figcaption>
+        <figcaption data-l="it">Le ali che si aprono, in sei passi.</figcaption>
       </figure>
     </div>
   </div></section>
@@ -240,8 +288,8 @@ try{
 <!-- ====================== CONTATTI ====================== -->
 <footer class="foot" id="contact" data-tone="dark">
   <div class="wrap">
-    <p class="foot__say" data-l="en">Write to me if you work on Earth observation, onboard computing or rocketry, or if you are building something in Turin.</p>
-    <p class="foot__say" data-l="it">Scrivimi se lavori su osservazione della Terra, calcolo di bordo o missilistica, o se stai costruendo qualcosa a Torino.</p>
+    <p class="foot__say" data-l="en">Write to me about Earth observation, onboard computing or rockets, or if you are building something in Turin. I also take freelance work: websites, CAD and PCB design.</p>
+    <p class="foot__say" data-l="it">Scrivimi per osservazione della Terra, calcolo di bordo o razzi, o se stai costruendo qualcosa a Torino. Faccio anche lavori da freelance: siti web, CAD e progettazione di PCB.</p>
     <a class="mail" href="mailto:fedefas.210@gmail.com">fedefas.210@gmail.com</a>
     <div class="foot__cols">
       <div>
@@ -252,7 +300,7 @@ try{
           <li><a href="../cubesar/">CubeSAR</a></li>
           <li><a href="../yet-community/">YET</a></li>
           <li><a href="../tobe/">To.Be</a></li>
-          <li><a href="../seeker/"><span data-l="en">Seeker programme</span><span data-l="it">Programma Seeker</span></a></li>
+          <li><a href="../seeker/">Seeker</a></li>
           <li><a href="../edunity/">EdUnity</a></li>
         </ul>
       </div>
@@ -275,8 +323,9 @@ try{
       <div>
         <h2><span data-l="en">This site</span><span data-l="it">Questo sito</span></h2>
         <ul>
-          <li><a href="../#about"><span data-l="en">About</span><span data-l="it">Chi sono</span></a></li>
+          <li><a href="../#content"><span data-l="en">Content</span><span data-l="it">Divulgazione</span></a></li>
           <li><a href="../#path"><span data-l="en">Timeline</span><span data-l="it">Percorso</span></a></li>
+          <li><a href="../#about"><span data-l="en">About</span><span data-l="it">Chi sono</span></a></li>
           <li><a href="../#stack">Stack</a></li>
           <li><a href="https://github.com/DoubleF35/doublef35.github.io"><span data-l="en">Source on GitHub</span><span data-l="it">Sorgente su GitHub</span></a></li>
         </ul>
@@ -284,13 +333,13 @@ try{
     </div>
     <div class="foot__end">
       <p>© 2026 Federico Fassio, <span data-l="en">Turin</span><span data-l="it">Torino</span></p>
-      <p>Space Eagle APS · YET</p>
+      <p class="foot__data"><span data-l="en">The radar scenes on this site are real: they contain modified Copernicus Sentinel-1 data (2018 to 2020) from the AI4Arctic dataset by DTU and ESA.</span><span data-l="it">Le scene radar di questo sito sono vere: contengono dati Copernicus Sentinel-1 modificati (2018-2020) dal dataset AI4Arctic di DTU ed ESA.</span></p>
     </div>
   </div>
 </footer>
 
-<script defer src="../assets/site.js?v=12" onerror="document.documentElement.classList.remove('js')"></script>
-<script defer src="../assets/gl.js?v=12"></script>
-<script defer src="../assets/sat.js?v=12"></script>
+<script defer src="../assets/site.js?v=13" onerror="document.documentElement.classList.remove('js')"></script>
+<script defer src="../assets/gl.js?v=13"></script>
+<script defer src="../assets/sat.js?v=13"></script>
 </body>
 </html>

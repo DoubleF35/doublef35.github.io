@@ -4,31 +4,31 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>IceRoute · Federico Fassio</title>
-<meta name="description" content="IceRoute: sea ice segmentation onboard a CubeSat and the Arctic route computed in orbit. 1st at the EO Makerspace Hackathon 2026, ESA Φ-lab. Open-source software by Federico Fassio: 2 MB INT8 U-Net, POLARIS routing, 439:1 downlink reduction.">
+<meta name="description" content="IceRoute maps Arctic sea ice from radar and finds the route a ship is allowed to take, with a 2 MB model sized for a CubeSat. 1st place, ESA EO Makerspace Hackathon 2026.">
 <meta name="author" content="Federico Fassio">
 <link rel="canonical" href="https://federicofassio.it/iceroute/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Federico Fassio">
 <meta property="og:title" content="IceRoute · Federico Fassio">
-<meta property="og:description" content="IceRoute: sea ice segmentation onboard a CubeSat and the Arctic route computed in orbit. 1st at the EO Makerspace Hackathon 2026, ESA Φ-lab. Open-source software by Federico Fassio: 2 MB INT8 U-Net, POLARIS routing, 439:1 downlink reduction.">
+<meta property="og:description" content="IceRoute maps Arctic sea ice from radar and finds the route a ship is allowed to take, with a 2 MB model sized for a CubeSat. 1st place, ESA EO Makerspace Hackathon 2026.">
 <meta property="og:url" content="https://federicofassio.it/iceroute/">
 <meta property="og:locale" content="en_GB">
 <meta property="og:locale:alternate" content="it_IT">
-<meta property="og:image" content="https://federicofassio.it/img/iceroute-console.jpg">
+<meta property="og:image" content="https://federicofassio.it/img/iceroute-demo.jpg">
 <meta property="og:image:type" content="image/jpeg">
-<meta property="og:image:width" content="1582">
-<meta property="og:image:height" content="945">
-<meta property="og:image:alt" content="IceRoute console: SAR scene, ice mask, route and downlink budget">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="746">
+<meta property="og:image:alt" content="The IceRoute demo: ice map, forbidden stretches and route">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="IceRoute · Federico Fassio">
-<meta name="twitter:description" content="IceRoute: sea ice segmentation onboard a CubeSat and the Arctic route computed in orbit. 1st at the EO Makerspace Hackathon 2026, ESA Φ-lab. Open-source software by Federico Fassio: 2 MB INT8 U-Net, POLARIS routing, 439:1 downlink reduction.">
-<meta name="twitter:image" content="https://federicofassio.it/img/iceroute-console.jpg">
-<meta name="twitter:image:alt" content="IceRoute console: SAR scene, ice mask, route and downlink budget">
+<meta name="twitter:description" content="IceRoute maps Arctic sea ice from radar and finds the route a ship is allowed to take, with a 2 MB model sized for a CubeSat. 1st place, ESA EO Makerspace Hackathon 2026.">
+<meta name="twitter:image" content="https://federicofassio.it/img/iceroute-demo.jpg">
+<meta name="twitter:image:alt" content="The IceRoute demo: ice map, forbidden stretches and route">
 <meta name="theme-color" content="#000000">
-<link rel="icon" href="/favicon.ico" sizes="48x48">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="icon" href="/favicon-96x96.png" sizes="96x96" type="image/png">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" href="/favicon.ico?v=2" sizes="48x48">
+<link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
+<link rel="icon" href="/favicon-96x96.png?v=2" sizes="96x96" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
 <link rel="manifest" href="/site.webmanifest">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Federico Fassio","item":"https://federicofassio.it/"},{"@type":"ListItem","position":2,"name":"IceRoute","item":"https://federicofassio.it/iceroute/"}]}
@@ -47,7 +47,7 @@ try{
 </script>
 
 <link rel="preload" href="../assets/fonts/albert-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/site.css?v=12">
+<link rel="stylesheet" href="../assets/site.css?v=13">
 </head>
 <body>
 <a class="skip" href="#main" data-l="en">Skip to content</a>
@@ -55,9 +55,10 @@ try{
 
 <header class="nav is-solid" id="nav" data-tone="dark">
   <div class="wrap nav__in">
-    <a class="brand" href="../">Federico Fassio</a>
+    <a class="brand" href="../"><svg class="brand__f" viewBox="0 0 19 24" width="19" height="24" aria-hidden="true"><path fill="currentColor" d="M0 0h4v4h-4zM0 5h4v4h-4zM0 10h4v4h-4zM0 15h4v4h-4zM0 20h4v4h-4zM5 0h4v4h-4zM10 0h4v4h-4zM15 0h4v4h-4z"/><path fill="#ff4fae" d="M5 10h4v4h-4zM10 10h4v4h-4z"/></svg>Federico Fassio</a>
     <nav class="nav__main" aria-label="Main">
       <button type="button" class="nav__link" id="mega-b" aria-expanded="false" aria-controls="mega"><span data-l="en">Projects</span><span data-l="it">Progetti</span><svg class="i" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></button>
+      <a class="nav__link" href="../#content"><span data-l="en">Content</span><span data-l="it">Divulgazione</span></a>
       <a class="nav__link" href="../#path"><span data-l="en">Timeline</span><span data-l="it">Percorso</span></a>
       <a class="nav__link" href="../#about"><span data-l="en">About</span><span data-l="it">Chi sono</span></a>
     </nav>
@@ -73,12 +74,12 @@ try{
   <div class="mega" id="mega">
     <div class="wrap">
       <ul>
-        <li><a href="../iceroute/" style="--c:#0b0c0e;--on:#fff"><b>IceRoute</b><span><span data-l="en">Sea ice maps made on board the satellite</span><span data-l="it">Mappe del ghiaccio fatte a bordo del satellite</span></span></a></li>
+        <li><a href="../iceroute/" style="--c:#0b0c0e;--on:#fff"><b>IceRoute</b><span><span data-l="en">Sea ice maps and Arctic routes, sized for a CubeSat</span><span data-l="it">Mappe del ghiaccio e rotte artiche, a misura di CubeSat</span></span></a></li>
         <li><a href="../iceroute/egida/" style="--c:#193a29;--on:#fff"><b>Egida</b><span><span data-l="en">The Arctic route that burns the least fuel</span><span data-l="it">La rotta artica che consuma meno carburante</span></span></a></li>
         <li><a href="../cubesar/" style="--c:#a8927c;--on:#000"><b>CubeSAR</b><span><span data-l="en">A 2U radar satellite, up to 30 km on a balloon</span><span data-l="it">Un satellite radar 2U, a 30 km con un pallone</span></span></a></li>
-        <li><a href="../yet-community/" style="--c:#79648c;--on:#fff"><b>YET</b><span><span data-l="en">A club for 16 to 23-year-olds who are building something</span><span data-l="it">Il club per chi sta costruendo qualcosa, dai 16 ai 23 anni</span></span></a></li>
+        <li><a href="../yet-community/" style="--c:#79648c;--on:#fff"><b>YET</b><span><span data-l="en">A community for people aged 16 to 23 who are building something</span><span data-l="it">La community per chi sta costruendo qualcosa, dai 16 ai 23 anni</span></span></a></li>
         <li><a href="../tobe/" style="--c:#839cb2;--on:#000"><b>To.Be</b><span><span data-l="en">City buses that spot and report waste</span><span data-l="it">Bus di linea che vedono i rifiuti e li segnalano</span></span></a></li>
-        <li><a href="../seeker/" style="--c:#dcdcdc;--on:#000"><b><span data-l="en">Seeker programme</span><span data-l="it">Programma Seeker</span></b><span><span data-l="en">Model rockets, from the simulation to the recovery</span><span data-l="it">Razzi modellistici, dalla simulazione al recupero</span></span></a></li>
+        <li><a href="../seeker/" style="--c:#dcdcdc;--on:#000"><b>Seeker</b><span><span data-l="en">Model rockets, from the simulation to the recovery</span><span data-l="it">Razzi modello, dalla simulazione al recupero</span></span></a></li>
         <li><a href="../edunity/" style="--c:#e8e2da;--on:#000"><b>EdUnity</b><span><span data-l="en">A free platform for studying with AI</span><span data-l="it">Una piattaforma gratuita per studiare con l'AI</span></span></a></li>
         <li><a href="https://github.com/DoubleF35" rel="me"><b>GitHub</b><span><span data-l="en">All the code, @DoubleF35</span><span data-l="it">Tutto il codice, @DoubleF35</span></span></a></li>
       </ul>
@@ -93,8 +94,9 @@ try{
     <li><a href="../cubesar/">CubeSAR<svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5"/></svg></a></li>
     <li><a href="../yet-community/">YET<svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5"/></svg></a></li>
     <li><a href="../tobe/">To.Be<svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5"/></svg></a></li>
-    <li><a href="../seeker/"><span data-l="en">Seeker programme</span><span data-l="it">Programma Seeker</span><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5"/></svg></a></li>
+    <li><a href="../seeker/">Seeker<svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5"/></svg></a></li>
     <li><a href="../edunity/">EdUnity<svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5"/></svg></a></li>
+    <li><a href="../#content"><span data-l="en">Content</span><span data-l="it">Divulgazione</span></a></li>
     <li><a href="../#path"><span data-l="en">Timeline</span><span data-l="it">Percorso</span></a></li>
     <li><a href="../#about"><span data-l="en">About</span><span data-l="it">Chi sono</span></a></li>
     <li><a href="#contact"><span data-l="en">Contact</span><span data-l="it">Contatti</span></a></li>
@@ -108,34 +110,39 @@ try{
 </div>
 
 <main id="main">
-  <header class="phead phead--drop" data-tone="dark"><div class="wrap">
+  <header class="phead is-end" data-tone="dark"><div class="wrap">
     <p class="crumb"><a href="../#projects"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 8h-11M7 3.5 2.5 8 7 12.5"/></svg><span data-l="en">All projects</span><span data-l="it">Tutti i progetti</span></a></p>
     <h1>IceRoute</h1>
     <div class="phead__row">
-      <p class="phead__deck" data-l="en">Sea ice segmentation onboard the satellite.</p>
-      <p class="phead__deck" data-l="it">Segmentazione del ghiaccio marino a bordo del satellite.</p>
+      <p class="phead__deck" data-l="en">A satellite that reads the ice by itself and sends the ship a route, not a picture.</p>
+      <p class="phead__deck" data-l="it">Un satellite che legge il ghiaccio da solo e manda alla nave una rotta, non una foto.</p>
       <div class="phead__meta">
         <p><span data-l="en">Project manager and software author, <span class="nw">Space Eagle APS</span></span><span data-l="it">Project manager e autore del software, <span class="nw">Space Eagle APS</span></span></p>
       </div>
     </div>
-    <figure class="phead__fig">
-      <div class="box" style="aspect-ratio:1280/748"><video data-loop data-anim="../img/iceroute-console.avif" muted loop playsinline preload="metadata" width="1280" height="748" poster="../img/iceroute-console-poster.jpg"><source src="../img/iceroute-console.mp4" type="video/mp4"></video></div>
-      <figcaption data-l="en">The console at work: SAR scenes, ice mask, routes and downlink budget.</figcaption>
-      <figcaption data-l="it">La console al lavoro: scene SAR, maschera del ghiaccio, rotte e bilancio del downlink.</figcaption>
+    <figure class="phead__fig demo">
+      <a class="box" href="https://iceroutedemo.vercel.app/" tabindex="-1" aria-hidden="true" style="aspect-ratio:1280/746"><video data-loop data-anim="../img/iceroute-demo.avif" muted loop playsinline preload="metadata" width="1280" height="746" poster="../img/iceroute-demo.jpg"><source src="../img/iceroute-demo.mp4" type="video/mp4"></video></a>
+      <a class="btn" href="https://iceroutedemo.vercel.app/"><span data-l="en">Try it on six real scenes</span><span data-l="it">Provalo su sei scene vere</span><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></a>
+      <figcaption data-l="en">The demo: the ice map of a real scene, the stretches this ship may not cross, and the route that goes around them.</figcaption>
+      <figcaption data-l="it">La demo: la mappa del ghiaccio di una scena vera, i tratti vietati a questa nave e la rotta che li aggira.</figcaption>
     </figure>
   </div></header>
 
   <section class="sec sec--near" data-tone="light"><div class="wrap">
     <div class="body">
       <div class="body__text">
-        <p data-l="en">Ice charts reach a ship's bridge hours after the satellite saw the ice, and the fastest service today still processes the scene on the ground. IceRoute moves that step into orbit: a 2&nbsp;MB INT8 U-Net reads a Sentinel-1 radar scene and maps the ice, the IMO POLARIS rules turn the map into where a given ship may go and how fast, and A* finds the fastest legal route. The satellite sends down the verdict, 148&nbsp;KB of ice map and route, instead of 55&nbsp;MB of radar.</p>
-        <p data-l="it">Le carte del ghiaccio arrivano in plancia ore dopo che il satellite ha visto il ghiaccio, e il servizio più rapido di oggi elabora ancora la scena a terra. IceRoute porta quel passo in orbita: una U-Net INT8 da 2&nbsp;MB legge una scena radar Sentinel-1 e mappa il ghiaccio, le regole POLARIS dell'IMO trasformano la mappa in dove una certa nave può andare e a che velocità, e A* trova la rotta lecita più veloce. Il satellite manda a terra il verdetto, 148&nbsp;KB di mappa e rotta, invece di 55&nbsp;MB di radar.</p>
-        <p data-l="en">The concept won the EO Makerspace Hackathon with the Space Eagle team. After it I wrote the whole software on my own: data pipeline on the AI4Arctic dataset, training, ONNX export and INT8 quantization, probability calibration, POLARIS routing, evaluation on the official test set and an offline console. About 25,000 lines of Python, more than 600 tests, and every engineering decision written down with the measurement that settled it.</p>
-        <p data-l="it">Il concept ha vinto l'EO Makerspace Hackathon con il team Space Eagle. Dopo ho scritto da solo tutto il software: pipeline dei dati sul dataset AI4Arctic, addestramento, export ONNX e quantizzazione INT8, calibrazione delle probabilità, rotte POLARIS, valutazione sul test set ufficiale e una console che funziona offline. Circa 25.000 righe di Python, più di 600 test, e ogni scelta tecnica scritta con la misura che l'ha decisa.</p>
+        <p data-l="en">Today ice charts reach a ship hours after the satellite saw the ice, and the fastest service still processes the scene on the ground. IceRoute is made to do that step on board: a small U-Net reads a Sentinel-1 radar scene and maps the ice, the IMO POLARIS rules say where a given ship may go and how fast, and A* finds the fastest legal route.</p>
+        <p data-l="it">Oggi le carte del ghiaccio arrivano alla nave ore dopo che il satellite ha visto il ghiaccio, e il servizio più rapido elabora ancora la scena a terra. IceRoute è fatto per fare quel passo a bordo: una piccola U-Net legge una scena radar Sentinel-1 e mappa il ghiaccio, le regole POLARIS dell'IMO dicono dove una certa nave può andare e a che velocità, e A* trova la rotta lecita più veloce.</p>
+        <p data-l="en">The concept won the hackathon with the Space Eagle team. After that I wrote the whole software on my own: data pipeline on the AI4Arctic dataset, training, ONNX export and INT8 quantization, calibration, routing, evaluation and the demo you can open here. About 25,000 lines of Python, more than 600 tests, and a public log with every engineering decision and the measurement behind it.</p>
+        <p data-l="it">Il concept ha vinto l'hackathon con il team Space Eagle. Dopo ho scritto da solo tutto il software: pipeline dei dati sul dataset AI4Arctic, addestramento, export ONNX e quantizzazione INT8, calibrazione, rotte, valutazione e la demo che puoi aprire qui. Circa 25.000 righe di Python, più di 600 test, e un registro pubblico con ogni scelta tecnica e la misura che l'ha decisa.</p>
+        <p data-l="en">The first estimates were wrong and I corrected them in public. The worst scene is published too, because a captain has to know when not to trust the map.</p>
+        <p data-l="it">Le prime stime erano sbagliate e le ho corrette in pubblico. Anche la scena peggiore è pubblicata, perché un comandante deve sapere quando non fidarsi della mappa.</p>
+        <p data-l="en">The next step is <a href="../#opssat">ELE</a>, our experiment registered with ESA for OPS-SAT PRETTY: a small version of this network, on a satellite that is already in orbit.</p>
+        <p data-l="it">Il prossimo passo è <a href="../#opssat">ELE</a>, il nostro esperimento registrato da ESA per OPS-SAT PRETTY: una versione piccola di questa rete, su un satellite che è già in orbita.</p>
       </div>
       <div class="body__side">
         <p class="prize"><b><span data-l="en">1st</span><span data-l="it">1º</span></b><span>EO Makerspace Hackathon 2026, ESA <span class="nw">Φ-lab</span></span></p>
-        <p class="links"><a href="https://github.com/DoubleF35/IceRoute">Repository<svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></a><a href="https://federicofassio.it/IceRoute/"><span data-l="en">Live demo</span><span data-l="it">Demo live</span><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></a><a href="https://github.com/DoubleF35/IceRoute/blob/main/docs/decisions.md"><span data-l="en">Decision log</span><span data-l="it">Registro delle decisioni</span><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></a><a href="https://www.spaceeagle.it">spaceeagle.it<svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></a></p>
+        <p class="links"><a href="https://iceroutedemo.vercel.app/"><span data-l="en">Open the demo</span><span data-l="it">Apri la demo</span><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></a><a href="https://github.com/DoubleF35/IceRoute"><span data-l="en">Code</span><span data-l="it">Codice</span><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></a><a href="https://github.com/DoubleF35/IceRoute/blob/main/docs/decisions.md"><span data-l="en">Decision log</span><span data-l="it">Registro delle decisioni</span><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></a><a href="https://www.spaceeagle.it">spaceeagle.it<svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></a></p>
       </div>
     </div>
   </div></section>
@@ -144,15 +151,13 @@ try{
     <h2 class="vh"><span data-l="en">Numbers</span><span data-l="it">Numeri</span></h2>
     <!-- la scena radar rimpicciolita di 439 volte in area: assets/cards.js, "pack" -->
     <div class="box scene scene--card rv" data-vis="pack" style="--card:#0b0c0e;--a:21/9;--am:5/4" aria-hidden="true"><canvas></canvas>
-      <p class="phase"><span><span data-l="en">The radar scene, as the satellite gets it</span><span data-l="it">La scena radar, come la riceve il satellite</span></span><span><span data-l="en">The network on board tells ice from water</span><span data-l="it">La rete a bordo distingue ghiaccio e acqua</span></span><span><span data-l="en">What it sends to the ship: 439 times less</span><span data-l="it">Quello che manda alla nave: 439 volte meno</span></span></p>
+      <p class="phase"><span><span data-l="en">The radar scene, as the satellite gets it</span><span data-l="it">La scena radar, come la riceve il satellite</span></span><span><span data-l="en">The network tells ice from water</span><span data-l="it">La rete distingue ghiaccio e acqua</span></span><span><span data-l="en">What goes to the ship: 439 times less</span><span data-l="it">Quello che va alla nave: 439 volte meno</span></span></p>
     </div>
-    <dl class="nums nums--white rv" style="margin-top:var(--gap)">
-      <div class="is-hot"><dt><span data-l="en">Downlink reduction, measured</span><span data-l="it">Riduzione del downlink, misurata</span></dt><dd>439 : 1</dd></div>
-      <div><dt><span data-l="en">Packet sent to the ship</span><span data-l="it">Pacchetto inviato alla nave</span></dt><dd>148&nbsp;KB<small><span data-l="en">the route alone is 431&nbsp;bytes</span><span data-l="it">la rotta da sola è 431&nbsp;byte</span></small></dd></div>
-      <div><dt><span data-l="en">Model on board</span><span data-l="it">Modello a bordo</span></dt><dd><span data-l="en">2.05&nbsp;MB</span><span data-l="it">2,05&nbsp;MB</span><small><span data-l="en">INT8, 1.96&nbsp;M parameters</span><span data-l="it">INT8, 1,96&nbsp;M parametri</span></small></dd></div>
-      <div><dt><span data-l="en">Segmentation, official test set</span><span data-l="it">Segmentazione, test set ufficiale</span></dt><dd><span data-l="en">0.532</span><span data-l="it">0,532</span><small>mIoU</small></dd></div>
-      <div><dt><span data-l="en">Ice / water accuracy</span><span data-l="it">Accuratezza ghiaccio / acqua</span></dt><dd><span data-l="en">90.6%</span><span data-l="it">90,6%</span></dd></div>
-      <div><dt><span data-l="en">Calibration error (ECE)</span><span data-l="it">Errore di calibrazione (ECE)</span></dt><dd><span data-l="en">16.4 → 3.9%</span><span data-l="it">16,4 → 3,9%</span></dd></div>
+    <dl class="nums nums--4 nums--white rv" style="margin-top:var(--gap)">
+      <div class="is-hot"><dt><span data-l="en">Less data to send down, measured against the compressed radar scene</span><span data-l="it">Dati in meno da mandare a terra, misurati rispetto alla scena radar compressa</span></dt><dd><span data-l="en">439 to 1</span><span data-l="it">439 a 1</span></dd></div>
+      <div><dt><span data-l="en">The INT8 model, 1.96 million parameters</span><span data-l="it">Il modello INT8, 1,96 milioni di parametri</span></dt><dd><span data-l="en">2.05&nbsp;MB</span><span data-l="it">2,05&nbsp;MB</span></dd></div>
+      <div><dt><span data-l="en">Accuracy between ice and water on the official test set. mIoU 0.532 on three classes</span><span data-l="it">Accuratezza fra ghiaccio e acqua sul test set ufficiale. mIoU 0,532 su tre classi</span></dt><dd><span data-l="en">90.6%</span><span data-l="it">90,6%</span></dd></div>
+      <div><dt><span data-l="en">The packet for the ship. The route alone is 431&nbsp;bytes</span><span data-l="it">Il pacchetto per la nave. La rotta da sola è di 431&nbsp;byte</span></dt><dd>148&nbsp;KB</dd></div>
     </dl>
   </div></section>
 
@@ -161,25 +166,25 @@ try{
     <div class="jus">
       <figure style="--ar:1.7778">
         <div class="box"><img src="../img/iceroute-premio.jpeg" width="1600" height="900" alt="EO Makerspace Hackathon 2026 at ESA Φ-lab" data-alt-it="EO Makerspace Hackathon 2026 all'ESA Φ-lab" loading="lazy" decoding="async"></div>
-        <figcaption data-l="en">The EO Makerspace Hackathon at ESA <span class="nw">Φ-lab</span>, 2026.</figcaption>
-        <figcaption data-l="it">L'EO Makerspace Hackathon all'ESA <span class="nw">Φ-lab</span>, 2026.</figcaption>
+        <figcaption data-l="en">ESA ESRIN, Frascati, June 2026.</figcaption>
+        <figcaption data-l="it">ESA ESRIN, Frascati, giugno 2026.</figcaption>
       </figure>
       <figure style="--ar:1.7778">
-        <div class="box"><img src="../img/teenventures-pitch.jpg" width="1600" height="900" alt="Presenting the IceRoute GUI at TeenVentures Demo Night" data-alt-it="La GUI di IceRoute presentata alla TeenVentures Demo Night" loading="lazy" decoding="async"></div>
-        <figcaption data-l="en">Presenting the GUI at TeenVentures Demo Night.</figcaption>
-        <figcaption data-l="it">La GUI alla TeenVentures Demo Night.</figcaption>
+        <div class="box"><img src="../img/teenventures-pitch.jpg" width="1600" height="900" alt="Presenting the IceRoute console at TeenVentures Demo Night" data-alt-it="La console di IceRoute presentata alla TeenVentures Demo Night" loading="lazy" decoding="async"></div>
+        <figcaption data-l="en">Presenting the console at TeenVentures Demo Night.</figcaption>
+        <figcaption data-l="it">La console alla TeenVentures Demo Night.</figcaption>
       </figure>
     </div>
     <div class="jus">
       <figure style="--ar:0.9179">
         <div class="box"><img src="../img/iceroute-rotta.png" width="895" height="975" alt="The ice map for a PC6 ship: the direct route (dashed) crosses ice POLARIS forbids; the IceRoute route goes around it" data-alt-it="La maschera del ghiaccio con la rotta diretta (tratteggiata) e la rotta di IceRoute" loading="lazy" decoding="async"></div>
-        <figcaption data-l="en">A PC6 ship: the direct route (dashed) crosses ice POLARIS forbids. Only the four waypoints are sent down.</figcaption>
-        <figcaption data-l="it">Una nave PC6: la rotta diretta (tratteggiata) attraversa ghiaccio che POLARIS vieta. A terra scendono solo i quattro waypoint.</figcaption>
+        <figcaption data-l="en">A PC6 ship. The direct route, dashed, crosses ice that POLARIS forbids. Only the four waypoints are sent.</figcaption>
+        <figcaption data-l="it">Una nave PC6. La rotta diretta, tratteggiata, attraversa ghiaccio che POLARIS vieta. Si mandano solo i quattro waypoint.</figcaption>
       </figure>
       <figure style="--ar:1.6766">
-        <div class="box"><img src="../img/esa-hackathon.jpeg" width="1125" height="671" alt="At ESA, Frascati" data-alt-it="All'ESA, Frascati" loading="lazy" decoding="async"></div>
-        <figcaption data-l="en">At ESA, Frascati.</figcaption>
-        <figcaption data-l="it">All'ESA, Frascati.</figcaption>
+        <div class="box"><img src="../img/esa-hackathon.jpeg" width="1125" height="671" alt="The IceRoute team at ESA, Frascati" data-alt-it="Il team di IceRoute all&#39;ESA, Frascati" loading="lazy" decoding="async"></div>
+        <figcaption data-l="en">The team: Simone Avella, Federico Fassio, Giuseppe Mondilla, Lorenzo Razzano. Advisor: Riccardo Apa.</figcaption>
+        <figcaption data-l="it">Il team: Simone Avella, Federico Fassio, Giuseppe Mondilla, Lorenzo Razzano. Advisor: Riccardo Apa.</figcaption>
       </figure>
     </div>
     <div class="jus">
@@ -203,8 +208,8 @@ try{
       <div class="card__text">
         <p><span data-l="en">Inside IceRoute</span><span data-l="it">Dentro IceRoute</span></p>
         <h2 id="egida-h">Egida</h2>
-        <p class="card__deck" data-l="en">The Arctic route that burns the least fuel, computed from the ice the satellite sees. With an MVP that runs the neural network in the browser.</p>
-        <p class="card__deck" data-l="it">La rotta artica che consuma meno carburante, calcolata dal ghiaccio che vede il satellite. Con un MVP che fa girare la rete neurale nel browser.</p>
+        <p class="card__deck" data-l="en">IceRoute says where a ship can pass. Egida adds how much it costs, and looks for the route that burns the least fuel. The network runs in your browser.</p>
+        <p class="card__deck" data-l="it">IceRoute dice dove una nave può passare. Egida aggiunge quanto costa, e cerca la rotta che consuma meno carburante. La rete gira nel tuo browser.</p>
         <div class="card__foot"><span><span data-l="en">Selected by SVST, Silicon Valley Study Tour</span><span data-l="it">Selezionata da SVST, Silicon Valley Study Tour</span></span><span class="sq"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5"/></svg></span></div>
       </div>
     </a>
@@ -219,8 +224,8 @@ try{
 <!-- ====================== CONTATTI ====================== -->
 <footer class="foot" id="contact" data-tone="dark">
   <div class="wrap">
-    <p class="foot__say" data-l="en">Write to me if you work on Earth observation, onboard computing or rocketry, or if you are building something in Turin.</p>
-    <p class="foot__say" data-l="it">Scrivimi se lavori su osservazione della Terra, calcolo di bordo o missilistica, o se stai costruendo qualcosa a Torino.</p>
+    <p class="foot__say" data-l="en">Write to me about Earth observation, onboard computing or rockets, or if you are building something in Turin. I also take freelance work: websites, CAD and PCB design.</p>
+    <p class="foot__say" data-l="it">Scrivimi per osservazione della Terra, calcolo di bordo o razzi, o se stai costruendo qualcosa a Torino. Faccio anche lavori da freelance: siti web, CAD e progettazione di PCB.</p>
     <a class="mail" href="mailto:fedefas.210@gmail.com">fedefas.210@gmail.com</a>
     <div class="foot__cols">
       <div>
@@ -231,7 +236,7 @@ try{
           <li><a href="../cubesar/">CubeSAR</a></li>
           <li><a href="../yet-community/">YET</a></li>
           <li><a href="../tobe/">To.Be</a></li>
-          <li><a href="../seeker/"><span data-l="en">Seeker programme</span><span data-l="it">Programma Seeker</span></a></li>
+          <li><a href="../seeker/">Seeker</a></li>
           <li><a href="../edunity/">EdUnity</a></li>
         </ul>
       </div>
@@ -254,8 +259,9 @@ try{
       <div>
         <h2><span data-l="en">This site</span><span data-l="it">Questo sito</span></h2>
         <ul>
-          <li><a href="../#about"><span data-l="en">About</span><span data-l="it">Chi sono</span></a></li>
+          <li><a href="../#content"><span data-l="en">Content</span><span data-l="it">Divulgazione</span></a></li>
           <li><a href="../#path"><span data-l="en">Timeline</span><span data-l="it">Percorso</span></a></li>
+          <li><a href="../#about"><span data-l="en">About</span><span data-l="it">Chi sono</span></a></li>
           <li><a href="../#stack">Stack</a></li>
           <li><a href="https://github.com/DoubleF35/doublef35.github.io"><span data-l="en">Source on GitHub</span><span data-l="it">Sorgente su GitHub</span></a></li>
         </ul>
@@ -263,14 +269,14 @@ try{
     </div>
     <div class="foot__end">
       <p>© 2026 Federico Fassio, <span data-l="en">Turin</span><span data-l="it">Torino</span></p>
-      <p>Space Eagle APS · YET</p>
+      <p class="foot__data"><span data-l="en">The radar scenes on this site are real: they contain modified Copernicus Sentinel-1 data (2018 to 2020) from the AI4Arctic dataset by DTU and ESA.</span><span data-l="it">Le scene radar di questo sito sono vere: contengono dati Copernicus Sentinel-1 modificati (2018-2020) dal dataset AI4Arctic di DTU ed ESA.</span></p>
     </div>
   </div>
 </footer>
 
-<script defer src="../assets/site.js?v=12" onerror="document.documentElement.classList.remove('js')"></script>
-<script defer src="../assets/gl.js?v=12"></script>
-<script defer src="../assets/cards.js?v=12"></script>
-<script async src="../assets/ice-data.js?v=12"></script>
+<script defer src="../assets/site.js?v=13" onerror="document.documentElement.classList.remove('js')"></script>
+<script defer src="../assets/gl.js?v=13"></script>
+<script defer src="../assets/cards.js?v=13"></script>
+<script async src="../assets/ice-data.js?v=13"></script>
 </body>
 </html>

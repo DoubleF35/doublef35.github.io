@@ -50,7 +50,7 @@ Le card oggi lo dipingono come sviluppatore **HTML**:
 | languages by commit | HTML | JavaScript | Python |
 
 `GITHUB_TOKEN` vede solo i repo pubblici, che sono soprattutto siti. IceRoute
-(~798 KB di Python), f4kit (~898 KB) ed eagle-launch-simulator sono privati e non
+(~798 KB di Python) ed eagle-launch-simulator sono privati e non
 vengono contati. Il workflow è già predisposto con
 `secrets.CARDS_TOKEN || secrets.GITHUB_TOKEN`, quindi appena c'è il secret Python
 passa davanti **senza toccare nulla**:

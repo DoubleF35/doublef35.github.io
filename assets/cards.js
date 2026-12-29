@@ -5,10 +5,12 @@
      pack    IceRoute  la scena radar rimpicciolita di 439 volte (in area)
      race    Egida     due navi partono insieme: arriva prima quella che fa
                        più strada, perché evita il ghiaccio (−17,8% di tempo)
-     crowd   YET       150 punti, uno per membro
+     crowd   YET       200 punti, uno per membro
      bus     To.Be     il pod apre la segnalazione dopo tre fotogrammi di fila
                        con l'oggetto, e la chiude quando non lo vede più
      rocket  Seeker    il profilo di Seeker-II da OpenRocket, 638 mm
+     tiles   OPS-SAT   una scena radar vera, tessera per tessera, diventa la
+                       mappa del ghiaccio che ne ricava la rete
 
    Si usano con <div data-vis="nome"><canvas></canvas></div>. Girano solo
    quando sono sullo schermo; con "riduci movimento" disegnano un'immagine.
@@ -178,13 +180,13 @@
     });
   }
 
-  /* -------- YET: 150 punti, uno per membro --------------------------------- */
+  /* -------- YET: 200 punti, uno per membro --------------------------------- */
   function crowd(host){
-    var N = 150, W, H, forms, r, ink = getComputedStyle(host).color;
-    // le scritte sono disegnate a mano, punto per punto: 150 cancelletti ciascuna
+    var N = 200, W, H, forms, r, ink = getComputedStyle(host).color;
+    // le scritte sono disegnate a mano, punto per punto: 200 cancelletti ciascuna
     var MAP = {
-      n:'...##...########....####..|..###...########...######.|.####...##........###..###|.#.##...##........##....##|...##...#####.....##....##|...##...#######...##....##|...##........###..##....##|...##.........##..##....##|...##.........##..##....##|...##...##...###..###..###|######..########...######.|######...######.....####..',
-      y:'###...###..#######..#########|###...###..#######..#########|.##...##...##..........###...|.###.###...##..........###...|..#####....##..........###...|..#####....######......###...|...###.....######......###...|...###.....##..........###...|...###.....##..........###...|...###.....##..........###...|...###.....#######.....###...|...###.....#######.....###...'
+      n:'..#####.......#####.......#####..|.#######.....#######.....#######.|###...###...##.....##...##.....##|##.....##...##.....##...##.....##|.......##...##.....##...##.....##|.......##...##.....##...##.....##|......###...##.....##...##.....##|.....###....##.....##...##.....##|....###.....##.....##...##.....##|...###......##.....##...##.....##|..###.......##.....##...##.....##|.###........##.....##...##.....##|##..........##.....##...##.....##|#########....#######.....#######.|#########.....#####.......#####..',
+      y:'###.....###..########..###########|###.....###..########..###########|.###...###...###...........###....|.###...###...###...........###....|..###.###....###...........###....|..#######....###...........###....|...#####.....#######.......###....|....###......#######.......###....|....###......###...........###....|....###......###...........###....|....###......###...........###....|....###......###...........###....|....###......###...........###....|....###......########......###....|....###......########......###....'
     };
     function word(m, w, h){
       var g = MAP[m].split('|'), p = [], i, j, k = Math.min(w / (g[0].length - 1), h / (g.length - 1));
@@ -193,12 +195,12 @@
     }
     // una platea: file curve, come alle serate
     function seats(w, h){
-      var p = [], rows = [10,11,13,14,15,16,17,17,18,19], x1 = 0, y0 = 1e9, y1 = -1e9;
+      var p = [], rows = [13,15,17,19,20,21,22,23,24,26], x1 = 0, y0 = 1e9, y1 = -1e9;
       rows.forEach(function(m, i){ var R = 1.7 + i * .3; for(var j = 0; j < m; j++){ var a = mix(-.66, .66, j / (m - 1)); p.push([Math.sin(a) * R, (Math.cos(a) - 1) * R * .62 + i * .2]); } });
       p.forEach(function(q){ x1 = Math.max(x1, Math.abs(q[0])); y0 = Math.min(y0, q[1]); y1 = Math.max(y1, q[1]); });
       var k = Math.min(w / x1 / 2, h / (y1 - y0)); return p.map(function(q){ return [q[0] * k, (q[1] - (y0 + y1) / 2) * k]; }).sort(function(a, b){ return a[0] - b[0]; });
     }
-    function build(){ var w = Math.min(W * .84, 470), h = Math.min(H * .62, 210); r = clamp(w / 112, 2.1, 4.2); forms = [seats(w, h), word('n', w * .86, h), word('y', w * .94, h)]; }
+    function build(){ var w = Math.min(W * .84, 470), h = Math.min(H * .62, 210); r = clamp(w / 124, 1.9, 3.8); forms = [seats(w, h), word('n', w * .86, h), word('y', w * .94, h)]; }
     vis(host, {
       still:5.2,
       size:function(w, h){ W = w; H = h; build(); },
@@ -344,8 +346,60 @@
     });
   }
 
+  /* -------- OPS-SAT PRETTY: le tessere si girano ----------------------------
+     In data-src ci sono due immagini vere della stessa zona, 1200x720: la scena
+     radar e la mappa. La passata gira le tessere da sinistra a destra, e col
+     mouse o col dito si girano a mano. Sul telefono si vede la parte destra
+     dell'immagine, quella con il ghiaccio: sette tessere per sei.            */
+  function tiles(host){
+    var im = host.getAttribute('data-src').split(' ').map(function(src){ var m = new Image(); m.onload = function(){ if(!--left) start(); }; m.src = src; return m; }), left = 2;
+    function start(){
+      var W, H, N, M = 6, u, su, face, T, now = 0, ph = '', K = 6;
+      var s = vis(host, {
+        still:2.75,
+        size:function(w, h, d){
+          var small = w < 520, i, j; W = w; H = h; N = small ? 7 : 10; u = W / N; su = u * d;
+          face = im.map(function(m){
+            var c = document.createElement('canvas'), x = c.getContext('2d'); c.width = Math.round(w * d); c.height = Math.round(h * d);
+            x.imageSmoothingQuality = 'high'; x.drawImage(m, small ? 360 : 0, 0, small ? 840 : 1200, 720, 0, 0, c.width, c.height); return c;
+          });
+          T = []; for(j = 0; j < M; j++) for(i = 0; i < N; i++) T.push({ i:i, j:j, d:(i + ((i * 53 + j * 97) % 11) / 11 * 1.6) / (N + .6), hot:-1, e:0 });
+        },
+        draw:function(c, t, dt){
+          now = t; t %= 12.2;
+          var p = t < 1.1 ? 'raw' : t < 4.4 ? 'read' : t < 9.4 ? 'sent' : 'raw', gap = Math.max(1.5, u * .024), late = [];
+          if(p !== ph){ ph = p; host.setAttribute('data-phase', p); }
+          T.forEach(function(q){
+            var want = q.hot > now || q.fix ? 1 : 0;
+            q.e = FF.still() ? want : q.e + (want - q.e) * Math.min(1, dt * 8);
+            q.a = inout(clamp((t - 1.1 - q.d * 2.4) / .9)) + inout(clamp((t - 9.4 - q.d * 1.5) / .9)) + q.e;
+            var r = q.a % 2, f = r > .5 && r < 1.5 ? 1 : 0; if(Math.abs(r - Math.round(r)) > .004) late.push(q);
+            else c.drawImage(face[f], q.i * su, q.j * su, su, su, q.i * u + gap / 2, q.j * u + gap / 2, u - gap, u - gap);
+          });
+          // quelle che si stanno girando, a strisce verticali: così hanno la prospettiva
+          late.forEach(function(q){
+            var a = q.a * 3.14159, co = Math.cos(a), si = Math.sin(a), f = co < 0 ? 1 : 0, b = u - gap, X = (q.i + .5) * u, Y = (q.j + .5) * u, k, m, z0, z1, x0, x1, h;
+            for(k = 0; k < K; k++){
+              m = k / K - .5; z0 = 1 + .5 * m * si; z1 = 1 + .5 * (m + 1 / K) * si; x0 = X + m * co * b / z0; x1 = X + (m + 1 / K) * co * b / z1; h = b * 2 / (z0 + z1);
+              c.drawImage(face[f], (q.i + (f ? 1 - (k + 1) / K : k / K)) * su, q.j * su, su / K, su, Math.min(x0, x1) - .25, Y - h / 2, Math.abs(x1 - x0) + .5, h);
+            }
+            z0 = 1 - .25 * si; z1 = 1 + .25 * si; x0 = X - .5 * co * b / z0; x1 = X + .5 * co * b / z1;
+            c.fillStyle = 'rgba(' + (f ? '255,255,255,' : '0,0,0,') + (Math.abs(si) * (f ? .22 : .5)).toFixed(3) + ')';
+            c.beginPath(); c.moveTo(x0, Y - b / z0 / 2); c.lineTo(x1, Y - b / z1 / 2); c.lineTo(x1, Y + b / z1 / 2); c.lineTo(x0, Y + b / z0 / 2); c.closePath(); c.fill();
+          });
+        }
+      });
+      function touch(e){
+        var r = host.getBoundingClientRect(), i = Math.floor((e.clientX - r.left) / u), j = Math.floor((e.clientY - r.top) / u), q = T[j * N + i];
+        if(i < 0 || i >= N || !q) return;
+        if(FF.still()){ if(e.type === 'pointerdown'){ q.fix = !q.fix; s.wake(); } } else q.hot = now + (e.pointerType === 'mouse' ? .9 : 1.6);
+      }
+      host.addEventListener('pointermove', touch, { passive:true }); host.addEventListener('pointerdown', touch, { passive:true });
+    }
+  }
+
   /* -------- Avvio: quando il box sta per arrivare -------------------------- */
-  var kinds = { pack:pack, race:race, crowd:crowd, bus:bus, rocket:rocket }, needs = { pack:1, race:1 }, all = document.querySelectorAll('[data-vis]');
+  var kinds = { pack:pack, race:race, crowd:crowd, bus:bus, rocket:rocket, tiles:tiles }, needs = { pack:1, race:1 }, all = document.querySelectorAll('[data-vis]');
   function run(el){
     var k = el.getAttribute('data-vis');
     if(el._on || !kinds[k]) return; el._on = true;

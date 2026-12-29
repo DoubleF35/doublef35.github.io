@@ -78,7 +78,8 @@
   })();
 
   /* -------- Menu dei progetti -------------------------------------------------
-     Si apre al clic, o fermandosi sopra col mouse. Esc e un clic fuori chiudono. */
+     Si apre al clic, o fermandosi sopra col mouse. Esc e un clic fuori chiudono.
+     Con la tastiera il Tab va dal pulsante ai progetti, e poi torna alla barra. */
   (function(){
     var b = $('#mega-b'), p = $('#mega');
     if(!nav || !b || !p) return;
@@ -87,8 +88,18 @@
       clearTimeout(wait);
       if(nav.classList.contains('is-open') === on) return;
       nav.classList.toggle('is-open', on);
+      p.inert = !on; // chiuso, il Tab non ci entra
       b.setAttribute('aria-expanded', on ? 'true' : 'false');
     }
+    p.inert = true;
+    nav.addEventListener('keydown', function(e){
+      if(e.key !== 'Tab' || !nav.classList.contains('is-open')) return;
+      var a = $$('a', p), f = document.activeElement, bar = $$('.nav__main a, .nav__main button', nav), to;
+      if(f === b && !e.shiftKey) to = a[0];
+      else if(f === a[0] && e.shiftKey) to = b;
+      else if(f === a[a.length - 1] && !e.shiftKey){ to = bar[bar.indexOf(b) + 1]; set(false); }
+      if(to){ e.preventDefault(); to.focus(); }
+    });
     b.addEventListener('click', function(){
       // il mouse l'ha appena aperto: il clic non deve richiuderlo
       if(nav.classList.contains('is-open') && Date.now() - byHover < 500) return;
@@ -152,7 +163,7 @@
      La fila scorre già da sola (scroll-snap del CSS, dito, tastiera). Qui si
      aggiungono i pulsanti e il contatore. I box sono sempre interi: quanti se
      ne vedono lo decide --n nel CSS.                                          */
-  $$('.rail').forEach(function(tr){
+  function rail(tr){
     var box = tr.closest('[data-rail]') || tr.parentNode, prev = $('[data-prev]', box), next = $('[data-next]', box), num = $('[data-count]', box);
     var n = tr.children.length, i = 0, busy = false;
     if(n < 2 || !prev || !next) return;
@@ -178,7 +189,68 @@
     });
     if(window.ResizeObserver) new ResizeObserver(update).observe(tr);
     update();
-  });
+  }
+  $$('.rail').forEach(rail);
+
+  /* -------- Caroselli -------------------------------------------------------
+     Una pila di slide che si sfoglia da sola mentre è sullo schermo (non con
+     "riduci movimento", e si ferma se ci si passa sopra). Un clic apre il
+     lettore: le slide grandi, una fila che scorre col dito, con i tasti freccia
+     e con i pulsanti. Senza script il clic apre il carosello su TikTok.      */
+  (function(){
+    var ds = $$('[data-deck]'), box, tr, back;
+    if(!ds.length) return;
+    var I = '<svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="', E = '"/></svg>';
+    function two(en, it){ return '<span data-l="en">' + en + '</span><span data-l="it">' + it + '</span>'; }
+    ds.forEach(function(d, no){
+      var s = $$('span', d), n = s.length, i = 0, on = false, over = false;
+      function next(){
+        var e = s[i]; i = (i + 1) % n; e.classList.add('is-out');
+        s.forEach(function(x, j){ x.style.setProperty('--k', (j - i + n) % n); });
+        // uscita da davanti, rientra in fondo alla pila senza farsi vedere
+        setTimeout(function(){ e.classList.add('is-jump'); e.classList.remove('is-out'); void e.offsetWidth; e.classList.remove('is-jump'); }, 640);
+      }
+      if(!rm.matches && window.IntersectionObserver){
+        new IntersectionObserver(function(e){ on = e[e.length - 1].isIntersecting; }, { threshold:.6 }).observe(d);
+        d.addEventListener('pointerenter', function(){ over = true; }); d.addEventListener('pointerleave', function(){ over = false; });
+        setTimeout(function(){ setInterval(function(){ if(on && !over && !document.hidden && !(box && box.open)) next(); }, 3000); }, no * 1000);
+      }
+      if(!window.HTMLDialogElement) return;
+      d.setAttribute('aria-haspopup', 'dialog');
+      d.addEventListener('click', function(e){
+        if(e.metaKey || e.ctrlKey || e.shiftKey) return;
+        e.preventDefault(); open(d, s, i);
+      });
+    });
+    function build(){
+      box = document.createElement('dialog'); box.className = 'reader'; box.setAttribute('data-rail', '');
+      box.innerHTML = '<div class="reader__bar"><a class="btn btn--line" rel="me">TikTok' + I + 'M4.5 11.5l7-7M5.5 4.5h6v6' + E + '</a><p class="rail__nav"><span class="rail__count" data-count></span>' +
+        '<button type="button" class="sq" data-prev>' + I + 'M13.5 8h-11M7 3.5 2.5 8 7 12.5' + E + '<span class="vh">' + two('Previous', 'Precedente') + '</span></button>' +
+        '<button type="button" class="sq" data-next>' + I + 'M2.5 8h11M9 3.5 13.5 8 9 12.5' + E + '<span class="vh">' + two('Next', 'Successiva') + '</span></button>' +
+        '<button type="button" class="sq" data-close>' + I + 'M3.5 3.5l9 9M12.5 3.5l-9 9' + E + '<span class="vh">' + two('Close', 'Chiudi') + '</span></button></p></div>';
+      document.body.appendChild(box);
+      $('[data-close]', box).addEventListener('click', function(){ box.close(); });
+      box.addEventListener('click', function(e){ if(e.target === box) box.close(); }); // fuori dalle slide
+      box.addEventListener('close', function(){ root.classList.remove('reader-open'); if(tr) tr.parentNode.removeChild(tr); tr = null; if(back) back.focus({ preventScroll:true }); });
+      addEventListener('resize', fit);
+    }
+    // sempre slide intere: quante ce ne stanno affiancate, da una a tre
+    function fit(){
+      if(!tr) return;
+      var W = window.innerWidth - 40, h = Math.min(950, window.innerHeight - 108), w = Math.min(W, h * .8), n = Math.max(1, Math.min(3, tr.children.length, Math.floor((W + 16) / (w + 16))));
+      tr.style.setProperty('--n', n); tr.style.width = Math.floor(n * w + (n - 1) * 16) + 'px';
+    }
+    function open(d, s, i){
+      if(!box) build();
+      back = d; tr = document.createElement('ol'); tr.className = 'rail'; tr.tabIndex = 0;
+      s.forEach(function(x){ var li = document.createElement('li'), m = $('img', x).cloneNode(); m.loading = 'eager'; li.appendChild(m); tr.appendChild(li); });
+      box.setAttribute('aria-label', $('h3', d.parentNode).innerText); $('a', box).href = d.href;
+      // pulsanti nuovi a ogni apertura: non restano agganciati alla fila di prima
+      $$('[data-prev],[data-next]', box).forEach(function(b){ b.parentNode.replaceChild(b.cloneNode(true), b); });
+      box.appendChild(tr); root.classList.add('reader-open'); box.showModal(); fit(); rail(tr);
+      tr.scrollLeft = i * (tr.children[1].offsetLeft - tr.children[0].offsetLeft); tr.focus({ preventScroll:true });
+    }
+  })();
 
   /* -------- YouTube -----------------------------------------------------------
      Il lettore di YouTube pesa più di un mega: si carica solo se si preme play.

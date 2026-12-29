@@ -140,7 +140,7 @@
   };
 
   /* -------- Dati → GPU ----------------------------------------------------- */
-  var D, nx, nz, prog, tex = {}, vBox, vSat, nSat, vLine, cells, nCells = 0, bCell, len = {};
+  var D, nx, nz, prog, tex = {}, vBox, vSat, nSat, vLine, cells, nCells = 0, bCell, len = {}, hull = [];
   function bytes(s){ var b = atob(s), n = b.length, a = new Uint8Array(n); for(var i = 0; i < n; i++) a[i] = b.charCodeAt(i); return a; }
 
   function texture(w, h, data, mip, wrap){
@@ -206,6 +206,7 @@
     for(i = 0; i < 7; i++) for(k = 0; k < 3; k++) box(-9 + i * 3, -5.33, 6.9 + k * 3, 1.5, .06, 1.7, gd);
     box(-14.2, -3, 1.2, 5.6, .7, .7, dk);
     nSat = m.length / 10;
+    for(i = 0; i < m.length; i += 10) for(k = 0; k < 8; k++) hull.push(m[i] + (k & 1 ? 1 : -1) * m[i + 3], m[i + 1] + (k & 2 ? 1 : -1) * m[i + 4], m[i + 2] + (k & 4 ? 1 : -1) * m[i + 5]);
     vSat = gl.createVertexArray(); gl.bindVertexArray(vSat); FF.buffer(gl, new Float32Array(m));
     [[0,3,0],[1,3,12],[2,4,24]].forEach(function(d){ gl.enableVertexAttribArray(d[0]); gl.vertexAttribPointer(d[0], d[1], gl.FLOAT, false, 40, d[2]); gl.vertexAttribDivisor(d[0], 1); });
 
@@ -260,18 +261,34 @@
   var cam = { x:0, y:0, z:0, yaw:0, tx:1, ty:1, hy:0 }, W = 1, H = 1, dpr = 1, px = 0, py = 0, mx = 0, my = 0, sc = 0;
   // L'inquadratura si adatta al testo dell'hero: l'orizzonte sta sempre sotto i
   // pulsanti, e il satellite vola nello spazio libero fra la barra e il titolo.
+  // Non passa mai dietro le parole: se lo spazio non basta, resta solo il fascio.
   var hero = host.closest && host.closest('.hero'), title = hero && hero.querySelector('h1'), btns = hero && hero.querySelector('.btns');
-  var SO = v('so', 92), sat = { y:21, k:.4 };
+  var SO = v('so', 92), gap = [80, 150];
   function edge(el, side){ // dove sta nella scena: offsetTop non risente dell'animazione d'ingresso
     for(var y = side === 'bottom' ? el.offsetHeight : 0; el && el !== hero; el = el.offsetParent) y += el.offsetTop;
     return y - host.offsetTop;
   }
-  function frameSat(port){
-    var f = H / 2 / cam.ty, bar = 72, gap = 90, hz = H / 2 * (1 - cam.hy), n = document.getElementById('nav'), d = SO + 2;
-    if(n) bar = n.offsetHeight;
-    if(title) gap = Math.max(34, edge(title, 'top') - bar + parseFloat(getComputedStyle(title).fontSize) * .12);
-    sat.y = v('sy', cam.y + (hz - bar - gap * .46) * d / f);
-    sat.k = v('ss', Math.min(.5, gap * (port ? .52 : .78) * d / f / 14.4));
+  function frameSat(){ // lo spazio libero, in pixel: dal bordo della barra alla cima delle lettere
+    var n = document.getElementById('nav'), a = (n ? n.offsetHeight : 72) - 4, b = a + 90;
+    if(title) b = edge(title, 'top') + parseFloat(getComputedStyle(title).fontSize) * .1 - 8;
+    if(b - a > 112){ var m = (a + b) / 2; a = m - 56; b = m + 56; }
+    gap = [a, b];
+  }
+  // Mette il satellite nello spazio libero: ne proietta gli spigoli, poi regola
+  // grandezza e quota finché l'ingombro sullo schermo coincide con lo spazio.
+  function fit(s, p, R){
+    var w = s.M[3] * p[0] + s.M[7] * p[1] + s.M[11] * p[2] + s.M[15], f = H / 2 / cam.ty, k = .3, O, a, b;
+    function place(){
+      O = FF.mul(FF.mul(FF.move(p[0], p[1], p[2]), R), [k,0,0,0, 0,k,0,0, 0,0,k,0, 0,0,0,1]);
+      var M = FF.mul(s.M, O), i, y; a = 1e9; b = -1e9;
+      for(i = 0; i < hull.length; i += 3){
+        y = (1 - (M[1] * hull[i] + M[5] * hull[i+1] + M[9] * hull[i+2] + M[13]) / (M[3] * hull[i] + M[7] * hull[i+1] + M[11] * hull[i+2] + M[15])) * H / 2;
+        if(y < a) a = y; if(y > b) b = y;
+      }
+    }
+    function centre(){ p[1] += ((a + b) - (gap[0] + gap[1])) / 2 * w / f; }
+    place(); centre(); place(); k *= (gap[1] - gap[0]) / (b - a); place(); centre(); place();
+    return { O:O, k:k };
   }
   function frameCam(){
     var a = W / H, port = a < .85;
@@ -281,7 +298,7 @@
     cam.yaw = v('yaw', port ? -.02 : .075); cam.pitch = v('pitch', .0);
     var hz = H * .58; if(btns) hz = Math.min(H * .76, Math.max(hz, edge(btns, 'bottom') + H * .055));
     cam.hy = v('hy', 1 - 2 * hz / H);
-    frameSat(port);
+    frameSat();
   }
   function resize(w, h, d){
     W = w; H = h; dpr = d;
@@ -337,13 +354,15 @@
     gl.clear(gl.DEPTH_BUFFER_BIT);
 
     // satellite
-    var so = SO, sp = [s.dir[0] * s.pos - s.dir[1] * so, sat.y, -(s.dir[1] * s.pos + s.dir[0] * so)];
-    var flying = u < 1;
+    var so = SO, sp = [s.dir[0] * s.pos - s.dir[1] * so, 20, -(s.dir[1] * s.pos + s.dir[0] * so)];
+    var flying = u < 1, sk = 0;
     if(flying){
+      var F = fit(s, sp, FF.mul(FF.rot(1, ang + .16 + Math.sin(t * .5) * .05), FF.rot(0, v('roll', -.42) + Math.sin(t * .37) * .05)));
+      sk = F.k;
+    }
+    if(flying && gap[1] - gap[0] > 24){
       common(prog.sat, s);
-      var sk = sat.k;
-      var O = FF.mul(FF.mul(FF.move(sp[0], sp[1], sp[2]), FF.mul(FF.rot(1, ang + .16 + Math.sin(t * .5) * .05), FF.rot(0, v('roll', -.42) + Math.sin(t * .37) * .05))), [sk,0,0,0, 0,sk,0,0, 0,0,sk,0, 0,0,0,1]);
-      gl.uniformMatrix4fv(prog.sat.u.O, false, O);
+      gl.uniformMatrix4fv(prog.sat.u.O, false, F.O);
       gl.bindVertexArray(vSat); gl.drawArraysInstanced(gl.TRIANGLES, 0, 36, nSat);
     }
 
@@ -359,7 +378,7 @@
     if(flying){
       common(prog.beam, s);
       var a = 6, b = 215, g = function(q){ return [s.dir[0] * s.pos - s.dir[1] * q, 0, -(s.dir[1] * s.pos + s.dir[0] * q)]; };
-      gl.uniform3fv(prog.beam.u.V, [].concat([sp[0], sp[1] - 2.6, sp[2]], g(a), g(b)));
+      gl.uniform3fv(prog.beam.u.V, [].concat([sp[0], sp[1] - 7 * sk, sp[2]], g(a), g(b)));
       gl.uniform1f(prog.beam.u.I, FF.ss(0, .06, u) * FF.ss(1, .9, u));
       gl.drawArrays(gl.TRIANGLES, 0, 3);
     }
