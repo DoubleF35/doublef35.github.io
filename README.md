@@ -38,7 +38,8 @@ tecnico 227 x 100 x 100. I pezzi sono in `cubesat()`, lo smontaggio in `drawSat(
 
 Per non pesare: si disegna solo quando la scena è sullo schermo, la risoluzione
 scende da sola se i fotogrammi rallentano, sui telefoni i box sono un quarto. Con
-"riduci movimento" attivo resta ferma. Senza WebGL2 al suo posto c'è una foto radar.
+"riduci movimento" attivo resta ferma. Senza WebGL2, o senza script, al suo posto c'è
+una foto radar scurita e i testi del racconto stanno in fila sotto il titolo.
 
 ## Divulgazione
 

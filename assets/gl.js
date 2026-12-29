@@ -411,9 +411,10 @@ function sat(){
     /* dondola intorno all'angolo migliore; se lo giri, dopo un po' ci torna */
     if(!drag){ yaw+=vy*dt; vy*=Math.exp(-dt*2.4); idle+=dt; var home=.56+(calm.matches?0:Math.sin(S.t*.32)*.26); home+=Math.round((yaw-home)/6.2832)*6.2832;
       yaw+=(home-yaw)*(1-Math.exp(-dt*(idle>1.6?1.1:0))); pit+=(.34-pit)*(1-Math.exp(-dt*(idle>1.6?1.1:0))); }
-    var ex=ss(.34,.84,x),hi=ss(.04,.36,x),asp=S.w/S.h,D=mix(560,780,ex)*(asp<1.25?1.42/Math.max(asp,.6)*.94:1);
+    /* side: il testo sta a sinistra, il modello gli lascia posto */
+    var ex=ss(.34,.84,x),hi=ss(.04,.36,x),asp=S.w/S.h,side=innerWidth>820,D=mix(560,780,ex)*(side?Math.max(1,1.62/asp):asp<1.25?1.42/Math.max(asp,.6)*.94:1);
     var tg=[0,0,mix(18,0,ex)],eye=[tg[0]+Math.sin(yaw)*Math.cos(pit)*D,Math.sin(pit)*D,tg[2]+Math.cos(yaw)*Math.cos(pit)*D];
-    var vp=mul(persp(.5,asp,20,3000,asp>1.25?.16:0,asp>1.25?0:.10),look(eye,tg));
+    var vp=mul(persp(.5,asp,20,3000,side?.27:0,side?0:.10),look(eye,tg));
     var gl=S.gl; gl.viewport(0,0,cv.width,cv.height); gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
     S.useSolid(vp,eye,[2000,2000],.0036,[0,0,0]); drawSat(S,G,trs(0,0,0,1),ex,hi*(1-ex*.98));
     tags.forEach(function(el){ var q=A[el.getAttribute('data-at')](ex,hi*(1-ex*.98)*1.5708),w=vp[3]*q[0]+vp[7]*q[1]+vp[11]*q[2]+vp[15],X=(vp[0]*q[0]+vp[4]*q[1]+vp[8]*q[2]+vp[12])/w,Y=(vp[1]*q[0]+vp[5]*q[1]+vp[9]*q[2]+vp[13])/w;
@@ -425,7 +426,7 @@ function sat(){
   ['pointerup','pointercancel','lostpointercapture'].forEach(function(n){ cv.addEventListener(n,function(){ drag=null; idle=0; cv.classList.remove('is-drag'); }); });
 }
 
-function safe(f,id){ try{ f(); }catch(e){ var c=document.getElementById(id); if(c) c.parentNode.classList.add('no-gl'); if(window.console) console.warn(e); } }
+function safe(f,id){ try{ f(); }catch(e){ var c=document.getElementById(id); if(c) document.documentElement.classList.add('no-'+id); if(window.console) console.warn(e); } }
 safe(ice,'ice');
 /* il satellite si prepara solo quando ci si avvicina: la hero parte prima */
 var sc=document.getElementById('sat');

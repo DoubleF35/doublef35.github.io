@@ -14,6 +14,8 @@ const esc = s => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, 
 const t = (en, it = en) => en === it ? en : `<span data-l="en">${en}</span><span data-l="it">${it}</span>`;
 const p = (en, it, c = '') => `<p${c && ` class="${c}"`}>${t(en, it)}</p>`;
 const ext = 'target="_blank" rel="noopener"';
+/* nomi con il trattino: restano interi quando il testo va a capo (i tag si saltano) */
+const whole = h => h.replace(/(<[^>]*>)|OPS-SAT PRETTY|(?:ESA )?Φ-lab|Sentinel-1|Seeker-(?:II|One)|ESP32-[SC]3/g, (m, tag) => tag || `<span class="nb">${m}</span>`);
 
 const DEMO = 'https://iceroutedemo.vercel.app/';
 const MAIL = 'fedefas.210@gmail.com';
@@ -46,7 +48,7 @@ const end = u => `<footer class="end" id="contact">
       <div><a href="${L.li}" ${ext}>LinkedIn</a><a href="${L.gh}" ${ext}>GitHub</a></div>
       <div><a href="${L.tt}" ${ext}>TikTok</a><a href="${L.ig}" ${ext}>Instagram</a></div>
       <div><a href="${L.se}" ${ext}>Space Eagle</a><a href="https://yetcommunity.it" ${ext}>YET</a></div>
-      <div><a href="mailto:federico.fassio@spaceeagle.it">federico.fassio@spaceeagle.it</a><a href="https://github.com/DoubleF35/doublef35.github.io" ${ext}>${t('Source of this site', 'Sorgente del sito')}</a></div>
+      <div><a href="mailto:federico.fassio@spaceeagle.it">federico.fassio<wbr>@spaceeagle.it</a><a href="https://github.com/DoubleF35/doublef35.github.io" ${ext}>${t('Source of this site', 'Sorgente del sito')}</a></div>
       <p class="fine">${t('© 2026 Federico Fassio, Turin. The radar scenes on this site are real: they contain modified Copernicus Sentinel-1 data (2018 to 2020) from the AI4Arctic dataset by DTU and ESA. Behind this text, sea ice off East Greenland on 13 October 2020.', '© 2026 Federico Fassio, Torino. Le scene radar di questo sito sono vere: contengono dati Copernicus Sentinel-1 modificati (2018-2020) dal dataset AI4Arctic di DTU ed ESA. Dietro a questo testo, ghiaccio marino al largo della Groenlandia orientale il 13 ottobre 2020.')}</p>
     </div>
   </div>
@@ -83,12 +85,11 @@ function page({ path, title, titleIt, desc, cover = 'img/cover.jpg', body, scrip
 <link rel="manifest" href="${u}site.webmanifest">
 <link rel="preload" href="${u}assets/fonts/host-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 ${pre}<link rel="stylesheet" href="${u}assets/style.css?v=${ver('style.css')}">
-${jsonld}<script>try{var l=localStorage.getItem('lang');if(l==='it'||l==='en'){var h=document.documentElement;h.setAttribute('data-lang',l);h.setAttribute('lang',l)}}catch(e){}</script>
+${jsonld}<script>document.documentElement.className='js';try{var l=localStorage.getItem('lang');if(l==='it'||l==='en'){var h=document.documentElement;h.setAttribute('data-lang',l);h.setAttribute('lang',l)}}catch(e){}</script>
 </head>
 <body>
 ${nav(u)}
-${body(u).replace(/Φ-lab/g, '<span class="nb">Φ-lab</span>')}
-${end(u)}
+${whole(body(u) + '\n' + end(u))}
 ${scripts ? scripts(u) : ''}<script src="${u}assets/main.js?v=${ver('main.js')}" defer></script>
 </body>
 </html>
@@ -155,7 +156,7 @@ const contentSection = u => `<section class="sec wrap" id="content">
       ${DECKS.map((d, i) => `<div class="read__i" data-for="${d.k}"${i ? ' hidden' : ''}><h3>${t(...d.h3)}</h3>${p(...d.p)}<dl>${d.s.map(([a, aI, x, xI]) => `<div><dt>${t(x, xI)}</dt><dd>${t(a, aI)}</dd></div>`).join('')}</dl><a class="pill" href="${TT(d.id)}" ${ext}>${t('Open it on TikTok', 'Aprilo su TikTok')}</a></div>`).join('\n      ')}
     </div>
     <div class="read__d">
-      ${DECKS.map((d, i) => `<ol class="deck" id="deck-${d.k}" role="tabpanel" aria-labelledby="tab-${d.k}" tabindex="0"${i ? ' hidden' : ''}>${Array.from({ length: d.n }, (_, k) => `<li><button type="button" data-zoom aria-label="Slide ${k + 1} / ${d.n}"><img src="${u}img/tiktok/${d.k}-${k}.jpg" width="${d.w}" height="${d.h}" alt="${esc(d.h3[0])}, slide ${k + 1}" data-it="${esc(d.h3[1])}, slide ${k + 1}" loading="lazy" decoding="async"></button></li>`).join('')}</ol>`).join('\n      ')}
+      ${DECKS.map((d, i) => `<div class="deck" id="deck-${d.k}" role="tabpanel" aria-labelledby="tab-${d.k}" tabindex="0"${i ? ' hidden' : ''}>${Array.from({ length: d.n }, (_, k) => `<div><button type="button" data-zoom aria-label="Slide ${k + 1} / ${d.n}"><img src="${u}img/tiktok/${d.k}-${k}.jpg" width="${d.w}" height="${d.h}" alt="${esc(d.h3[0])}, slide ${k + 1}" data-it="${esc(d.h3[1])}, slide ${k + 1}" loading="lazy" decoding="async"></button></div>`).join('')}</div>`).join('\n      ')}
       <div class="deck__n"><button class="pill" type="button" data-deck="-1">${t('Back', 'Indietro')}</button><button class="pill" type="button" data-deck="1">${t('Next', 'Avanti')}</button><span class="note">${t('Tap a slide to read it bigger.', 'Tocca una slide per leggerla più grande.')}</span></div>
     </div>
   </div>
@@ -170,7 +171,7 @@ const contentSection = u => `<section class="sec wrap" id="content">
   <div class="grid work more">
     ${card('w4', L.art, `<span class="quote"><img src="${u}img/scena-radar.jpg" width="1200" height="720" alt="" loading="lazy" decoding="async"></span>`, t('An article on New Space Consulting', 'Un articolo su New Space Consulting'), p('Ships sail the Arctic on yesterday\'s ice map. I explain why the map should be made on board the satellite. October 2026.', 'Le navi attraversano l\'Artico con la mappa del ghiaccio di ieri. Spiego perché la mappa andrebbe fatta a bordo del satellite. Ottobre 2026.'))}
     <div class="box w4"><span class="pic">${img(u, 'teenventures-iceroute.jpg', 1396, 785, 'Presenting IceRoute at TeenVentures Demo Night', 'La presentazione di IceRoute alla TeenVentures Demo Night')}</span><div class="txt"><h3>${t('On stage', 'Sul palco')}</h3>${p('IceRoute at TeenVentures Demo Night, and the evenings of YET, where I am one of the hosts.', 'IceRoute alla TeenVentures Demo Night, e le serate di YET, dove sono uno di quelli che conducono.')}</div></div>
-    <a class="box w4 collab" href="mailto:federico.fassio@spaceeagle.it?subject=TikTok"><div class="txt"><h3>${t('Work with me', 'Lavoriamo insieme')}</h3>${p('If you make a tool that people like me would really use, for studying, coding or building hardware, write to me with an idea.', 'Se fai uno strumento che uno come me userebbe davvero, per studiare, programmare o costruire hardware, scrivimi con un\'idea.')}<p class="win">federico.fassio@spaceeagle.it</p></div></a>
+    <a class="box w4 collab" href="mailto:federico.fassio@spaceeagle.it?subject=TikTok"><div class="txt"><h3>${t('Work with me', 'Lavoriamo insieme')}</h3>${p('If you make a tool that people like me would really use, for studying, coding or building hardware, write to me with an idea.', 'Se fai uno strumento che uno come me userebbe davvero, per studiare, programmare o costruire hardware, scrivimi con un\'idea.')}<p class="win">federico.fassio<wbr>@spaceeagle.it</p></div></a>
   </div>
   <p class="note">${t('TikTok numbers read on ' + STATS_DAY[0] + '.', 'Numeri di TikTok letti il ' + STATS_DAY[1] + '.')}</p>
 </section>
@@ -183,7 +184,7 @@ page({
   path: '', title: 'Federico Fassio. I build things that have to work on their own', titleIt: 'Federico Fassio. Costruisco cose che devono funzionare da sole',
   desc: 'Federico Fassio, Turin. I lead the CubeSat program at Space Eagle. IceRoute won ESA\'s EO Makerspace Hackathon, and our next experiment is registered for the ESA satellite OPS-SAT PRETTY.',
   jsonld: `<script type="application/ld+json">${JSON.stringify([{ '@context': 'https://schema.org', '@type': 'WebSite', name: 'Federico Fassio', alternateName: 'federicofassio.it', url: SITE }, { '@context': 'https://schema.org', '@type': 'Person', name: 'Federico Fassio', url: SITE, jobTitle: 'CubeSat project manager and CubeSAR chief engineer, Space Eagle APS', email: 'mailto:' + MAIL, address: { '@type': 'PostalAddress', addressLocality: 'Torino', addressCountry: 'IT' }, affiliation: { '@type': 'Organization', name: 'Space Eagle APS', url: L.se }, knowsAbout: ['Synthetic aperture radar', 'Earth observation', 'Onboard edge computing', 'Machine learning', 'Rocketry', 'PCB design'], sameAs: [L.li, L.ig, L.tt, L.gh] }])}</script>\n`,
-  scripts: u => `<script src="${u}assets/ice-data.js?v=${ver('ice-data.js')}" defer></script>\n<script src="${u}assets/gl.js?v=${ver('gl.js')}" defer></script>\n`,
+  scripts: u => `<script src="${u}assets/ice-data.js?v=${ver('ice-data.js')}" defer></script>\n<script src="${u}assets/gl.js?v=${ver('gl.js')}" defer onerror="document.documentElement.classList.add('no-ice','no-sat')"></script>\n`,
   body: u => `<main id="main">
 <section class="story" data-step="-1" aria-label="IceRoute">
   <div class="pin">
@@ -362,7 +363,7 @@ project({
   lede: ['A 2U satellite with its own radar, made to fly under a stratospheric balloon.', 'Un satellite 2U con il suo radar, fatto per volare sotto un pallone stratosferico.'],
   role: ['Project manager and chief engineer, Space Eagle. In development.', 'Project manager e chief engineer, Space Eagle. In sviluppo.'],
   lead: u => shot(img(u, 'balloon-cubesar-render.jpg', 1600, 800, 'Render of the CubeSAR 2U, with the radar antenna on its side', 'Render del CubeSAR 2U, con l\'antenna radar sul fianco', ' ')),
-  facts: [['30.3 km', '30,3 km', 'Where the balloon bursts in the flight simulation, after 74 minutes.', 'Dove scoppia il pallone nella simulazione di volo, dopo 74 minuti.'], ['5.8 GHz', '5,8 GHz', 'The radar, designed by us. It looks at the ground about 10 km away.', 'Il radar, progettato da noi. Guarda il terreno a circa 10 km.'], ['868 MHz', '868 MHz', 'LoRa link. Only the results come down.', 'Il collegamento LoRa. A terra scendono solo i risultati.'], ['227 × 100 × 100', '227 × 100 × 100', 'Millimetres, with the antenna closed.', 'Millimetri, ad antenna chiusa.']],
+  facts: [['30.3 km', '30,3 km', 'Where the balloon bursts in the flight simulation, after 74 minutes.', 'Dove scoppia il pallone nella simulazione di volo, dopo 74 minuti.'], ['5.8 GHz', '5,8 GHz', 'The radar, designed by us. It looks at the ground about 10 km away.', 'Il radar, progettato da noi. Guarda il terreno a circa 10 km.'], ['868 MHz', '868 MHz', 'LoRa link. Only the results come down.', 'Il collegamento LoRa. A terra scendono solo i risultati.'], ['<span class="tight">227 × 100 × 100</span>', '<span class="tight">227 × 100 × 100</span>', 'Millimetres, with the antenna closed.', 'Millimetri, ad antenna chiusa.']],
   h: ['The same idea as IceRoute, where a mistake can come back by parachute', 'La stessa idea di IceRoute, dove uno sbaglio può tornare giù con il paracadute'],
   copy: [
     ['IceRoute works on images from someone else\'s satellite. With CubeSAR we want to do the whole chain: take the radar data, form the image, run the neural network on board, and send down only what it found.', 'IceRoute lavora su immagini del satellite di qualcun altro. Con CubeSAR vogliamo fare tutta la catena: prendere i dati radar, formare l\'immagine, far girare la rete neurale a bordo e mandare giù solo quello che ha trovato.'],

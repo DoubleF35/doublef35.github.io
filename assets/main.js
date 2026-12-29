@@ -3,6 +3,8 @@
 'use strict';
 var root=document.documentElement,$=function(q,c){ return (c||document).querySelector(q); },$$=function(q,c){ return [].slice.call((c||document).querySelectorAll(q)); };
 
+root.classList.add('js');
+
 /* lingua: il pulsante cambia html[data-lang], il resto lo fa il CSS */
 var box=$('.lang');
 function apply(l){
@@ -24,7 +26,9 @@ addEventListener('scroll',bar,{passive:true}); bar();
 function menu(o){ nav.classList.toggle('open',o); bg.setAttribute('aria-expanded',o); document.body.style.overflow=o?'hidden':''; }
 if(bg){ bg.addEventListener('click',function(){ menu(!nav.classList.contains('open')); });
   $$('.nav__links a').forEach(function(a){ a.addEventListener('click',function(){ menu(false); }); });
-  addEventListener('keydown',function(e){ if(e.key==='Escape') menu(false); }); }
+  addEventListener('keydown',function(e){ if(e.key==='Escape') menu(false); });
+  /* telefono girato con il menu aperto: la barra torna intera, il menu si chiude */
+  addEventListener('resize',function(){ if(innerWidth>820&&nav.classList.contains('open')) menu(false); }); }
 
 /* tessere: si girano a onda quando la griglia entra, poi seguono il puntatore */
 var bd=$('.board');
@@ -34,16 +38,18 @@ if(bd){ var h='',x,y; for(y=0;y<6;y++) for(x=0;x<10;x++) h+='<i style="--x:'+(x/
 
 /* percorso: la foto segue la riga che sta a meta' schermo */
 var rows=$$('.path li'),fr=$('.path__pic');
-if(fr&&rows.length&&getComputedStyle(fr).display!=='none'){ var cache={};
-  var show=function(li){ rows.forEach(function(r){ r.classList.toggle('is-on',r===li); }); var src=li.dataset.pic; if(!src) return;
+if(fr&&rows.length){ var cache={};
+  /* sotto gli 820 px la foto non c'e': si controlla ogni volta, il telefono si puo' girare */
+  var show=function(li){ if(!fr.offsetWidth) return; rows.forEach(function(r){ r.classList.toggle('is-on',r===li); }); var src=li.dataset.pic; if(!src) return;
     if(!cache[src]){ var im=new Image(); im.alt=''; im.decoding='async'; im.src=src; if(li.dataset.pos) im.style.objectPosition=li.dataset.pos; fr.appendChild(im); cache[src]=im; void im.offsetWidth; }
     for(var c in cache) cache[c].classList.toggle('on',c===src); };
   var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting) show(e.target); }); },{rootMargin:'-46% 0px -50% 0px'}); rows.forEach(function(r){ io.observe(r); r.addEventListener('pointerenter',function(){ show(r); }); }); new IntersectionObserver(function(e,o){ if(e[0].isIntersecting){ o.disconnect(); if(!$('.path .is-on')) show(rows[0]); } },{rootMargin:'300px'}).observe(fr); }
 
-/* video: si scaricano e girano solo quando si vedono */
+/* video: si scaricano e girano solo quando si vedono. Se il telefono blocca la partenza
+   (risparmio energetico) compaiono i comandi, tranne dentro un link */
 var calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
-var vo=new IntersectionObserver(function(es){ es.forEach(function(e){ var v=e.target; if(e.isIntersecting&&!calm){ if(!v.src&&v.dataset.src) v.src=v.dataset.src; var p=v.play(); if(p) p.catch(function(){}); } else v.pause(); }); },{rootMargin:'120px'});
-$$('video[data-src]').forEach(function(v){ if(calm){ v.controls=true; v.src=v.dataset.src; } vo.observe(v); });
+var vo=new IntersectionObserver(function(es){ es.forEach(function(e){ var v=e.target; if(e.isIntersecting&&!calm){ if(!v.src&&v.dataset.src) v.src=v.dataset.src; var p=v.play(); if(p) p.catch(function(x){ if(x.name==='NotAllowedError') v.controls=!v.closest('a'); }); } else v.pause(); }); },{rootMargin:'120px'});
+$$('video[data-src]').forEach(function(v){ if(calm&&!v.closest('a')){ v.controls=true; v.src=v.dataset.src; } vo.observe(v); });
 
 /* YouTube si carica solo al clic */
 $$('[data-yt]').forEach(function(a){ a.addEventListener('click',function(e){ if(e.metaKey||e.ctrlKey) return; e.preventDefault(); var d=document.createElement('div'),f=document.createElement('iframe'); d.className='shot';
