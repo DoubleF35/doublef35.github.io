@@ -320,24 +320,40 @@ function ice(){
     var a=K[i-1],c=K[i],u=ss(a[0],c[0],p); return a.map(function(v,j){ return mix(v,c[j],u); }); }
 
   var P=-1,intro=calm.matches?1:0,top=0,span=1,cur=-2;
-  function measure(){ var r=sec.getBoundingClientRect(); top=r.top+scrollY; span=Math.max(1,r.height-innerHeight); }
+  var edge=0; /* dove finisce il titolo, in pixel: il satellite sta a destra di qui */
+  function measure(){ var r=sec.getBoundingClientRect(); top=r.top+scrollY; span=Math.max(1,r.height-innerHeight);
+    var h1=hero&&hero.querySelector('h1'); if(h1){ var g=document.createRange(); g.selectNodeContents(h1); edge=0; [].forEach.call(g.getClientRects(),function(q){ if(q.width) edge=Math.max(edge,q.right); }); } }
   measure(); addEventListener('resize',measure); addEventListener('load',measure);
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(measure);
+  new MutationObserver(measure).observe(document.documentElement,{attributes:true,attributeFilter:['data-lang']});
 
   function draw(S,dt){
     var goal=clamp((scrollY-top)/span,0,1);
     P=P<0||calm.matches?goal:P+(goal-P)*(1-Math.exp(-dt*9));
     intro=Math.min(1,intro+dt/2.4);
     var p=P,c=cam(p),asp=S.w/S.h,t=calm.matches?4:S.t;
+    if(asp>=.95&&asp<1.9) c[8]-=(1.9-asp)*.2*(1-ss(.10,.27,p)); /* schermi meno larghi: la mappa scende sotto il testo */
     var yaw=c[4]+(calm.matches?0:Math.sin(t*.13)*.035),pit=c[5],D0=c[6]*(asp<1.5&&asp>=.95?1.5/asp:1);
     D0*=1+(1-ss(0,1,intro))*.18;
     var tg=[c[1],c[2],c[3]],eye=[tg[0]+Math.sin(yaw)*Math.cos(pit)*D0,tg[1]+Math.sin(pit)*D0,tg[2]+Math.cos(yaw)*Math.cos(pit)*D0];
     var pr=persp(.56,asp,8,1400,c[7],c[8]),vw=look(eye,tg),vp=mul(pr,vw);
 
     var map=ss(0,1,(p-.30)/.20),rt=clamp((p-.62)/.15,0,1),flat=ss(.80,.90,p),dir=clamp((p-.53)/.08,0,1);
-    /* il satellite passa da solo nella hero, poi segue il fronte della mappa, poi torna sopra la nave */
-    var idle=((t+5.2)/15)%1*2.5-.75, lock=ss(.26,.31,p), bt=mix(idle,map*1.16-.06,lock);
-    if(p>.505) bt=mix(1.10,2.4,ss(.505,.60,p));
-    var alt=92,dx=.72,dz=.694,L0=(bt-.5)*262,sx=dx*L0,sz=dz*L0,down=ss(.86,.93,p),sh=along(rt);
+    /* bt: dove cade il fascio. tb: dove sta il satellite. Nella hero il satellite resta fuori dal testo
+       e scorre solo il fascio, poi segue il fronte della mappa, poi torna sopra la nave */
+    var idle=((t+5.2)/11)%1*1.5-.25, lock=ss(.26,.31,p), tb=map*1.16-.06, bt=mix(idle,tb,lock);
+    if(p>.505) tb=bt=mix(1.10,2.4,ss(.505,.60,p));
+    var alt=92,dx=.72,dz=.694,L0=(tb-.5)*262,sx=dx*L0,sz=dz*L0,L1=(bt-.5)*262,gx=dx*L1,gz=dz*L1,down=ss(.86,.93,p),sh=along(rt);
+    var upright=asp<.95,park=1-ss(upright?.07:.12,upright?.24:.31,p);
+    if(park>0){
+      /* un punto dello schermo riportato nella scena: accanto al titolo, o sopra il bordo in verticale */
+      var vw0=cv.clientWidth||innerWidth,vh0=cv.clientHeight||innerHeight,gap=vw0-edge,
+          X=upright?vw0*.6:edge+gap*.52+Math.sin(t*.21)*gap*.03,Y=upright?-vh0*.35:vh0*.27,
+          dist=D0*.8*(upright?1:Math.max(1,.5*vh0*Math.min(1,asp/1.5)/Math.max(80,gap-56)));
+      var fw=norm(sub(tg,eye)),rt0=norm(cross(fw,[0,1,0])),up0=cross(rt0,fw),k=Math.tan(.28),
+          hx=(X/vw0*2-1-c[7])*k*asp,hy=(1-Y/vh0*2-c[8])*k,at0=[0,1,2].map(function(j){ return eye[j]+(fw[j]+rt0[j]*hx+up0[j]*hy)*dist; });
+      sx=mix(sx,at0[0],park); alt=mix(alt,at0[1],park); sz=mix(sz,at0[2],park);
+    }
     if(p>.80){ sx=mix(-250,44,ss(.80,.92,p)); sz=mix(-170,-70,ss(.80,.92,p)); alt=74; }
 
     /* il puntatore sulla scena */
@@ -357,13 +373,13 @@ function ice(){
     if(dir>0&&flat<.6){ var lm=lineM; if(flat>0){ lm=mul(trs(0,-flat*20,0,1),lineM); } S.put(line,lm,dir*(1-flat*1.6)); }
     if(rt>0) S.put(ship,mul(trs(sh[0],3+Math.sin(t*1.7)*.2,sh[1],small?1.9:1.25),rotY(-sh[2])));
     var sc=(small?.2:.165);
-    if(intro>.12&&bt<2.3||p>.8) drawSat(S,G,mul(mul(trs(sx,alt+Math.sin(t*.7)*.8,sz,sc),rotY(-Math.atan2(dz,dx)+1.02)),rotX(-.30)),0,1);
+    if(intro>.12&&tb<2.3||p>.8) drawSat(S,G,mul(mul(trs(sx,alt+Math.sin(t*.7)*.8,sz,sc),rotY(-Math.atan2(dz,dx)+1.02)),rotX(-.30)),0,1);
 
-    var ba=p<.505?ss(-.12,.02,bt)*(1-ss(.98,1.1,bt))*.34*ss(.3,.8,intro):down*.85;
+    var ba=p<.505?ss(-.12,.02,bt)*(1-ss(.98,1.1,bt))*.34*ss(.3,.8,intro)*(upright?1-park:1):down*.85;
     if(ba>.005){
       gl.useProgram(B.p); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE,gl.ONE); gl.depthMask(false); gl.disable(gl.CULL_FACE);
       gl.uniformMatrix4fv(B.u.vp,false,vp); gl.uniform3f(B.u.A,sx,alt-3,sz);
-      if(p<.505){ gl.uniform3f(B.u.B,sx-dz*112,1,sz+dx*112); gl.uniform3f(B.u.C,sx+dz*112,1,sz-dx*112); gl.uniform4f(B.u.k,.62,.78,.92,ba); }
+      if(p<.505){ gl.uniform3f(B.u.B,gx-dz*112,1,gz+dx*112); gl.uniform3f(B.u.C,gx+dz*112,1,gz-dx*112); gl.uniform4f(B.u.k,.62,.78,.92,ba); }
       else { gl.uniform3f(B.u.B,sh[0]-5,3,sh[1]); gl.uniform3f(B.u.C,sh[0]+5,3,sh[1]); gl.uniform4f(B.u.k,1,.22,.62,ba); }
       gl.bindVertexArray(bv); gl.drawArrays(gl.TRIANGLES,0,3);
       gl.depthMask(true); gl.disable(gl.BLEND); gl.enable(gl.CULL_FACE);
