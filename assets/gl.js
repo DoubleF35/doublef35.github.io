@@ -6,7 +6,7 @@
       mentre è sullo schermo e la scheda è in primo piano; da ferma non
       ridisegna niente.
    2. Se il dispositivo non sta al passo, la scena abbassa da sola la propria
-      risoluzione (mai quella del testo, che è HTML).
+      risoluzione (mai quella del testo, che è HTML), e se non basta si ferma.
    3. Gli shader si compilano in parallelo, fuori dal filo principale quando il
       browser lo permette: la pagina resta sempre scorrevole.
 
@@ -31,7 +31,7 @@ window.FF = window.FF || {};
     this.el = el; this.o = o;
     this.on = false; this.awake = true; this.t = 0;
     this.w = 0; this.h = 0; this.q = 1;
-    this.slow = 0; this.seen = 0; this.sum = 0; this.best = 1e3;
+    this.seen = 0; this.sum = 0; this.ms = []; this.was = 0; this.prev = 1; this.fixed = false;
   }
   Scene.prototype.size = function(){
     var w = this.el.clientWidth, h = this.el.clientHeight;
@@ -46,15 +46,30 @@ window.FF = window.FF || {};
   };
   Scene.prototype.wake = function(){ this.awake = true; kick(); };
 
-  // Media su 40 fotogrammi. Si scende al massimo di quattro gradini, e non si
-  // risale: un'immagine che cambia nitidezza di continuo è peggio.
+  /* Ogni mezzo secondo circa si guarda quanto dura di solito un fotogramma. È la
+     mediana, non la media: un intoppo isolato (una foto che si decodifica, un'altra
+     scheda) non deve cambiare niente.
+     - Se la scena è lenta si prova con meno pixel, una volta o due.
+     - Se con meno pixel va uguale, il limite è un altro (un telefono in risparmio
+       energetico va a 30 fissi): si torna alla nitidezza di prima e basta così.
+     - Se proprio non ce la fa, come un computer senza scheda grafica, la scena si
+       mette a riposo (o.rest): meglio un'immagine ferma che una pagina a scatti. */
   Scene.prototype.pace = function(ms){
-    if(ms > 120 || ++this.seen < 20) return;
-    this.sum += ms; this.slow++;
-    if(this.slow < 40) return;
-    var avg = this.sum / this.slow; this.sum = 0; this.slow = 0;
-    if(avg < this.best) this.best = avg;
-    if(avg > 21 && this.q > .5){ this.q = Math.max(.5, this.q * .82); this.seen = 0; this.size(); }
+    if(this.fixed || ms > 1500 || ++this.seen < 9) return;
+    var a = this.ms; a.push(ms); this.sum += ms;
+    if(a.length < 10 || this.sum < 650 && a.length < 40) return;
+    a.sort(function(x, y){ return x - y; });
+    var med = a[a.length >> 1], was = this.was;
+    this.ms = []; this.sum = 0; this.was = 0;
+    if(med < 21) return;
+    if(med > 75 || was && med > was * .88 && med > 45 || this.q <= .5 && med > 36) return this.tire();
+    if(was && med > was * .88){ this.q = this.prev; this.fixed = true; this.size(); return; }
+    if(this.q <= .5){ this.fixed = true; return; }
+    this.was = med; this.prev = this.q; this.q = this.q > .7 ? .68 : .5; this.seen = 0; this.size();
+  };
+  Scene.prototype.tire = function(){
+    this.fixed = true;
+    if(this.o.rest) this.o.rest(); else if(this.q > .5){ this.q = .5; this.size(); }
   };
 
   function tick(now){
@@ -67,7 +82,7 @@ window.FF = window.FF || {};
       if(!s.on || !s.awake || !s.ready) continue;
       var dt = Math.min(ms, 50) / 1000;
       if(!rm.matches) s.t += dt;
-      if(live === 1 && s.o.pace !== false) s.pace(ms);
+      if(live === 1 && s.o.pace !== false && FF.time === null) s.pace(ms);
       s.awake = s.o.frame(FF.time === null ? s.t : FF.time, dt) !== false && !rm.matches;
       if(s.awake) again = true;
     }

@@ -18,9 +18,8 @@
   var host = document.querySelector('[data-sat]');
   if(!host || !FF.scene) return;
   var cv = host.querySelector('canvas'), story = host.getAttribute('data-sat') === 'story', gl = null;
-  // senza WebGL2 resta il disegno fermo; con "riduci movimento" la fascia della
-  // home diventa una pagina normale, disegno e testo sotto (lo fa il CSS)
-  if(!window.WebGL2RenderingContext || (story && FF.still())) return;
+  // senza WebGL2 resta quello che c'è nell'HTML: il disegno fermo e tutto il testo
+  if(!window.WebGL2RenderingContext) return;
   host.classList.add('has-gl');
 
   /* -------- Geometria ------------------------------------------------------ */
@@ -176,7 +175,8 @@
   };
 
   /* -------- Scena ---------------------------------------------------------- */
-  var P, prog, vao = {}, W = 1, H = 1, dpr = 1, asp = 1, port = false;
+  // port: il testo sta sopra e sotto il modello, non di fianco. rich: c'è posto per tutte le etichette
+  var P, prog, vao = {}, W = 1, H = 1, dpr = 1, asp = 1, port = false, rich = true;
   function upload(){
     var parts = build();
     P = parts;
@@ -192,7 +192,7 @@
   // sui monitor, fra titolo e passi sul telefono. Si misura, non si indovina.
   var room = { x:0, y:0, w:1, h:1 }, head = host.querySelector('.story__head'), list0 = host.querySelector('.story__list');
   function resize(w, h, d){
-    W = w; H = h; dpr = d; asp = w / h; port = w < 860;
+    W = w; H = h; dpr = d; asp = w / h; port = w < 860; rich = !port;
     cv.width = Math.round(w * d); cv.height = Math.round(h * d);
     for(var i = 0; i < tags.length; i++) tags[i].w = 0;
     if(!story){
@@ -201,8 +201,10 @@
       room.x = 16; room.w = w - 32; room.y = w > 700 ? 44 : 20; room.h = Math.max(120, h - (w > 900 ? 36 : low) - room.y); return;
     }
     var o = host.getBoundingClientRect(), a = head.getBoundingClientRect(), b = list0.getBoundingClientRect(), nav = document.getElementById('nav'), n = nav ? nav.offsetHeight : 72;
-    if(port){ room.x = 10; room.w = w - 20; room.y = a.bottom - o.top + 6; room.h = Math.max(150, b.top - o.top - 14 - room.y); }
-    else { room.x = b.right - o.left + 28; room.w = w - room.x - Math.max(20, w * .024); room.y = n + 10; room.h = h - room.y - 22; }
+    port = b.width > w * .6;
+    if(port){ room.x = 10; room.w = w - 20; room.y = a.bottom - o.top + 6; room.h = Math.max(110, b.top - o.top - 14 - room.y); }
+    else { room.x = b.right - o.left + 28; room.w = w - room.x - (parseFloat(getComputedStyle(head.parentNode).paddingRight) || 20); room.y = n + 10; room.h = h - room.y - 22; }
+    rich = !port && room.w > 440 && room.h > 290;
   }
 
   var ss = FF.ss, mix = FF.mix, move = FF.move, rot = FF.rot, I4 = move(0, 0, 0);
@@ -222,7 +224,7 @@
     // le schede escono dal telaio
     put('board', move(-4.6, .2 + .6 * x, .6 + 1.2 * x), x);
     put('brain', move(5.4, .1 + .6 * x, .6 + 1.2 * x), x);
-    var call = ss(.82, .96, e); if(call > 0 && !port){ put('leadB', move(-4.6, .8, 1.8), call); put('leadC', move(5.4, .7, 1.8), call); put('leadS', move(0, 0, -5.1 - 8.5 * x), call); }
+    var call = ss(.82, .96, e); if(call > 0 && rich){ put('leadB', move(-4.6, .8, 1.8), call); put('leadC', move(5.4, .7, 1.8), call); put('leadS', move(0, 0, -5.1 - 8.5 * x), call); }
   }
 
   // la faccia esterna dell'antenna è rivolta verso la camera?
@@ -280,7 +282,7 @@
       // data-side: l la scritta finisce sul punto, r comincia lì; a sta sopra, b sotto
       var s = g.ax, lx = s.indexOf('l') >= 0 ? x - g.w : s.indexOf('r') >= 0 ? x : x - g.w / 2;
       y += s.indexOf('a') >= 0 ? -g.h - 5 : s.indexOf('b') >= 0 ? 7 : -g.h / 2;
-      lx = Math.max(12, Math.min(W - g.w - 12, lx)); y = Math.max(room.y, Math.min(H - g.h - 12, y));
+      lx = Math.max(12, Math.min(W - g.w - 12, lx)); y = Math.max(room.y, Math.min((story && port ? room.y + room.h + 4 : H - 12) - g.h, y));
       g.el.style.transform = 'translate3d(' + lx.toFixed(1) + 'px,' + y.toFixed(1) + 'px,0)';
     }
   }
@@ -333,8 +335,9 @@
     // dentro lo spazio libero misurato in resize()
     var fov = .38, T = 2 * Math.tan(fov / 2);
     var needW = mix(mix(mix(33, 50, ex), port ? 56 : 74, far), port ? 40 : 58, up), needH = mix(mix(24, 40, ex), mix(50, 60, up), far);
-    var dist = Math.max(needW * H / (T * room.w), needH * H / (T * room.h));
-    var tgt = [0, mix(mix(-.2, -.4, ex), -10.5, far), 0]; tgt[1] = mix(tgt[1], 3.2, up);
+    // smontato, sul telefono: sotto l'antenna resta il posto per la sua etichetta
+    var lab = port ? 28 * ex : 0, dist = Math.max(needW * H / (T * room.w), needH * H / (T * Math.max(60, room.h - lab)));
+    var tgt = [0, mix(mix(-.2, -.4, ex), -10.5, far), 0]; tgt[1] = mix(tgt[1], 3.2, up) - lab / 2 * dist * T / H;
     var eye = [tgt[0] + dist * Math.sin(-az) * Math.cos(el), tgt[1] + dist * Math.sin(el), tgt[2] + dist * Math.cos(az) * Math.cos(el)];
     var VP = mul(FF.look(eye, tgt), FF.persp(fov, asp, 1, 900, 1 - (room.y + room.h / 2) / H * 2, (room.x + room.w / 2) / W * 2 - 1));
 
@@ -397,7 +400,7 @@
       var by0 = satY - 3.2, gy0 = -26;
       beam(VP, [satX, by0, 2.2, satX, by0, 4.6, scanX, gy0, -17, scanX, gy0, 23], rad * .8, t * 1.1, .42);
     }
-    pins(list, VP, { dim:p < .11, parts:ex > .82, inner:ex > .82 && !port, alt:up > .6 });
+    pins(list, VP, { dim:p < .11, parts:ex > .82, inner:ex > .82 && rich, alt:up > .6 });
     return !still;
   }
 
@@ -434,24 +437,36 @@
     for(var i = 0; i < list.length; i++) if(list[i][0].slice(0, 4) === 'lead') list[i][2] *= drag.call;
     gl.viewport(0, 0, cv.width, cv.height); gl.clearColor(.067, .071, .078, 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
     draw(list, VP, { f:[dist - 8, dist + 26, .5], w:W < 600 ? .85 : 1 });
-    pins(list, VP, { parts:face, inner:face && !port });
+    pins(list, VP, { parts:face, inner:face && rich });
     return !still || (drag.home && Math.abs(drag.az - Math.round(drag.az / TAU) * TAU) > .001) || Math.abs(drag.openT - drag.open) > .001 || Math.abs(drag.exT - drag.ex) > .001 || drag.on;
   }
 
   /* -------- Avvio ---------------------------------------------------------- */
   var scene = FF.scene(host, { resize:resize, frame:story ? frameStory : frameView, maxDpr:2, maxPx:4.5e6, margin:'200px 0px' }), booted = false;
   FF.satScene = scene;
-  function giveUp(){ scene.ready = false; host.classList.remove('is-live', 'has-gl'); }
-  function boot(){
-    if(booted) return; booted = true;
-    gl = FF.context(cv, { antialias:false });
-    if(!gl) return giveUp();
+  // is-flat: la storia come pagina normale, senza 3D (vedi in fondo a site.css)
+  function flat(on){ if(story && track){ track.classList.toggle('is-flat', on); steps.forEach(function(li){ var b = li.querySelector('button'); if(b) b.tabIndex = on ? -1 : 0; }); } }
+  var dead = false;
+  function giveUp(){ dead = true; scene.ready = false; host.classList.remove('is-live', 'has-gl'); flat(true); }
+  function load(){
     FF.programs(gl, SRC, function(p){
       prog = p; upload(); scene.start();
       requestAnimationFrame(function(){ host.classList.add('is-live'); });
     }, giveUp);
-    cv.addEventListener('webglcontextlost', function(e){ e.preventDefault(); giveUp(); });
   }
+  function boot(){
+    if(booted || dead || story && FF.still()) return; booted = true;
+    gl = FF.context(cv, { antialias:false });
+    if(!gl) return giveUp();
+    load();
+    // se il telefono si riprende la scheda grafica si aspetta che la renda
+    var wait = 0;
+    cv.addEventListener('webglcontextlost', function(e){ e.preventDefault(); scene.ready = false; host.classList.remove('is-live'); wait = setTimeout(giveUp, 6000); });
+    cv.addEventListener('webglcontextrestored', function(){ clearTimeout(wait); if(!dead){ vao = {}; load(); } });
+  }
+  if(FF.noGL || !window.WebGL2RenderingContext) giveUp(); else flat(FF.still());
+  var calm = window.matchMedia ? matchMedia('(prefers-reduced-motion:reduce)') : null;
+  if(story && calm && calm.addEventListener) calm.addEventListener('change', function(){ flat(dead || calm.matches); boot(); });
   // parte quando la pagina ha finito di caricarsi e ha un momento libero, oppure
   // appena ci si avvicina: all'apertura la scheda grafica serve all'hero
   function idle(){ setTimeout(function(){ window.requestIdleCallback ? requestIdleCallback(boot, { timeout:2000 }) : boot(); }, story ? 1200 : 0); }
@@ -465,10 +480,14 @@
     var STOP = [.02, .30, .555, .72, .93];
     steps.forEach(function(li, i){
       var b = li.querySelector('button');
-      if(b) b.addEventListener('click', function(){
+      function go(){
         var r = track.getBoundingClientRect(), len = r.height - H;
         window.scrollTo({ top:window.scrollY + r.top + len * STOP[i], behavior:'smooth' });
-      });
+      }
+      if(!b) return;
+      b.addEventListener('click', go);
+      // dove si vede un passo alla volta, chi usa la tastiera ci arriva col tab
+      b.addEventListener('focus', function(){ if(!li.classList.contains('is-on') && getComputedStyle(b.parentNode).opacity === '0') go(); });
     });
     if(window.matchMedia && matchMedia('(hover:hover) and (pointer:fine)').matches) addEventListener('pointermove', function(e){ if(scene.on){ mx = e.clientX / window.innerWidth * 2 - 1; my = e.clientY / window.innerHeight * 2 - 1; } }, { passive:true });
   } else {

@@ -24,7 +24,7 @@
   --sand:#a8927c; --forest:#193a29; --iris:#79648c; --slate:#839cb2; --night:#0b0c0e;
   --sans:"Albert Sans","Albert riserva",Arial,sans-serif;
   --mono:"DM Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
-  --m:clamp(20px,3.4vw,48px);  /* margine laterale */
+  --m:max(clamp(20px,3.4vw,48px),env(safe-area-inset-left,0px),env(safe-area-inset-right,0px));  /* margine laterale, mai sotto la tacca del telefono */
   --gap:16px;                  /* spazio fra i box */
   --r:16px;                    /* angolo dei box */
   --nav:72px;
@@ -105,9 +105,8 @@ button.sq:hover:not(:disabled){background:#000;color:#fff}
 .nav[data-tone="light"] .btn{background:#000;color:#fff}
 .nav[data-tone="light"] .btn:hover{background:#2b2b2b}
 .lang{display:flex;font-size:15px}
-.lang button{min-width:40px;min-height:44px;opacity:.62;transition:opacity .2s}
-.lang button:hover{opacity:1}
-.lang button[aria-pressed="true"]{opacity:1;text-decoration:underline;text-underline-offset:.35em;text-decoration-thickness:1px}
+.lang button{min-width:40px;min-height:44px;text-decoration:underline transparent;text-underline-offset:.35em;text-decoration-thickness:1px;transition:text-decoration-color .2s}
+.lang button:hover,.lang button[aria-pressed="true"]{text-decoration-color:currentColor}
 .burger{display:none;position:relative;width:44px;height:44px;margin-right:-10px}
 .burger i{position:absolute;left:11px;right:11px;height:1.5px;background:currentColor;transition:transform .3s var(--ease)}
 .burger i:nth-child(1){top:17px}.burger i:nth-child(2){top:25px}
@@ -404,6 +403,7 @@ figcaption{margin-top:12px;font-size:15px;line-height:1.45;color:var(--mute)}
 .jus--narrow{max-width:900px}
 .jus>*{flex:var(--ar,1.5) 1 0;min-width:0}
 .jus .box,.jus.jus--box>.box{aspect-ratio:var(--ar,1.5)}
+.jus--box{align-items:flex-start} /* la scena resta alta come la foto accanto, senza contare la didascalia */
 /* una scena (canvas) dentro un box: --a il rapporto, --am quello sul telefono */
 .scene{aspect-ratio:var(--a,21/9)}
 .scene>canvas{position:absolute;inset:0;width:100%;height:100%}
@@ -462,18 +462,6 @@ figcaption{margin-top:12px;font-size:15px;line-height:1.45;color:var(--mute)}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}
-  /* la storia di CubeSAR diventa una pagina normale: disegno fermo e testo sotto */
-  .story{height:auto}
-  .story__stage{position:relative;height:auto;min-height:0;display:flex;flex-direction:column}
-  .story canvas,.story .tag{display:none}
-  .story__in{height:auto;gap:40px}
-  .story .story__poster{display:block;position:static;order:1;width:min(100%,1100px);margin:0 auto;transform:none}
-  .story .story__list{display:block;width:min(100%,640px)}
-  .story .story__step{display:block;border-top:1px solid var(--hair-d);padding-bottom:18px}
-  .story .story__step::before{display:none}
-  .story .story__step h3{opacity:1;transform:none;padding-top:0}
-  .story .story__step button{color:#fff;pointer-events:none}
-  .story .story__step .story__body{display:block;min-height:0;opacity:1;transform:none}
 }
 
 /* -------- Tablet ------------------------------------------------------------- */
@@ -509,25 +497,34 @@ figcaption{margin-top:12px;font-size:15px;line-height:1.45;color:var(--mute)}
   .story__head{max-width:46%}.story__list{width:42%}
 }
 
+/* La storia di CubeSAR un passo alla volta, con la barra a tacche: sul telefono
+   e ovunque lo schermo sia basso. I passi stanno tutti nella stessa cella, quindi
+   il posto è sempre quello del testo più lungo e niente si sposta. */
+@media (max-width:860px),(max-height:580px){
+  .story__role{margin-top:10px;font-size:15px}
+  .story__list{position:relative;width:100%;min-height:0;display:grid}
+  .story__step,.story__step:last-child{grid-area:1/1;border:0;padding-top:2px}
+  .story__step::before{content:"";position:absolute;top:0;left:calc((100% + 6px)/5*var(--n,0));width:calc((100% - 24px)/5);height:2px;background:rgba(255,255,255,.28);transition:background-color .3s}
+  .story__step:nth-child(2){--n:1}
+  .story__step:nth-child(3){--n:2}
+  .story__step:nth-child(4){--n:3}
+  .story__step:nth-child(5){--n:4}
+  .story__step.is-on::before{background:#fff}
+  .story__step h3{font-size:23px;line-height:1.15;letter-spacing:-.02em;padding-top:14px;opacity:0;transform:translateY(10px);transition:opacity .25s,transform .4s var(--ease);pointer-events:none}
+  .story__step button{min-height:0;padding:0;color:#fff}
+  .story__body,.story__step.is-on .story__body{display:block;transform:translateY(10px);transition:opacity .25s,transform .4s var(--ease)}
+  .story__body{opacity:0}
+  .story__body p{padding-top:8px}
+  .story__body p::after{display:none}
+  .story__step.is-on h3,.story__step.is-on .story__body{opacity:1;transform:none}
+  .tag{font-size:12px}
+}
+
 /* -------- Telefono ------------------------------------------------------------ */
 @media (max-width:860px){
   .story__head{max-width:none}
   .story__head h2{font-size:clamp(32px,9vw,52px)}
-  .story__role{margin-top:10px;font-size:15px}
-  /* sul telefono si vede un passo alla volta, in basso, con la barra a tacche */
-  .story__list{position:relative;width:100%;min-height:0;display:grid;grid-template-columns:repeat(5,1fr);gap:0 6px}
-  .story__step,.story__step:last-child{border:0;display:contents}
-  .story__step::before{content:"";grid-row:1;height:2px;background:rgba(255,255,255,.28);transition:background-color .3s}
-  .story__step.is-on::before{background:#fff}
-  .story__step h3{grid-area:2/1/3/-1;font-size:23px;line-height:1.15;letter-spacing:-.02em;padding-top:14px;opacity:0;transform:translateY(10px);transition:opacity .25s,transform .4s var(--ease);pointer-events:none}
-  .story__step button{min-height:0;padding:0;color:#fff}
-  .story__body,.story__step.is-on .story__body{grid-area:3/1/4/-1;grid-template-rows:1fr;transform:translateY(10px);transition:opacity .25s,transform .4s var(--ease);min-height:8.4em}
-  .story__body{opacity:0}
-  .story__body p::after{display:none}
-  .story__body p{padding-top:8px}
-  .story__step.is-on h3,.story__step.is-on .story__body{opacity:1;transform:none}
   .story__poster{width:100%;top:38%}
-  .tag{font-size:12px}
 }
 @media (max-width:760px){
   body{font-size:16px}
@@ -567,7 +564,7 @@ figcaption{margin-top:12px;font-size:15px;line-height:1.45;color:var(--mute)}
   .foot__cols>div{grid-column:1/-1}
   .foot__cols ul{columns:2;column-gap:16px}
   .foot__cols ul.is-one{columns:1}
-  .foot__cols a{min-height:44px}
+  .foot__cols a{min-width:44px;min-height:44px}
   .nums>div,.nums--4>div{min-height:0;gap:30px;padding:18px 16px}
   .nums dt,.nums dd small{font-size:15px}
   .nums dd{font-size:26px}
@@ -600,6 +597,48 @@ figcaption{margin-top:12px;font-size:15px;line-height:1.45;color:var(--mute)}
   .hero__deck{margin-top:10px;font-size:16px}
   .hero .btns{margin-top:14px}
   .hero__foot{display:none}
-  .story__stage{min-height:360px}
+}
+/* poca altezza: nella storia di CubeSAR il testo si stringe, e se c'è larghezza
+   il satellite gli va accanto invece che in mezzo */
+@media (max-height:580px){
+  .story__stage{min-height:270px}
+  .story__in{gap:8px;padding-top:calc(var(--nav) + 12px);padding-bottom:max(18px,env(safe-area-inset-bottom,0px))}
+  .story__head h2{font-size:clamp(22px,min(8.4vh,8.8vw),44px)}
   .story__role{display:none}
+  .story__step h3{font-size:20px;padding-top:10px}
+  .story__body p{padding-top:6px;font-size:15px;line-height:1.45}
+}
+@media (max-height:580px) and (min-width:560px){
+  .story__head,.story__list{max-width:none;width:42%}
+}
+/* con le dita: i link isolati si toccano anche un po' fuori dalle lettere */
+@media (pointer:coarse){
+  .step h3 a,.mail{position:relative}
+  .step h3 a::after,.mail::after{content:"";position:absolute;inset:-7px -8px}
+}
+
+/* -------- Senza JavaScript ------------------------------------------------------
+   La barra non sa di che colore è la sezione sotto: resta ferma in cima. */
+html:not(.js) .nav{position:absolute}
+
+/* -------- La storia di CubeSAR senza 3D ----------------------------------------
+   Senza JavaScript, senza WebGL o con "riduci movimento" la sezione ha is-flat
+   (è scritto nell'HTML, lo script lo toglie): una pagina normale, con tutto il
+   testo aperto e il disegno fermo. */
+.story.is-flat{height:auto}
+.story.is-flat .story__stage{position:relative;height:auto;min-height:0}
+.story.is-flat canvas,.story.is-flat .tag{display:none}
+.story.is-flat .story__poster{display:block}
+.story.is-flat .story__in{height:auto;gap:40px;padding-block:clamp(72px,9vw,140px)}
+.story.is-flat .story__list{display:block;min-height:0}
+.story.is-flat .story__step{display:block;border-top:1px solid var(--hair-d);padding:0 0 18px}
+.story.is-flat .story__step::before,.story.is-flat .story__body p::after{display:none}
+.story.is-flat .story__step h3{opacity:1;transform:none;padding-top:0}
+.story.is-flat .story__step button{min-height:44px;padding:10px 0;color:#fff;pointer-events:none}
+.story.is-flat .story__step .story__body{display:block;opacity:1;transform:none}
+.story.is-flat .story__step .story__body p{padding-top:0}
+@media (max-width:860px){
+  .story.is-flat .story__stage{display:flex;flex-direction:column}
+  .story.is-flat .story__in{padding-bottom:20px}
+  .story.is-flat .story__poster{position:static;order:1;width:100%;height:auto;margin-bottom:48px;transform:none}
 }

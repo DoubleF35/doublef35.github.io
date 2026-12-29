@@ -199,7 +199,8 @@ try{
        Il modello è disegnato da assets/sat.js con le quote del disegno
        tecnico. Lo scroll fa da linea del tempo: cinque passi. Le span.tag
        sono le scritte ancorate ai pezzi (data-pin="pezzo,x,y,z" in cm). -->
-  <section class="story" data-tone="dark" aria-labelledby="story-h">
+  <section class="story is-flat" data-tone="dark" aria-labelledby="story-h">
+    <script>if(window.WebGL2RenderingContext&&!matchMedia('(prefers-reduced-motion:reduce)').matches)document.currentScript.parentNode.classList.remove('is-flat')</script>
     <div class="story__stage" data-sat="story">
       <img class="story__poster" src="img/cubesar-fil-di-ferro.webp" width="1400" height="900" alt="CubeSAR 2U, wireframe drawing" data-alt-it="CubeSAR 2U, disegno in fil di ferro" loading="lazy" decoding="async">
       <canvas aria-hidden="true"></canvas>
@@ -245,7 +246,7 @@ try{
       <span class="tag" data-when="parts" data-pin="lora,-14.4,-.6,-3" data-side="la">LoRa</span>
       <span class="tag" data-when="inner" data-pin="leadB,-1.5,8.1,.2"><span data-l="en">Radar board</span><span data-l="it">Scheda radar</span></span>
       <span class="tag" data-when="inner" data-pin="leadC,.6,-5,.3">Computer</span>
-      <span class="tag" data-when="alt" data-pin="scale,2.2,30.3,0" data-side="r"><span data-l="en">30.3 km</span><span data-l="it">30,3 km</span></span>
+      <span class="tag" data-when="alt" data-pin="scale,-1,30.3,0" data-side="l"><span data-l="en">30.3 km</span><span data-l="it">30,3 km</span></span>
       </div>
     </div>
   </section>
@@ -620,7 +621,7 @@ try{
   </div>
 </footer>
 
-<script defer src="assets/site.js?v=12"></script>
+<script defer src="assets/site.js?v=12" onerror="document.documentElement.classList.remove('js')"></script>
 <script defer src="assets/gl.js?v=12"></script>
 <script defer src="assets/ice.js?v=12"></script>
 <script defer src="assets/sat.js?v=12"></script>

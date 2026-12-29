@@ -17,14 +17,16 @@
   var cv = host.querySelector('canvas');
   // Senza WebGL2 al posto della scena va la sua immagine ferma. Si scarica solo
   // in quel caso: gli altri vedono il cielo (nel CSS) e poi la scena.
-  function poster(){
-    if(host.querySelector('img')) return;
-    var im = new Image(); im.alt = '';
+  function poster(then){
+    var im = host.querySelector('img');
+    if(im) return then && then();
+    im = new Image(); im.alt = '';
+    if(then) im.onload = then;
     im.src = host.getAttribute(host.clientWidth < host.clientHeight * .85 ? 'data-poster-alto' : 'data-poster');
     host.insertBefore(im, cv);
   }
   var gl = FF.context(cv);
-  if(!gl) return poster();
+  if(!gl){ FF.noGL = true; return poster(); }
 
   var P = window.FF_ICE || {};          // valori di prova, solo in sviluppo
   function v(k, d){ return P[k] === undefined ? d : P[k]; }
@@ -374,14 +376,17 @@
   }
 
   /* -------- Avvio ---------------------------------------------------------- */
-  var scene = FF.scene(host, { resize:resize, frame:function(t, dt){ return frame(t, dt); }, maxDpr:1.75, maxPx:2.9e6 });
+  // il dispositivo non ce la fa: la scena sfuma nell'immagine ferma e smette di lavorare
+  var tired = false;
+  function rest(){ poster(function(){ tired = true; scene.ready = false; host.classList.remove('is-live'); tell(2); }); }
+  var scene = FF.scene(host, { resize:resize, frame:function(t, dt){ return frame(t, dt); }, rest:rest, maxDpr:1.75, maxPx:2.9e6 });
   FF.iceScene = scene;
   function boot(){
     FF.programs(gl, SRC, function(p){
       prog = p; build(); frameCam();
       scene.start();
       requestAnimationFrame(function(){ requestAnimationFrame(function(){ host.classList.add('is-live'); }); });
-    }, poster);
+    }, function(){ poster(); });
   }
   // il testo cambia altezza (lingua, carattere arrivato dopo): si ricalcola l'inquadratura
   function again(){ if(scene.ready && scene.size()) scene.wake(); }
@@ -394,5 +399,8 @@
     mx = e.clientX / window.innerWidth * 2 - 1; my = e.clientY / window.innerHeight * 2 - 1;
   }, { passive:true });
   addEventListener('scroll', function(){ if(scene.on) sc = FF.clamp(window.scrollY / (H || 1)); }, { passive:true });
+  // i telefoni a volte si riprendono la scheda grafica quando la pagina è in
+  // secondo piano: intanto si vede l'immagine ferma, poi la scena riparte
   cv.addEventListener('webglcontextlost', function(e){ e.preventDefault(); scene.ready = false; host.classList.remove('is-live'); poster(); });
+  cv.addEventListener('webglcontextrestored', function(){ if(FF.ice && !tired) boot(); });
 })(window.FF);
